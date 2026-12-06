@@ -7,21 +7,18 @@ import type { Locale } from "@/content/site";
  * One reusable brand lockup (D-044).
  *
  * The emblem is always one of the supplied SVG vectors; the name and tagline are
- * live HTML text, never baked into an image. The header wordmark follows the page
- * language — "AGGOUR" on the English site, "عجـــور" on the Arabic site — while
- * the footer lockup and the tagline stay English in every locale.
+ * live HTML text, never baked into an image. The AGGOUR wordmark and tagline stay
+ * in English in every locale.
  */
 export const LOGO_NAME = "AGGOUR";
-/** Arabic header wordmark, used verbatim (tatweel included) on `/ar`. */
-export const LOGO_NAME_ARABIC = "عجـــور";
 /** Tagline segments; the stacked lockup renders one segment per line, centred. */
 export const LOGO_TAGLINE_LINES = ["Interventional Neuroradiology", "Brain & Spine"] as const;
 /** Alt used when the emblem is rendered on its own, identical in both locales. */
 export const LOGO_STANDALONE_ALT = "AGGOUR - Interventional Neuroradiology";
 
-/** Wordmark the shell shows for a locale; every other locale keeps Latin. */
-export function logoNameFor(locale: Locale): string {
-  return locale === "ar" ? LOGO_NAME_ARABIC : LOGO_NAME;
+/** The approved Latin wordmark is used by the shell in every locale. */
+export function logoNameFor(_locale: Locale): string {
+  return LOGO_NAME;
 }
 
 const ARABIC_SCRIPT = /[\u0600-\u06ff]/u;
@@ -58,9 +55,7 @@ type LogoProps = Readonly<{
  * - `emblem`: the mark on its own, with a fixed English alt in both locales.
  *
  * The lockup is ordered emblem-then-name and only its *position* inside the
- * header/footer follows the page direction. The wrapper keeps `lang="en"`;
- * an Arabic wordmark carries its own `lang="ar" dir="rtl"` so it is announced
- * and shaped as Arabic while the emblem stays first in the box order.
+ * header/footer follows the page direction. The brand wordmark stays English.
  */
 export function Logo({ variant, tone, name = LOGO_NAME, className, size, preload }: LogoProps) {
   const lockupClassName = ["logo", `logo--${variant}`, size ? `logo--${size}` : null, `logo--${tone}`, className].filter(Boolean).join(" ");

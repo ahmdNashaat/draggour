@@ -63,9 +63,8 @@ for (const locale of locales) {
   test(`${locale} public profile links and social metadata use consistent approved destinations`, async ({ page }) => {
     const biographyUrl = `/${locale}/biography`;
     await page.goto(biographyUrl);
-    // The header wordmark follows the page language (D-044): AGGOUR on EN, and
-    // عجـــور on AR. The home link's accessible name mirrors the visible text
-    // (WCAG 2.5.3), so it is localized the same way.
+    // The English wordmark is fixed across locales (D-065). The home link's
+    // accessible name mirrors the visible text (WCAG 2.5.3).
     const homeLabel = locale === "en" ? "Home" : "الرئيسية";
     const wordmark = logoNameFor(locale);
     await expect(page.locator("header .brand")).toHaveAttribute("aria-label", `${homeLabel} - ${wordmark}`);
@@ -73,8 +72,7 @@ for (const locale of locales) {
     await expect(page.locator("header .logo__name")).toHaveText(wordmark);
     await expect(page.locator("h1")).toContainText(locale === "en" ? "Biography" : "السيرة الذاتية");
 
-    // D-040/D-042: the biography page carries no external profile links at all;
-    // the approved destinations live on /contact only.
+    // The approved LinkedIn destination is linked from Biography and Contact.
     const biographyHrefs = await page
       .locator("main a[href]")
       .evaluateAll((anchors) =>
@@ -82,9 +80,12 @@ for (const locale of locales) {
           .map((anchor) => (anchor as HTMLAnchorElement).href)
           .filter((href) => !href.startsWith(window.location.origin)),
       );
-    expect(biographyHrefs).toEqual([]);
+    expect(biographyHrefs).toEqual(["https://www.linkedin.com/in/mohamed-aggour-1414a941"]);
     await expect(
-      page.locator('main a[href*="linkedin.com"], main a[href*="x.com"], main a[href*="twitter.com"], main a[href*="youtube.com"]'),
+      page.locator('main a[href*="linkedin.com"]'),
+    ).toHaveCount(1);
+    await expect(
+      page.locator('main a[href*="x.com"], main a[href*="twitter.com"], main a[href*="youtube.com"]'),
     ).toHaveCount(0);
 
     const biographyText = await page.locator("main").innerText();

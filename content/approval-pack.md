@@ -17,8 +17,8 @@ refuse what has already been extracted from your CV.
 | #   | Item                                                                 | Answer            |
 | --- | -------------------------------------------------------------------- | ----------------- |
 | A1  | Professional title (EN) `Consultant Interventional Neuroradiologist` | APPROVE / CORRECT |
-| A2  | Arabic title `استشاري الأشعة التداخلية العصبية`                      | APPROVE / CORRECT |
-| A3  | Arabic name spelling `د. محمد عجور`                                  | CORRECTED 2026-09-28 (client) |
+| A2  | Arabic title `خبير الأشعة التداخلية وقسطرة المخ`                      | APPROVED 2026-12-07 (doctor/client decision D-064) |
+| A3  | Home hero Arabic name `دكتور محمد عبد الفتاح عجور`                    | APPROVED 2026-12-06 (doctor review) |
 | A4  | Portrait — send approved portrait, or keep placeholder               |                   |
 | A5  | Logo — approve the delivered AGGOUR emblem pack (§23, D-044)          | APPROVE / CORRECT |
 
@@ -91,18 +91,18 @@ Our recommendation: drop the superlatives, publish verifiable facts only.
 | --- | ------------------------------------------------- | --------------------- |
 | G1  | Official YouTube channel URL                      | `[APPROVAL REQUIRED]` |
 | G2  | Playlists / lectures to feature                   | `[APPROVAL REQUIRED]` |
-| G3  | LinkedIn URL                                      | APPROVE               |
+| G3  | LinkedIn URL                                      | APPROVED 2026-12-06 — Home, Biography, Contact (D-063) |
 | G4  | Twitter/X `@Aggour` — confirm handle and full URL | APPROVE (`https://x.com/Aggour`) |
 | G5  | ESMINT / institutional profile URLs               | APPROVE (ESMINT, CHC, eMedEvents, ResearchGate — D-042) |
 
-## H. Conditions — source-of-truth §19
+## H. Condition topics — source-of-truth §19
 
-| #   | Item                                                                                                                    | Answer            |
-| --- | ----------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| H1  | Six conditions (Brain Aneurysm · Stroke · AVM · Carotid Stenosis · Venous Sinus Disorders · Chronic Subdural Haematoma) | CONFIRM           |
-| H2  | Arabic names for the six                                                                                                | APPROVE / CORRECT |
-| H3  | Add or remove any condition (none is added on our own)                                                                  |                   |
-| H4  | Short explanatory copy per condition                                                                                    | APPROVE / supply  |
+| #   | Item | Answer |
+| --- | ---- | ------ |
+| H1 | Ten condition headings reviewed in the doctor meeting | APPROVED 2026-12-06 |
+| H2 | Arabic headings listed in `content/patient-conditions.ts` | APPROVED 2026-12-06 |
+| H3 | Add or remove any condition | No additional topic requested |
+| H4 | Replacement body copy for each condition | Doctor to send later |
 
 ## I. Consultation & contact — source-of-truth §21–§22 (currently all unknown)
 

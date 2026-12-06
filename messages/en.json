@@ -30,14 +30,20 @@
       "name": "Dr. Mohamed Aggour",
       "professionalTitle": "Consultant Interventional Neuroradiologist",
       "cta": "Request a remote consultation",
-      "secondaryCta": "Explore the professional profile",
+      "secondaryCta": "Biography",
       "portraitLabel": "Portrait of Dr. Mohamed Aggour"
+    },
+    "appointment": {
+      "title": "Take an Appointment",
+      "description": "Request an appointment. The team will contact you to review and coordinate the details.",
+      "cta": "Take an Appointment"
     },
     "biography": {
       "eyebrow": "The profile",
       "title": "Biography",
       "description": "A professional profile covering career, clinical expertise and academic activity.",
-      "cta": "Read the biography"
+      "cta": "Read the biography",
+      "linkedin": "View LinkedIn profile"
     },
     "conditions": {
       "eyebrow": "Areas of focus",
@@ -53,6 +59,7 @@
     "consultation": {
       "title": "Remote Consultation",
       "description": "Submit a request for review. Appointment and payment are handled only after staff review and confirmation.",
+      "stepsLabel": "Steps:",
       "steps": {
         "request": "Submit a request",
         "review": "The team reviews it",
@@ -67,6 +74,7 @@
       "title": "Biography",
       "description": "A professional profile covering career, qualifications, teaching, academic activity and clinical expertise.",
       "overview": "Professional Overview",
+      "linkedin": "View LinkedIn profile",
       "conditionsCta": "View Conditions",
       "learningCta": "E-learning for Physicians",
       "consultationCta": "Remote Consultation",

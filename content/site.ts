@@ -19,7 +19,7 @@ export const siteIdentity = {
   },
   professionalTitle: {
     en: "Consultant Interventional Neuroradiologist",
-    ar: "خبير الأشعة التداخلية وقسطرة المخ العلاجية",
+    ar: "خبير الأشعة التداخلية وقسطرة المخ",
     fr: "Consultant Interventional Neuroradiologist",
   },
   description: "Official website of Dr. Mohamed Aggour.",

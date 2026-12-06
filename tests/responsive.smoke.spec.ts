@@ -28,10 +28,15 @@ test("localized homepage renders without horizontal overflow", async ({ page }) 
       await page.goto(`/${locale}`);
       await expect(page.locator("[data-homepage]")).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      const ctaName = locale === "en" ? "Request a remote consultation" : "طلب استشارة عن بُعد";
-      await expect(page.locator("main a.button--primary")).toBeVisible();
-      void ctaName;
-      await expect(page.locator("main a.button--primary")).toHaveAttribute("href", `/${locale}/remote-consultation`);
+      const appointmentName = locale === "en" ? "Take an Appointment" : "احجز موعد";
+      const appointmentCta = page.locator(".home-hero__actions a.button--primary");
+      await expect(appointmentCta).toBeVisible();
+      await expect(appointmentCta).toHaveAccessibleName(appointmentName);
+      await expect(appointmentCta).toHaveAttribute(
+        "href",
+        new RegExp(`^(/${locale}/remote-consultation|https://wa\\.me/)`),
+      );
+      await expect(page.locator(`.home-hero__actions a[href="/${locale}/remote-consultation"]`)).toHaveCount(1);
       if (locale === "ar") {
         await expect(page.locator("body")).toContainText(/[\u0600-\u06ff]/);
       }
