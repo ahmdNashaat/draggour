@@ -294,9 +294,9 @@ a {
 }
 
 /* ------------------------------------------------------------------ *
- * Brand lockup — one emblem vector plus a live-text wordmark (D-044).
+ * Brand lockup — one emblem vector plus a live-text wordmark (D-044/D-065).
  * The emblem never carries the name; the name is always text, and it
- * follows the page language (AGGOUR on EN, عجـــور on AR, footer English).
+ * stays in English (AGGOUR) in every locale.
  * ------------------------------------------------------------------ */
 .logo {
   display: inline-flex;
@@ -320,9 +320,7 @@ a {
   align-items: flex-start;
 }
 
-/* The English wordmark uses the Latin display face of the EN locale — even on
-   RTL pages — and the Arabic wordmark (header, `/ar`) switches to the Arabic
-   display face of the AR locale. */
+/* The approved AGGOUR wordmark uses its Latin display face in every locale. */
 .logo__name {
   overflow: hidden;
   color: inherit;
@@ -636,6 +634,11 @@ a {
 .home-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+  grid-template-areas:
+    "content portrait"
+    "actions portrait"
+    "logo portrait";
+  grid-template-rows: auto auto auto;
   align-items: center;
   gap: clamp(2.5rem, 8vw, 8rem);
   /* No bottom padding: the portrait cell sits on the section edge instead of floating. */
@@ -644,17 +647,27 @@ a {
 }
 
 .home-hero__content {
+  grid-area: content;
   max-width: 42rem;
-  /* Fixed7a: without it the actions row hugs the section edge on short viewports. */
-  padding-block-end: clamp(4rem, 10vw, 9rem);
 }
 
-/* M1/S2 + P0 (v17): the portrait scale no longer crops anything (the
-   container does), so the head now rises ~11px above its cell instead of
-   being severed at it — the content column keeps that much more room so the
-   visible link → head gap stays inside the committee's 70–80px. */
+.home-hero__portrait {
+  grid-area: portrait;
+}
+
+/* The portrait retains its uncropped scale; on mobile it follows the identity
+   block and precedes the action links in the agreed reading order. */
 @media (max-width: 47.999rem) {
-  .home-hero__content {
+  .home-hero__grid {
+    grid-template-areas:
+      "content"
+      "portrait"
+      "actions";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .home-hero__actions {
     padding-block-end: clamp(3.75rem, 10vw, 5rem);
   }
 }
@@ -691,6 +704,16 @@ a {
   overflow-wrap: anywhere;
 }
 
+.home-hero h1 span {
+  display: block;
+}
+
+[dir="rtl"] .home-hero h1 {
+  max-width: none;
+  font-size: clamp(2rem, 7vw, 4.75rem);
+  letter-spacing: 0;
+}
+
 .home-hero__title {
   max-width: 31rem;
   margin: clamp(1.5rem, 4vw, 3rem) 0 0;
@@ -713,10 +736,12 @@ a {
 /* Scale lives on .logo--hero; this only seats the lockup in the content stack.
    The <=48rem rule further down still hides it (same class, later source order). */
 .home-hero__logo {
+  grid-area: logo;
   margin-block-start: var(--space-6);
 }
 
 .home-hero__actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -997,6 +1022,33 @@ a {
   margin-block-start: var(--space-7);
 }
 
+.home-biography__linkedin {
+  display: block;
+  width: fit-content;
+  margin-block-start: var(--space-3);
+}
+
+.home-appointment {
+  padding-block: var(--space-section);
+  background: var(--color-surface);
+}
+
+.home-appointment__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-cool);
+}
+
+.home-appointment__card .button {
+  justify-self: end;
+}
+
 .home-conditions {
   background: var(--color-surface-subtle);
 }
@@ -1059,6 +1111,13 @@ a {
   font-weight: var(--font-weight-heading, 400);
   line-height: 1.3;
   overflow-wrap: anywhere;
+}
+
+.condition-title__subtitle {
+  display: block;
+  margin-block-start: 0.2em;
+  font: inherit;
+  font-weight: 700;
 }
 
 .condition-card__description {
@@ -1184,6 +1243,12 @@ a {
   margin: 0 0 var(--space-7);
   padding: 0;
   list-style: none;
+}
+
+.consultation-steps__label {
+  margin: 0 0 var(--space-2);
+  color: var(--color-on-dark);
+  font-weight: 700;
 }
 
 .consultation-steps li {
@@ -3096,7 +3161,7 @@ a {
 }
 
 @media (max-width: 47.999rem) {
-  /* Hero collapses to H1, title, plain line, actions, portrait. */
+  /* Mobile order follows identity, portrait, Biography and appointment actions. */
   /* Phone: one card per row. */
   .condition-cards {
     grid-template-columns: minmax(0, 1fr);
@@ -3111,6 +3176,7 @@ a {
   .home-biography__grid,
   .home-learning__grid,
   .home-consultation__grid,
+  .home-appointment__card,
   .content-hero__grid,
   .content-section__inner {
     grid-template-columns: minmax(0, 1fr);
@@ -3137,6 +3203,10 @@ a {
     max-width: 38rem;
   }
 
+  .home-appointment__card .button {
+    justify-self: stretch;
+  }
+
   .site-footer__main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3161,7 +3231,7 @@ a {
     font-size: 1rem;
   }
 
-  /* Primary action spans the column; the secondary link sits below it. */
+  /* Hero actions stack after the portrait. */
   .home-hero__actions {
     flex-direction: column;
     align-items: stretch;

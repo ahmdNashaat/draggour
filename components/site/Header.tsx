@@ -89,7 +89,7 @@ export function Header({
   }, [isOpen]);
 
   const homeHref = `/${locale}`;
-  // Visible wordmark for this locale: AGGOUR on EN, عجـــور on AR (D-044).
+  // The approved AGGOUR wordmark stays English in every locale (D-065).
   const wordmark = logoNameFor(locale);
 
   return (

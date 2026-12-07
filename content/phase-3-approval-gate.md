@@ -45,7 +45,7 @@ implementation:
 | Website direction is elegant, professional, simple, clean, calm, and restrained. | `DECIDED` | PROJECT_BRIEF §§2–3; D-001, D-002 |
 | No heavy 3D/WebGL and no animation-heavy experience. | `DECIDED` | PROJECT_BRIEF §3; D-002 |
 | Use `Biography` instead of `About`. | `DECIDED` | D-003 |
-| Exactly six initial Conditions destinations. | `DECIDED` | PROJECT_BRIEF §5; D-006 |
+| Exactly ten Conditions destinations, using the reviewed disease/topic headings. | `DECIDED` | D-037; D-063 |
 | Conditions are concise and consultation-oriented, not long medical articles. | `DECIDED` | PROJECT_BRIEF §5; D-006 |
 | E-learning for Physicians points primarily to YouTube. | `DECIDED` | PROJECT_BRIEF §5; D-004 |
 | No separate Research page or platform in V1; research belongs within Biography. | `DECIDED` | PROJECT_BRIEF §5; D-005 |
@@ -74,10 +74,10 @@ implementation:
 | Item | What is known or missing | Source/reference | Why it matters | Status | Required resolution before publication |
 | --- | --- | --- | --- | --- | --- |
 | English professional title | `Consultant Interventional Neuroradiologist` is recorded and consistent with the Project Brief/CV, but the source marks it as awaiting confirmation. | source §2; PROJECT_BRIEF §1; approval-pack A1 | It appears in the hero, Biography, metadata, and entity references. | `APPROVAL REQUIRED` | Use only the doctor-approved title. Do not add post-nominals or additional titles by inference. |
-| Arabic name spelling | The current build spelling is not present in the CV and is explicitly marked for approval. | source §1; approval-pack A3 | It affects Arabic identity, navigation, metadata, and entity consistency. | `APPROVAL REQUIRED` | Record the approved Arabic spelling before final Arabic publication. |
-| Arabic professional title | The current build translation is not an approved source fact. | source §2; approval-pack A2 | Incorrect translation would affect trust and Arabic SEO. | `APPROVAL REQUIRED` | Record the approved Arabic title before final Arabic publication. |
+| Arabic name spelling | Home displays `دكتور محمد عبد الفتاح عجور`, as requested by the doctor. | source §1; approval-pack A3; D-064 | It affects Arabic identity and the Home hero. | `APPROVED — DOCTOR REVIEW` | Use the approved Home display spelling. |
+| Arabic professional title | `خبير الأشعة التداخلية وقسطرة المخ`, approved by the doctor and client decision D-064. | source §2; approval-pack A2; D-064 | It affects the Arabic hero and metadata. | `APPROVED — D-064` | Keep this wording; D-064 supersedes D-045. |
 | Final portrait | `public/images/doctor/dr-mohamed-aggour.png` is present in the repository, but the source does not record it as an approved final portrait. | source §1; DESIGN_SYSTEM.md “Imagery” | The portrait is a primary brand asset and must be correctly cropped and used. | `APPROVAL REQUIRED` | Confirm the final portrait, crop/usage guidance, alt-text treatment, and launch suitability. |
-| Primary logo | The AGGOUR emblem pack (D-044) supplies `public/brand/aggour-emblem-flat.svg` plus the live-text header wordmark (`AGGOUR` on EN, `عجـــور` on AR) that replaced `public/brand/logo-primary.png`; the favicon/search icon is rendered from that same emblem. Delivery does not establish final brand approval. | source §§1, 23; DESIGN_SYSTEM.md; repository asset inventory | The logo is used across shell, identity, metadata/image contexts, and future collateral. | `APPROVAL REQUIRED` | Approve the primary logo direction and final production asset. Do not treat the delivered pack as final. |
+| Primary logo | The AGGOUR emblem pack (D-044) supplies `public/brand/aggour-emblem-flat.svg` plus the live-text header wordmark (`AGGOUR` in English and Arabic locales, D-065) that replaced `public/brand/logo-primary.png`; the favicon/search icon is rendered from that same emblem. Delivery does not establish final brand approval. | source §§1, 23; DESIGN_SYSTEM.md; repository asset inventory | The logo is used across shell, identity, metadata/image contexts, and future collateral. | `APPROVAL REQUIRED` | Approve the primary logo direction and final production asset. Do not treat the delivered pack as final. |
 | Monogram / favicon | The old `MA` monogram (`public/brand/logo-monogram.png`) is retired; `app/favicon.ico`, `app/icon.svg`, `app/icon.png` and `app/apple-icon.png` now carry the new emblem, but the favicon direction is not finally approved. | source §§1, 23; DESIGN_SYSTEM.md | The mark must work at small sizes and across approved brand contexts. | `APPROVAL REQUIRED` | Approve the emblem/favicon and verify small-size use. |
 | SVG/vector extraction | Vector masters exist for the two served emblem tones and the favicon mark. The v1 set was traced from the supplied PNG (`newlogofiles/README.md`); the v2 delivery (2026-10-08) replaced the served flat/mono-light vectors and the favicon source without a README of its own (D-054). | source §23; DESIGN_SYSTEM.md; `newlogofiles/README.md`; DECISIONS.md D-054 | Production use needs a scalable, controlled asset for responsive and print contexts. | `APPROVAL REQUIRED` | Approve the delivered vectors (v1 traced, v2 retinted) or obtain designer-drawn masters before production branding. |
 | Final brand colors | Direction is navy / neutral / restrained red, but exact final colors are not approved. | source §23; DESIGN_SYSTEM.md | Final colors affect brand consistency, contrast, and accessibility. | `APPROVAL REQUIRED` | Approve exact color roles and values before final visual lock. |
@@ -130,28 +130,31 @@ requires the source-of-truth publication gate.
 | Academic / Scientific Activity | source §§9, 11, 12, 15; approval-pack D1–D6 | Research fields, journal activity, ESMINT, PAIRS, and study participation are recorded. | Supports authority without creating a research platform. | `APPROVAL REQUIRED` | Approve the factual selection and rewrite; keep research inside Biography. |
 | Professional Leadership | source §§3, 5, 11, 12; CF1–CF2 | Leadership roles include unresolved current-status conflicts. | Leadership wording can materially misstate present status. | `NEEDS CURRENT VERIFICATION` | Resolve CF1/CF2 through the existing approval record, then approve wording. |
 | Professional Milestones | source §§5, 11, 12 | Historical congress roles, ESMINT details, and PAIRS activity are recorded. | Provides context without overstating authority. | `APPROVAL REQUIRED` | Select approved factual milestones and remove unapproved superlatives/T3 detail. |
-| Clinical Expertise | source §13; relevant source §15; website-content-map §4 | Procedure groups are recorded, but they are not final patient-facing copy. | Supports Biography and the six concise condition routes. | `APPROVAL REQUIRED` | Rewrite and approve factual scope language; do not imply outcomes, guarantees, or universal suitability. |
+| Clinical Expertise | source §13; relevant source §15; website-content-map §4 | Procedure groups are recorded, but they are not final patient-facing copy. | Supports Biography and the ten concise condition routes. | `APPROVAL REQUIRED` | Rewrite and approve factual scope language; do not imply outcomes, guarantees, or universal suitability. |
 | Selected Research / Publications | source §§9–10; approval-pack D2–D4 | PubMed destination is recorded; selected list is not curated. | Supports discoverability while avoiding a research platform. | `APPROVAL REQUIRED` | Decide and approve curated list, link-only treatment, or omission. |
-| External Professional Links | source §16; approval-pack G3–G5 | LinkedIn and PubMed are recorded; YouTube, X URL, and organisation URLs are incomplete or pending approval. | Links support entity consistency and discoverability. | `APPROVAL REQUIRED` | Approve each destination and use links only; no feeds, counts, or invented URLs. |
+| External Professional Links | source §16; approval-pack G3–G5; D-063 | LinkedIn is approved as a destination on Home, Biography, and Contact. PubMed, YouTube, X, and organisation links retain their separate publication decisions. | Links support entity consistency and discoverability. | `PARTIALLY DECIDED` | Keep LinkedIn destination-only; decide other destinations individually and do not infer `sameAs`. |
 
-## 5. Six conditions gate
+## 5. Ten condition topics gate
 
-The exact six conditions below are closed as the V1 condition set. The clinical
-copy fields are not written here and remain gated. Pages must stay concise and
-consultation-oriented, not become long medical articles.
+The ten English and Arabic headings below were reviewed by the doctor. The
+current page paragraphs remain pending his replacement content. Pages must
+stay concise and consultation-oriented, not become long medical articles.
 
-| Condition | English name | Arabic name | Patient-facing short description | Approved clinical scope wording | Consultation CTA wording | Emergency wording | Status | Required resolution before publication |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Brain Aneurysm | In-build Arabic label exists; final spelling is not approved. | No approved description exists. | Source §13 contains aneurysm procedure groups; no approved patient-facing wording exists. | Final CTA wording is not approved. | Use only approved general emergency guidance where relevant; no condition-specific wording is approved. | `APPROVAL REQUIRED` | Approve Arabic name, short description, factual scope wording, CTA, and emergency treatment. |
-| 2 | Stroke | In-build Arabic label exists; final spelling is not approved. | No approved description exists. | Source §§13 and 15 contain stroke/thrombectomy material; no approved patient-facing wording exists. | Final CTA wording is not approved. | Must state the site is not an emergency service, direct visitors to local emergency services and the nearest hospital, and stop normal flow. | `APPROVAL REQUIRED` | Approve Arabic name, concise copy, CTA, and exact emergency wording; no invented numbers. |
-| 3 | AVM | In-build Arabic label exists; final spelling is not approved. | No approved description exists. | Source §13 contains bAVM embolisation material; no approved patient-facing wording exists. | Final CTA wording is not approved. | Use only the approved general emergency branch where relevant. | `APPROVAL REQUIRED` | Approve Arabic name, short description, scope wording, CTA, and emergency treatment. |
-| 4 | Carotid Stenosis | In-build Arabic label exists; final spelling is not approved. | No approved description exists. | Source §13 contains angioplasty/stenting and carotid stenting material; no approved patient-facing wording exists. | Final CTA wording is not approved. | Use only the approved general emergency branch where relevant. | `APPROVAL REQUIRED` | Approve Arabic name, short description, scope wording, CTA, and emergency treatment. |
-| 5 | Venous Sinus Disorders | In-build Arabic label exists; final spelling is not approved. | No approved description exists. | Source §13 contains venous sinus stenting and related context; no approved patient-facing wording exists. | Final CTA wording is not approved. | Use only the approved general emergency branch where relevant. | `APPROVAL REQUIRED` | Approve Arabic name, short description, scope wording, CTA, and emergency treatment. |
-| 6 | Chronic Subdural Haematoma | In-build Arabic label exists; final spelling is not approved. | No approved description exists. | Source §13 contains treatment of chronic subdural haematomas; no approved patient-facing wording exists. | Final CTA wording is not approved. | Use only the approved general emergency branch where relevant. | `APPROVAL REQUIRED` | Approve Arabic name, short description, scope wording, CTA, and emergency treatment. |
+| # | English heading | Arabic heading | Copy status |
+| --- | --- | --- | --- |
+| 1 | Diagnostic cerebral angiography | قسطرة المخ التشخيصية | Replacement body copy pending |
+| 2 | Brain aneurysm | تمدد الأوعية الدموية في المخ (أم الدم) | Replacement body copy pending |
+| 3 | Brain and spinal arteriovenous malformations | التشوهات الشريانية الوريدية في المخ | Replacement body copy pending |
+| 4 | Stroke | السكتة الدماغية | Replacement body copy pending |
+| 5 | Dural and carotid-cavernous fistulas | النواسير الشريانية الوريدية الجافية والسباتية الكهفية | Replacement body copy pending |
+| 6 | Tinnitus and benign intracranial hypertension | طنين الأذن وارتفاع ضغط المخ الحميد | Replacement body copy pending |
+| 7 | Carotid and cerebral artery stenosis | ضيق الشريان السباتي والأوعية المخية | Replacement body copy pending |
+| 8 | Cerebral arteriovenous malformations in children | التشوهات الشريانية الوريدية في الأطفال | Replacement body copy pending |
+| 9 | Chronic subdural haematoma | النزيف المزمن تحت الجافية | Replacement body copy pending |
+| 10 | Other Embolizations — Nose Bleeds, Tumors and Trauma | أمراض أخرى: نزيف الأنف والنزيف الحاد في المخ والأورام | Replacement body copy pending |
 
-The condition set is exactly six. No seventh condition, unsupported treatment
-claim, outcome claim, or medical encyclopedia content may be introduced.
-
+These are the ten current topics. Do not add another topic or invent medical
+explanations, treatment claims, outcomes, or guarantees.
 ## 6. Professional Activities gate
 
 The approved section name and category structure are closed:
@@ -249,9 +252,9 @@ the technical documents.
 | --- | --- | --- | --- | --- |
 | Final page titles | SEO.md “Metadata”; website-content-map §10 | Every indexable page needs a unique intentional title. | `MISSING` | Create titles from approved identity/content; do not ship placeholders or keyword-stuffed titles. |
 | Final page descriptions | SEO.md “Metadata”; website-content-map §10 | Every indexable page needs a useful description. | `MISSING` | Create descriptions from approved copy; do not invent claims. |
-| Official links and `sameAs` candidates | source §16; SEO.md “Entity strategy” | External identity links must be official and justified. | `APPROVAL REQUIRED` | Approve LinkedIn/PubMed/YouTube/organisation links individually before use. |
+| Official links and `sameAs` candidates | source §16; SEO.md “Entity strategy”; D-063 | LinkedIn page placement is approved; `sameAs` is a separate structured-data decision. | `PARTIALLY DECIDED` | Keep approved LinkedIn links in page content; decide `sameAs` and remaining destinations separately. |
 | English entity naming | source §1; PROJECT_BRIEF §1; D-027 | Keeps the official entity consistent. | `DECIDED` | Use `Dr. Mohamed Aggour` consistently unless a new explicit decision changes it. |
-| Arabic entity naming | source §1; approval-pack A2–A3 | Current build spelling is not a CV/source-approved final. | `APPROVAL REQUIRED` | Approve Arabic name and title before final Arabic metadata or structured data. |
+| Arabic entity naming | source §1–§2; approval-pack A2–A3; D-064 | The Arabic Home display name and professional title were approved in the doctor review. | `DECIDED` | Use the approved Home spelling and title; do not treat them as unresolved approval items. |
 | English indexability | D-019, D-026; SEO.md | English is a launch language and must be indexable when approved page content exists. | `DECIDED` | Preserve indexability rules and complete page-specific metadata before publication. |
 | Arabic indexability | D-019, D-026; SEO.md | Arabic is a launch language and must be indexable when approved page content exists. | `DECIDED` | Preserve Arabic `lang`, `dir`, canonical, alternates, and approved metadata. |
 | French architecture/readiness | D-019, D-026; SEO.md | French route support must not be confused with launch publication. | `DECIDED` | Keep French structurally ready but non-indexed, absent from launch sitemap/alternates, and inactive until approved French content exists. |
@@ -264,7 +267,7 @@ the technical documents.
 
 - Core visual direction and restraint requirements.
 - Biography terminology and the no-separate-research rule.
-- Exact six-condition information architecture.
+- Ten condition destinations and the reviewed disease/topic headings (D-037, D-063).
 - Professional Activities section name and exactly three categories.
 - YouTube as the E-learning destination direction.
 - English/Arabic launch and French-ready/non-indexed architecture.
@@ -280,12 +283,12 @@ the technical documents.
 - Final portrait approval and usage guidance.
 - Final primary logo, monogram/favicon, and SVG/vector master.
 - Final brand colors and fonts.
-- Arabic name and title.
+- Replacement body copy and clinical scope wording for the ten reviewed condition topics.
 - Page-specific approved titles/descriptions and final page copy.
-- Six condition descriptions, scope wording, CTA wording, and Arabic labels.
+- Condition-specific CTA and emergency copy where required.
 - Curated Biography, Professional Activities, and E-learning items.
 - Official YouTube URL, playlists, and featured lectures.
-- Official email, WhatsApp number, physical address, and approved external links.
+- Official email, WhatsApp number, physical address, and external links other than the approved LinkedIn destination.
 
 ### Blocked by future operational or legal approval
 
@@ -303,7 +306,7 @@ the technical documents.
 
 - Implement the already-decided route and component structure.
 - Build localized shell and page templates with explicit non-final placeholders.
-- Implement the six-condition information architecture without publishing
+- Implement the ten-condition information architecture without publishing
   unapproved medical copy.
 - Prepare consultation presentation/validation boundaries without providers or
   production submission behavior.
@@ -358,7 +361,7 @@ remain gated as recorded above.
 | --- | --- |
 | Contradictions found | The same CF1–CF4 source conflicts are preserved. No conflict is resolved. |
 | Missing approval items | Identity, Arabic naming, portrait/logo/fonts/colors, Biography categories, condition copy, Professional Activities items, E-learning assets, consultation wording, contact data, legal text, and SEO copy remain explicitly gated. |
-| Items already decided/closed | V1 scope, page structure, six conditions, three Professional Activities categories, launch languages, French no-index rule, consultation branch, human review, attachment count/types, and V1 non-goals are preserved. |
+| Items already decided/closed | V1 scope, page structure, ten reviewed condition topics, three Professional Activities categories, launch languages, French no-index rule, consultation branch, human review, attachment count/types, and V1 non-goals are preserved. |
 | Items requiring current verification | Current roles, affiliations, Royal London status, years of experience, editorial/reviewer roles, current activity, and current external profiles. |
 | Items requiring future doctor approval | Final copy, brand assets, Arabic naming, medical wording, activity selection, YouTube destination/items, contact/legal wording, and publication claims. |
 | New scope introduced | None. The document only consolidates existing decisions, source material, approval gates, and missing values. |

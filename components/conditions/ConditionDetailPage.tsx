@@ -34,7 +34,10 @@ export async function ConditionDetailPage({ locale, condition }: ConditionDetail
       <section className="content-hero condition-detail-hero" aria-labelledby="condition-title">
         <div className="site-container condition-detail-hero__grid">
           <div className="condition-detail-hero__intro">
-            <h1 id="condition-title">{content.title}</h1>
+            <h1 id="condition-title">
+              {content.title}
+              {content.subtitle ? <span className="condition-title__subtitle">{content.subtitle}</span> : null}
+            </h1>
             <ConditionReviewLine locale={locale} />
           </div>
           <div className="content-hero__actions">

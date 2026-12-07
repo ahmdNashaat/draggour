@@ -22,6 +22,7 @@ export async function BiographyPage({ locale, momentsPreview, placeholderMoments
   const home = await getTranslations("home");
   const nav = await getTranslations("navigation");
   const content = getBiographyContent(locale);
+  const linkedInUrl = content.externalLinks.find((item) => item.title === "LinkedIn")?.detail;
   // Fails the render (and so the build) while an approved gallery breaks a rule.
   assertBiographyMomentsValid();
   const biographyJsonLd = buildBiographyJsonLd(locale);
@@ -48,6 +49,11 @@ export async function BiographyPage({ locale, momentsPreview, placeholderMoments
               {isArabic ? `${siteIdentity.localizedName[locale]} — ${siteIdentity.professionalTitle[locale]}` : siteIdentity.professionalTitle[locale]}
             </p>
             <p className="content-hero__description">{ui("biography.description")}</p>
+            {linkedInUrl ? (
+              <a className="text-link" href={linkedInUrl} rel="noopener noreferrer" target="_blank">
+                {ui("biography.linkedin")}
+              </a>
+            ) : null}
           </div>
           <Image
             alt={isArabic ? portraitAlt : "Portrait of Dr. Mohamed Aggour"}

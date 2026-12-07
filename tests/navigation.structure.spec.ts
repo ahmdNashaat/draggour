@@ -33,7 +33,7 @@ const locales = ["en", "ar"] as const;
 
 const primaryLabels: Record<(typeof locales)[number], readonly string[]> = {
   en: ["Home", "Biography", "Conditions", "E-learning for Physicians", "Remote Consultation", "Contact"],
-  ar: ["الرئيسية", "السيرة الذاتية", "الحالات", "التعليم الطبي", "الاستشارة عن بُعد", "تواصل معنا"],
+  ar: ["الرئيسية", "السيرة الذاتية", "التدخلات", "التعليم الطبي", "الاستشارة عن بُعد", "تواصل معنا"],
 };
 
 const legalLabel: Record<(typeof locales)[number], string> = {

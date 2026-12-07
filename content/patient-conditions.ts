@@ -44,6 +44,7 @@ export type ConditionMedia = Readonly<
 export type PatientConditionPage = Readonly<{
   slug: string;
   title: string;
+  subtitle?: string;
   /**
    * One organised paragraph for patients, relatives and general visitors.
    *
@@ -78,7 +79,7 @@ export const patientConditions: readonly PatientCondition[] = [
     slug: "angiography",
     en: {
       slug: "angiography",
-      title: "Diagnostic cerebral catheter angiography",
+      title: "Diagnostic cerebral angiography",
       body: "A catheter angiogram is an X-ray test that shows the blood vessels of your brain or spine in fine detail. A thin tube (a catheter) is guided through an artery at the wrist or groin to the vessel being studied, contrast dye is injected, and pictures are taken. Many people only need a CT or MRI scan first; angiography is used when more detail is needed, usually to plan treatment. You are usually awake, with local anaesthetic, although children and people who cannot lie still may have sedation or a general anaesthetic. You may feel warmth when the dye is injected. The test takes from under an hour to longer if the case is complex, and afterwards you rest for a few hours; many people go home the same day. Risks include bruising or bleeding where the catheter went in, a reaction to the dye, kidney strain in people with kidney disease, and a small risk of stroke, so tell the team about allergies, kidney problems, diabetes medicines, blood thinners and pregnancy. **Ask your doctor:** Do I need this test, or would a scan answer the question? Which route will you use? Which medicines should I stop?",
       searchTerms: ["cerebral angiogram", "catheter angiography", "diagnostic cerebral catheter angiography"],
     },
@@ -108,13 +109,13 @@ export const patientConditions: readonly PatientCondition[] = [
     slug: "avm",
     en: {
       slug: "avm",
-      title: "Brain and spinal AVM treatment by catheter",
+      title: "Brain and spinal arteriovenous malformations",
       body: "An AVM (arteriovenous malformation) is a tangle of abnormal vessels where arteries connect straight to veins, skipping the normal fine vessels in between. People are born with it. It may be found after a bleed or a seizure, or by chance on a scan, and it can also occur in the spine. Not every AVM needs treatment: a team decides, using the AVM's size, position, drainage and bleeding history, and your general health. The options are observation, embolisation, surgery, radiosurgery (focused radiation), or a combination. A large study of AVMs that had not bled found that, over the first few years, people who had treatment for simple AVMs did worse than those who were watched, which is why treatment is chosen carefully for each person, depending on the AVM's architecture, bleeding history and risk. In embolisation, a catheter is guided through the vessels into the AVM and an embolic liquid is injected to block the abnormal vessels. It is often done in one or several sessions, depending on the size and complexity of the AVM, and is sometimes used on its own and sometimes to prepare the AVM for surgery or radiosurgery. Risks include bleeding, stroke, new weakness or vision or speech problems, and in rare cases death; the team will explain the risk for your AVM, and you will need follow-up scans. !!Get urgent help for a sudden severe headache, a seizure or sudden weakness.!!",
       searchTerms: ["brain AVM treatment", "AVM embolisation", "spinal AVM", "brain and spinal AVM catheter"],
     },
     ar: {
       slug: "avm",
-      title: "علاج التشوهات الشريانية الوريدية في المخ والعمود الفقري عن طريق القسطرة المخية",
+      title: "التشوهات الشريانية الوريدية في المخ",
       body: "التشوه الشرياني الوريدي (AVM) كتلة من أوعية غير طبيعية تتصل فيها الشرايين مباشرة بالأوردة متجاوزةً الأوعية الدقيقة الطبيعية. يولد معظم المرضى بالتشوه ولا يكتسبونه. وقد يُكتشف بعد نزيف أو تشنج أو بالمصادفة في أشعة، وقد يحدث أيضًا في العمود الفقري. لا يحتاج كل تشوه إلى علاج؛ فالفريق هو من يقرر بحسب حجمه وموضعه وتصريفه وتاريخ النزيف وصحتك العامة. والخيارات: المراقبة أو العلاج بالقسطرة أو الجراحة أو العلاج الإشعاعي المركّز أو الجمع بينها. وجدت دراسة كبيرة لتشوهات لم تنزف أن من عولجوا بأي تدخل كانت نتائجهم خلال السنوات الأولى أسوأ ممن اكتفوا بالمراقبة، ولهذا يُختار العلاج بعناية لكل شخص حسب وجود نزيف (أو احتمالية عالية للنزيف) أو درجة تعقيد التشوه. في العلاج بالقسطرة تُمرَّر قسطرة عبر الشرايين إلى داخل التشوه ثم يُحقن سائل شبه صمغي لسدّ الأوعية غير الطبيعية. ويتم العلاج في جلسة أو أكثر حسب حجم التشوه وتعقيده، ويُستخدم أحيانًا وحده وأحيانًا لتمهيد التشوه للجراحة أو العلاج الإشعاعي. من المخاطر: النزيف أو السكتة الدماغية أو ضعف جديد أو مشكلات في البصر أو الكلام، وفي حالات نادرة الوفاة. سيشرح الفريق الخطر في حالتك، وستحتاج فحوص متابعة. !!اطلب الإسعاف عند صداع مفاجئ شديد أو تشنج أو ضعف مفاجئ.!!",
       searchTerms: ["تشوه شرياني وريدي بالمخ", "علاج التشوهات الشريانية الوريدية", "قسطرة التشوه الشرياني الوريدي"],
     },
@@ -123,7 +124,7 @@ export const patientConditions: readonly PatientCondition[] = [
     slug: "stroke-thrombectomy",
     en: {
       slug: "stroke-thrombectomy",
-      title: "Mechanical thrombectomy for acute stroke",
+      title: "Stroke",
       urgentLead:
         "If you think someone is having a stroke, call emergency services now. Do not use this website or send a message. Look for face drooping, arm weakness and slurred speech, and note the time symptoms started.",
       body: "Most strokes happen when a clot blocks an artery in the brain. When a large artery is blocked, mechanical thrombectomy can remove the clot: a catheter is guided through an artery, usually from the groin or wrist, up to the clot, and a small device then traps the clot or sucks it out. Brain scans decide who can have it at the hospital, along with how long ago symptoms began and the size of the brain damage already caused by the blocked artery. It has been shown to help selected people up to 24 hours after a stroke, and some people also receive clot-dissolving medicine first. Not everyone can have thrombectomy, and it does not help everyone who has it. The procedure may be done under local anaesthetic with sedation, or under general anaesthetic, and afterwards you are looked after in a stroke unit or intensive care. Risks include bleeding in the brain, damage to the artery, and the clot not being fully removed. Rehabilitation and long-term follow-up are provided by neurology and rehabilitation teams, while Dr. Aggour treats the first, urgent stage, in the first few hours, at the hospitals where he works.",
@@ -131,7 +132,7 @@ export const patientConditions: readonly PatientCondition[] = [
     },
     ar: {
       slug: "stroke-thrombectomy",
-      title: "استخراج الجلطة الدماغية ميكانيكيًا (سحب الجلطة)",
+      title: "السكتة الدماغية",
       urgentLead:
         "إذا شككت في إصابة شخص بجلطة دماغية فاتصل بالإسعاف فورًا. لا تستخدم هذا الموقع ولا ترسل رسالة. انتبه إلى ميل الوجه وضعف الذراع وثقل الكلام، وسجّل وقت بدء الأعراض.",
       body: "تحدث معظم الجلطات الدماغية عندما تسدّ خثرة (جلطة) شريانًا في المخ. وعند انسداد شريان كبير يمكن إزالة الخثرة بالقسطرة: تُمرَّر قسطرة عبر شريان، غالبًا من أعلى الفخذ أو الرسغ، حتى الخثرة في المخ، ثم تلتقطها دعامة صغيرة أو تُسحب بالشفط. وتحدد فحوص الدماغ في المستشفى من يمكنه الاستفادة، ومعها الوقت المنقضي منذ بدء الأعراض وحجم الأنسجة التي تضررت بسبب الشريان المسدود. وقد ثبتت الفائدة لمرضى مختارين حتى 24 ساعة بعد الجلطة، ويتلقى بعض المرضى أولًا دواءً مذيبًا للخثرة. لا يناسب الاستخراج كل مريض، ولا يفيد كل من يُجرى له. قد يتم الإجراء بتخدير موضعي مع مهدئ أو بتخدير كلي، وبعده تُرعى في وحدة السكتة الدماغية أو العناية المركزة. من المخاطر: نزيف في المخ وتلف في الشريان وعدم إزالة الخثرة كاملة. يتولى التأهيل والمتابعة طويلة الأمد فريق الأعصاب والتأهيل، ويعالج الدكتور عجور المرحلة الأولى العاجلة، في الساعات الأولى، في المستشفيات التي يمارس فيها.",
@@ -142,13 +143,13 @@ export const patientConditions: readonly PatientCondition[] = [
     slug: "fistulas",
     en: {
       slug: "fistulas",
-      title: "Dural and carotid-cavernous fistula embolisation",
+      title: "Dural and carotid-cavernous fistulas",
       body: "A fistula is an abnormal direct link between an artery and a vein. A dural fistula sits in the covering around the brain or spinal cord, while a carotid-cavernous fistula sits behind the eye, where the carotid artery runs through a vein-filled space. The symptoms depend on where it is. Near the ear, it can cause a whooshing sound in time with your heartbeat (pulsatile tinnitus) and sometimes headache. Behind the eye, it can cause a red, swollen or bulging eye, double vision, eye pain or blurred vision. In the spine, it can cause slowly worsening leg weakness or numbness and bladder or bowel problems; this is often mistaken for other conditions, so tell your doctor if it is getting worse. Diagnosis uses MRI or CT scans, and often a catheter angiogram, which shows the abnormal flow best. In most cases a catheter is guided into the fistula and a liquid, coils or both are used to close the connection, while some low-risk fistulas are only watched. Risks include stroke, bleeding, and nerve or vision problems. Fistulas can return, so you will have follow-up imaging. !!Some fistulas can bleed. Call emergency services for a sudden severe headache.!!",
       searchTerms: ["dural arteriovenous fistula", "carotid-cavernous fistula", "spinal dural AVF"],
     },
     ar: {
       slug: "fistulas",
-      title: "علاج النواسير الشريانية الوريدية الجافية والسباتية الكهفية",
+      title: "النواسير الشريانية الوريدية الجافية والسباتية الكهفية",
       body: "الناسور اتصال مباشر غير طبيعي بين شريان ووريد. الناسور الجافي يقع في الغشاء القوي المحيط بالمخ أو الحبل الشوكي، والناسور السباتي الكهفي يقع خلف العين حيث يمرّ الشريان السباتي في حيّز مليء بالأوردة. وتختلف الأعراض بحسب الموضع: قرب الأذن يظهر صوت أزيز يتوافق مع نبض القلب (الطنين النابض) وأحيانًا صداع؛ وخلف العين يحدث احمرار العين أو تورمها أو بروزها، وازدواج الرؤية وألم العين أو تشوش البصر؛ وفي العمود الفقري يحدث ضعف أو تنميل في الساقين يزداد ببطء مع مشكلات في التبول أو التبرز، وكثيرًا ما يُظن أنه مرض آخر، فأخبر طبيبك إن كان يزداد سوءًا. يُشخَّص الناسور بالرنين أو الأشعة المقطعية، وغالبًا بقسطرة تشخيصية تُظهر مسار الدم غير الطبيعي بأوضح صورة. وفي أغلب الحالات تُمرَّر قسطرة إلى الناسور ويُستخدم سائل أو ملفّات أو كلاهما لإغلاق الاتصال، وبعض النواسير منخفضة الخطورة تُراقب فقط. من المخاطر: سكتة دماغية ونزيف ومشكلات في الأعصاب أو البصر، وقد يعود الناسور لذا ستجري فحوص متابعة. !!بعض النواسير قد تنزف. اتصل بالإسعاف عند صداع مفاجئ شديد.!!",
       searchTerms: ["ناسور شرياني وريدي جافي", "ناسور سباتي كهفي", "طنين الأذن النابض"],
     },
@@ -157,13 +158,13 @@ export const patientConditions: readonly PatientCondition[] = [
     slug: "venous-sinus-stenting",
     en: {
       slug: "venous-sinus-stenting",
-      title: "Venous sinus stenting",
+      title: "Tinnitus and benign intracranial hypertension",
       body: "Large veins inside the skull, called venous sinuses, drain blood from the brain. When one is narrowed (stenosed), pressure can build up, which can cause a whooshing sound in time with your heartbeat (pulsatile tinnitus) and, in some people, a condition called idiopathic intracranial hypertension (IIH), where pressure inside the head is raised for no clear reason. IIH causes headache that is often worse lying down or in the morning, brief greying-out of vision, double vision and a whooshing noise in the ear, and if untreated it can damage vision permanently. Not all tinnitus is due to sinus stenosis: most tinnitus has other causes, and a doctor needs to look for the cause of pulsatile tinnitus, which can include abnormal vessels, not just a narrowed vein. Assessment includes an eye examination, MR or CT scans of the veins, and sometimes a catheter test that measures pressure across the narrowing. In IIH, weight loss and medicines come first. Venous sinus stenting places a small mesh tube in the narrowed vein to hold it open, and it is considered for selected people with a proven narrowing and pressure difference, usually when other treatment has not worked. Stenting often improves swollen optic nerves and pulsatile tinnitus, while headache improves less reliably; the evidence so far comes more from observational studies than from randomised trials, so certainty is limited and trials are ongoing. Risks include bleeding, a clot in the stent, headache, and narrowing next to the stent, and you take blood-thinning tablets for a time afterwards. !!See an eye specialist urgently if your vision changes.!!",
       searchTerms: ["venous sinus stenting", "pulsatile tinnitus", "idiopathic intracranial hypertension"],
     },
     ar: {
       slug: "venous-sinus-stenting",
-      title: "دعامة الجيوب الوريدية",
+      title: "طنين الأذن وارتفاع ضغط المخ الحميد",
       body: "تصرّف أوردة كبيرة داخل الجمجمة تسمى الجيوب الوريدية الدم من المخ. وعند ضيق أحدها قد يرتفع الضغط، وقد يسبب ذلك صوت أزيز يتوافق مع نبض القلب (الطنين النابض)، وعند بعض المرضى حالة تسمى ارتفاع الضغط داخل الجمجمة مجهول السبب، حيث يرتفع الضغط داخل الرأس دون سبب واضح. ومن أعراضها صداع يشتد غالبًا في الاستلقاء أو صباحًا، وعتمة مؤقتة في الرؤية لثوانٍ، وازدواج الرؤية، وأزيز في الأذن، وإن لم تُعالج قد تضر بالبصر ضررًا دائمًا. وليس كل طنين سببه ضيق الجيوب الوريدية؛ فللطنين أسباب أخرى كثيرة، ويحتاج الطبيب إلى البحث عن سبب الطنين النابض، وقد يكون أوعية غير طبيعية وليس تضيق وريد فقط. يشمل التقييم فحص العين وأشعة بالرنين أو المقطعية للأوردة، وأحيانًا قسطرة تقيس الضغط عبر موضع الضيق. ويبدأ علاج ارتفاع الضغط بإنقاص الوزن والأدوية، أما الدعامة فتضع أنبوبًا شبكيًا صغيرًا في الوريد الضيق ليبقى مفتوحًا، وتُنظر لمرضى مختارين لديهم ضيق وفرق ضغط مثبتان، غالبًا عندما لا ينجح العلاج الآخر. كثيرًا ما تُحسّن الدعامة تورّم العصب البصري والطنين النابض، أما الصداع فيتحسن بدرجة أقل ثباتًا، وتأتي الأدلة حتى الآن من دراسات رصدية أكثر منها تجارب عشوائية، فاليقين محدود، والتجارب جارية. من المخاطر: نزيف وخثرة في الدعامة وصداع وضيق بجوار الدعامة، وتتناول مضادات الصفائح لفترة بعدها. !!راجع طبيب العيون سريعًا إذا تغيّرت رؤيتك.!!",
       searchTerms: ["طنين الأذن النابض", "ارتفاع ضغط المخ الحميد", "ارتفاع الضغط داخل الجمجمة مجهول السبب", "دعامة الجيوب الوريدية"],
     },
@@ -172,13 +173,13 @@ export const patientConditions: readonly PatientCondition[] = [
     slug: "carotid-intracranial-stenting",
     en: {
       slug: "carotid-intracranial-stenting",
-      title: "Neck and intracranial angioplasty and stenting",
+      title: "Carotid and cerebral artery stenosis",
       body: "Fatty deposits (plaque) can narrow the arteries in the neck (the carotid arteries) or inside the skull. A narrowed artery can reduce the blood flow the brain needs and cause a mini-stroke (TIA) or a stroke. Many people have no symptoms until the first TIA or stroke, and the narrowing is often found by chance, for example when a doctor hears a sound over the neck artery. Treatment for everyone is medicines and lifestyle: antiplatelets, cholesterol medicine, blood pressure and diabetes control, stopping smoking, and exercise. If narrowing in the neck has caused symptoms, opening the artery lowers the chance of another stroke, and it works best soon after symptoms. Two ways are used: surgery to clean out the artery (endarterectomy), or a stent placed through a catheter, in which a balloon (angioplasty) opens the artery and the stent holds it open. Large studies found similar overall results with different risks, and your age and the anatomy of your artery help decide; stenting is a minimally invasive procedure compared with surgery. For narrowing inside the skull, studies found that intensive medical treatment worked better than stenting, so stenting is kept for selected people who keep having symptoms despite the best medicines. Risks include stroke, bleeding, the artery narrowing again, and effects on the heart, and you take antiplatelets for a time afterwards. !!A TIA can look like sudden loss of vision in one eye, brief weakness or numbness on one side, or brief trouble speaking. Treat it as an emergency even if it passes, because a stroke can cause permanent brain damage or even death.!!",
       searchTerms: ["carotid stenting", "carotid stenosis", "TIA", "intracranial stenosis"],
     },
     ar: {
       slug: "carotid-intracranial-stenting",
-      title: "توسيع الشرايين وتركيب الدعامات في الرقبة او داخل الجمجمة",
+      title: "ضيق الشريان السباتي والأوعية المخية",
       body: "قد تضيّق الترسبات الدهنية (اللويحات) الشرايين في الرقبة (الشرايين السباتية) أو داخل الجمجمة، وقد يقلّل الشريان الضيق تدفق الدم اللازم للمخ ويسبب نوبة إقفارية عابرة أو جلطة دماغية كاملة. ولا يشعر كثير من المرضى بأعراض حتى النوبة الأولى المؤقتة أو الجلطة الكاملة، وكثيرًا ما يُكتشف الضيق بالمصادفة، كأن يسمع الطبيب صوتًا فوق شريان الرقبة. والعلاج للجميع هو الأدوية ونمط الحياة: مضادات الصفائح ودواء الكوليسترول وضبط الضغط والسكر والإقلاع عن التدخين والرياضة. وإذا سبّب الضيق في الرقبة أعراضًا فإن فتح الشريان يقلل احتمال جلطة جديدة، وأفضل نتائجه تكون بعد الأعراض بوقت قصير. تُستخدم طريقتان: جراحة لتنظيف الشريان، أو دعامة تُوضع بالقسطرة، حيث يفتح بالون الشريان (رأب الشريان) وتُبقيه الدعامة مفتوحًا. وجدت دراسات كبيرة نتائج متقاربة إجمالًا مع اختلاف المخاطر، ويساعد عمرك وتشريح الشريان في الاختيار، والعلاج بالقسطرة أقل صعوبة على المريض مقارنة بالتدخل الجراحي. أما الضيق داخل الجمجمة فقد وجدت الدراسات أن العلاج الدوائي المكثف فيه أفضل من الدعامة، لذلك تُخصَّص الدعامة لمرضى مختارين يستمر ظهور أعراضهم رغم أفضل الأدوية. من المخاطر: سكتة دماغية ونزيف وعودة ضيق الشريان وتأثير على القلب، وتتناول مضادات الصفائح لفترة بعد الإجراء. !!تبدو النوبة العابرة كفقدان مفاجئ للبصر في عين واحدة أو ضعف أو تنميل مؤقت في جانب من الجسم أو صعوبة مؤقتة في الكلام. تعامل معها كحالة طارئة حتى لو زالت، فالجلطة الدماغية الكاملة حالة خطيرة قد تسبب تلفًا دائمًا شديدًا بالمخ أو حتى الوفاة.!!",
       searchTerms: ["تضيق الشريان السباتي", "قسطرة الشريان السباتي", "علامات تنذر بالسكتة الدماغية"],
     },
@@ -187,13 +188,13 @@ export const patientConditions: readonly PatientCondition[] = [
     slug: "paediatric",
     en: {
       slug: "paediatric",
-      title: "Paediatric interventions, including vein of Galen embolization",
+      title: "Cerebral arteriovenous malformations in children",
       body: "Babies and children can have blood vessel problems of the brain and spine, including AVMs, fistulas, and rare malformations such as the vein of Galen malformation, a tangle where arteries connect straight into a large deep brain vein. Children are not small adults, and their management is different and specialised. In a vein of Galen malformation, newborns may have heart strain because of the large flow through the malformation, babies may have a growing head size because fluid collects, or seizures, and older children may have developmental delay. Embolisation closes the abnormal connections with a catheter, usually in stages, and the timing depends on how the baby's heart and brain are coping; the goal is often to reduce flow and protect the brain and heart, not always to close everything at once. Care involves a team of paediatric neurology, paediatric cardiology and intensive care, anaesthesia, neurosurgery and neuroradiology. Risks include bleeding, stroke, developmental problems and anaesthetic risks, and these are discussed with you individually. **Questions for parents:** What is the plan and timing? How will you protect my child's heart? What follow-up will be needed? !!Get urgent help if your child has a seizure, sudden weakness, repeated vomiting with unusual sleepiness, or breathing difficulty.!!",
       searchTerms: ["vein of Galen malformation", "paediatric AVM"],
     },
     ar: {
       slug: "paediatric",
-      title: "تدخلات الأطفال ومنها تشوه وريد جالين",
+      title: "التشوهات الشريانية الوريدية في الأطفال",
       body: "قد يصاب الرضّع والأطفال بمشكلات في أوعية المخ والعمود الفقري، منها التشوهات الشريانية الوريدية والنواسير وتشوهات نادرة مثل تشوه وريد جالين، وهو تشابك تتصل فيه الشرايين مباشرة بوريد عميق كبير في المخ. الأطفال ليسوا بالغين صغارًا، ويُخطَّط علاجهم مع طبيب ضمن اختصاصه قسطرة الأطفال المخية. ففي تشوه وريد جالين قد يعاني حديثو الولادة إجهادًا في القلب بسبب التدفق الكبير في التشوه، وقد يكبر حجم رأس الرضّع لتجمع السوائل أو تحدث لهم تشنجات، وقد يتأخر نموّ الأطفال الأكبر. ويغلق العلاج بالقسطرة (الانسداد) الاتصالات غير الطبيعية، وغالبًا على مراحل، ويتوقف التوقيت على قدرة قلب الرضيع ودماغه على التحمل؛ والهدف غالبًا تقليل التدفق وحماية الدماغ والقلب، وليس دائمًا إغلاق كل شيء مرة واحدة. ويشارك في الرعاية فريق من أعصاب الأطفال وقلب الأطفال والعناية المركزة والتخدير وجراحة المخ والأعصاب والأشعة العصبية. من المخاطر: نزيف وسكتة دماغية ومشكلات في النمو ومخاطر التخدير، وتُناقش معك بحسب حالة طفلك. **أسئلة للوالدين:** ما الخطة وتوقيتها؟ كيف ستحمون قلب طفلي؟ ما المتابعة المطلوبة؟ !!اطلب الإسعاف إذا أصيب طفلك بتشنج أو ضعف مفاجئ أو قيء متكرر مع نعاس غير معتاد أو صعوبة في التنفس.!!",
       searchTerms: ["تشوه وريد جالين", "علاج تشوهات أوعية المخ عند الأطفال"],
     },
@@ -217,13 +218,14 @@ export const patientConditions: readonly PatientCondition[] = [
     slug: "other-embolisation",
     en: {
       slug: "other-embolisation",
-      title: "Other embolisation: nosebleeds, tumours and trauma",
+      title: "Other Embolizations",
+      subtitle: "Nose Bleeds, Tumors and Trauma",
       body: "Embolisation closes blood vessels on purpose. A catheter is guided to the vessel, and tiny particles, coils or liquid block it. It is used where controlling blood flow helps. Most nosebleeds (epistaxis) stop with pressure, packing or cautery by an ear, nose and throat doctor. Embolisation is considered for a bleed that is severe or keeps coming back despite those steps, and the catheter blocks small branches of the artery supplying the nose. Risks are uncommon but real: stroke, facial pain or numbness, and damage to skin or tissue. Some tumours of the head, neck and brain have a rich blood supply, so embolisation before surgery can reduce bleeding during the operation, and it may also be used to relieve symptoms. After an injury to the head, face or neck, a damaged vessel may bleed or form a weak bulge, and embolisation can close it, sometimes as an emergency. The risks depend on the area, and the team will explain them before any planned procedure. !!Heavy nosebleed? Sit forward, pinch the soft part of the nose for 10 to 15 minutes, and go to an emergency department if it does not stop or you feel faint.!!",
       searchTerms: ["embolisation", "epistaxis embolisation", "tumour embolisation"],
     },
     ar: {
       slug: "other-embolisation",
-      title: "انسدادات علاجية أخرى: نزيف الانف (الرعاف) والأورام والإصابات",
+      title: "أمراض أخرى: نزيف الأنف والنزيف الحاد في المخ والأورام",
       body: "المقصود بالعلاج بالقسطرة هنا إغلاق الأوعية الدموية عمدًا: تُمرَّر قسطرة إلى الوعاء وتغلقه جسيمات دقيقة أو ملفّات أو سائل، ويُستخدم حيث يفيد التحكم في تدفق الدم. يتوقف معظم نزيف الأنف (الرعاف) بالضغط أو الحشو أو الكيّ على يد طبيب الأنف والأذن والحنجرة، ويُنظر في الانسداد بالقسطرة عند نزيف شديد أو يتكرر رغم هذه الخطوات، حيث تغلق القسطرة فروعًا صغيرة من الشريان المغذّي للأنف. ومخاطره غير شائعة لكنها حقيقية: سكتة دماغية وألم أو تنميل في الوجه وتلف في الجلد أو الأنسجة. وتمتلك بعض أورام الرأس والعنق والمخ إمدادًا دمويًا غزيرًا، فقد يقلل الانسداد قبل الجراحة النزيف أثناء العملية، وقد يُستخدم أيضًا لتخفيف الأعراض. وبعد إصابة في الرأس أو الوجه أو الرقبة قد ينزف وعاء متضرر أو يتكوّن فيه انتفاخ ضعيف، ويمكن إغلاقه بالانسداد، أحيانًا في حالة طارئة. وتختلف المخاطر بحسب المنطقة، وسيشرحها الفريق قبل أي إجراء مخطط له. !!نزيف أنف شديد؟ اجلس مائلًا إلى الأمام واضغط الجزء الرخو من الأنف 10 إلى 15 دقيقة، واذهب إلى الطوارئ إن لم يتوقف أو شعرت بدوار.!!",
       searchTerms: ["رعاف شديد", "انسداد الشرايين بالقسطرة", "سد أوعية الأورام قبل الجراحة"],
     },
@@ -239,6 +241,7 @@ export type ConditionListingLocale = "en" | "ar";
 export type ConditionListingItem = Readonly<{
   slug: string;
   title: string;
+  subtitle?: string;
   /** The full paragraph, markup stripped: what the home card clamps to three lines. */
   description: string;
   body: string;
@@ -387,6 +390,7 @@ export function getConditionListing(locale: ConditionListingLocale): readonly Co
     return {
       slug: condition.slug,
       title: page.title,
+      ...(page.subtitle ? { subtitle: page.subtitle } : {}),
       description: getConditionDescription(page),
       body: page.body,
       ...(page.urgentLead ? { urgentLead: page.urgentLead } : {}),

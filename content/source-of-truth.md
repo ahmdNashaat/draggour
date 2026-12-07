@@ -74,7 +74,7 @@ marked.
 | Item                               | Source                                                                           | Status                            | Current | Publish                                  |
 | ---------------------------------- | -------------------------------------------------------------------------------- | --------------------------------- | ------- | ---------------------------------------- |
 | English name: `Dr. Mohamed Aggour` | CV + Project Brief                                                               | VERIFIED                          | N/A     | `YES` — already in use                   |
-| Arabic name: `د. محمد عجور`        | Client correction 2026-09-28 (was `د. محمد عجور`); in build (`messages/ar.json`) | APPROVED — client spelling        | N/A     | `YES` — client decision                   |
+| Arabic name: `دكتور محمد عبد الفتاح عجور` | Doctor review 2026-12-06; displayed in the Home hero | APPROVED — doctor wording | N/A | `YES` — client decision |
 | French name                        | —                                                                                | NOT IN CV                         | N/A     | `NO` — French copy not activated (D-019) |
 | Portrait                           | Client asset `public/images/doctor/dr-mohamed-aggour.png` (received 2026-09-28; transparent cutout, 1024×1536) | ASSET RECEIVED — not approved     | N/A     | `NO` — doctor approval required          |
 | Logo                               | Raster assets in `public/brand/` + `app/icon.png` (see §23)                      | PROTOTYPE RASTER — not approved   | N/A     | `NO` — visual approval + SVG master      |
@@ -84,7 +84,7 @@ marked.
 | Item                                              | Source                                         | Status            | Current                   | Publish                  |
 | ------------------------------------------------- | ---------------------------------------------- | ----------------- | ------------------------- | ------------------------ |
 | `Consultant Interventional Neuroradiologist` (EN) | Project Brief §1, consistent with CV positions | VERIFIED FROM CV  | NEEDS DOCTOR CONFIRMATION | `NO` — awaiting approval |
-| `استشاري الأشعة التداخلية العصبية` (AR)           | In build                                       | Translation by us | NEEDS DOCTOR CONFIRMATION | `NO` — awaiting approval |
+| `خبير الأشعة التداخلية وقسطرة المخ` (AR) | Doctor review; client decision D-064 (2026-12-07) | APPROVED — doctor wording | N/A | `YES` — client decision |
 | Any additional title / fellowship post-nominals   | CV, Degrees section                            | VERIFIED FROM CV  | NEEDS DOCTOR CONFIRMATION | `NO` — awaiting approval |
 
 ## 3. Current positions
@@ -237,7 +237,7 @@ copied verbatim.
 | Arterial and venous access including radial and direct neck punctures                                                                            | CV     | VERIFIED FROM CV | NEEDS DOCTOR CONFIRMATION | `NO`    |
 | Paediatric interventions including vein of Galen embolisation                                                                                    | CV     | VERIFIED FROM CV | NEEDS DOCTOR CONFIRMATION | `NO`    |
 
-Clinical expertise maps onto the six approved condition destinations (§19) —
+Clinical expertise maps onto the ten approved condition destinations (§19) —
 it does not create new condition pages.
 
 ## 14. Clinical activity (annual figures — **T3, do not publish by default**)
@@ -310,7 +310,7 @@ split into the approved Biography structure (Project Brief §5).
 
 | Item                                   | Value                                                                | Source | Status           | Publish                                       |
 | -------------------------------------- | -------------------------------------------------------------------- | ------ | ---------------- | --------------------------------------------- |
-| LinkedIn                               | `https://www.linkedin.com/in/mohamed-aggour-1414a941`                | CV     | VERIFIED FROM CV | `NO` — destination link only, no counts/feed  |
+| LinkedIn                               | `https://www.linkedin.com/in/mohamed-aggour-1414a941`                | CV; doctor review D-063 | APPROVED — doctor/client | `YES` — Home, Biography, Contact; destination only, no counts/feed |
 | Twitter / X                            | `https://x.com/Aggour` (replaces the bare `@Aggour` handle)          | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
 | ESMINT executive committee profile     | `https://www.esmint.eu/executive-committee/mohamed-aggour/`          | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
 | eMedEvents speaker profile             | `https://www.emedevents.com/speaker-profile/mohamed-aggour`          | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
@@ -320,9 +320,9 @@ split into the approved Biography structure (Project Brief §5).
 | YouTube (official channel)             | —                                                                    | —      | NOT IN CV        | `NO` — `[APPROVAL REQUIRED]` (D-004)          |
 | Other social                           | —                                                                    | —      | NOT IN CV        | `NO` — footer shows placeholder               |
 
-Destination links only: no follower counts, no embedded activity.
-The five links confirmed by the doctor on 2026-10-06 (D-042) render on
-`/contact` only; `/biography` carries none.
+Destination links only: no follower counts, no embedded activity. The five
+links confirmed on 2026-10-06 (D-042) remain on `/contact`; LinkedIn is also
+linked from Home and Biography by the later doctor request (D-063).
 
 ## 17. Statements / claims requiring explicit approval (T3)
 
@@ -364,20 +364,24 @@ tone calm and credible (`AGENTS.md` — elegant, professional, minimal).
 
 # Part B — Site content not covered by the CV
 
-## 19. Conditions (six — D-006, Project Brief §5)
+## 19. Conditions (ten — D-037, D-063)
 
-| #   | English                    | Arabic (in build)               | French                | Status                           |
-| --- | -------------------------- | ------------------------------- | --------------------- | -------------------------------- |
-| 1   | Brain Aneurysm             | تمدد الأوعية الدموية الدماغية   | `[APPROVAL REQUIRED]` | EN approved (brief) · AR pending |
-| 2   | Stroke                     | السكتة الدماغية                 | `[APPROVAL REQUIRED]` | same                             |
-| 3   | AVM                        | التشوه الشرياني الوريدي         | `[APPROVAL REQUIRED]` | same                             |
-| 4   | Carotid Stenosis           | تضيق الشريان السباتي            | `[APPROVAL REQUIRED]` | same                             |
-| 5   | Venous Sinus Disorders     | اضطرابات الجيوب الوريدية        | `[APPROVAL REQUIRED]` | same                             |
-| 6   | Chronic Subdural Haematoma | الورم الدموي المزمن تحت الجافية | `[APPROVAL REQUIRED]` | same                             |
+| # | English | Arabic (reviewed heading) | French | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Diagnostic cerebral angiography | قسطرة المخ التشخيصية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 2 | Brain aneurysm | تمدد الأوعية الدموية في المخ (أم الدم) | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 3 | Brain and spinal arteriovenous malformations | التشوهات الشريانية الوريدية في المخ | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 4 | Stroke | السكتة الدماغية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 5 | Dural and carotid-cavernous fistulas | النواسير الشريانية الوريدية الجافية والسباتية الكهفية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 6 | Tinnitus and benign intracranial hypertension | طنين الأذن وارتفاع ضغط المخ الحميد | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 7 | Carotid and cerebral artery stenosis | ضيق الشريان السباتي والأوعية المخية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 8 | Cerebral arteriovenous malformations in children | التشوهات الشريانية الوريدية في الأطفال | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 9 | Chronic subdural haematoma | النزيف المزمن تحت الجافية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 10 | Other Embolizations — Nose Bleeds, Tumors and Trauma | أمراض أخرى: نزيف الأنف والنزيف الحاد في المخ والأورام | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
 
-No seventh condition. Clinical explanatory copy per condition: APPROVAL
-REQUIRED. Section 13 (clinical expertise) supports these pages; it does not add
-pages.
+The Arabic section label is «التدخلات» (D-063). Replacement explanatory copy
+remains pending the doctor's later submission. Section 13 (clinical expertise)
+supports these pages; it does not add pages.
 
 ## 20. Professional Activities (client-approved name, 2026-09-28)
 
@@ -435,8 +439,8 @@ as `[APPROVAL REQUIRED]` and are needed before the related handling
 - **Logo direction:** the delivered **AGGOUR** emblem pack (D-044): a circular
   brain/circuit mark in flat colour and mono-light vectors — the v2 retinted
   delivery replaced the v1 traced pair, and mono-dark is retired (D-054). The
-  header shows the emblem with a localized live-text wordmark — `AGGOUR` on
-  the EN site, `عجـــور` on the AR site — while the footer lockup and its
+  header shows the emblem with the English live-text wordmark `AGGOUR` on both
+  EN and AR sites (D-065), while the footer lockup and its
   tagline (`Interventional Neuroradiology` / `Brain & Spine`, one segment per
   line, the stack centred inside a lockup that shares the header lockup's
   container-edge alignment) stay English in both

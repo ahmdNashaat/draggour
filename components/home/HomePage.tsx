@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getBiographyContent } from "@/content/biography";
 import { getConditionListing } from "@/content/patient-conditions";
 import { getLocalizedPath, siteIdentity, type Locale } from "@/content/site";
+import { getAppointmentHref } from "@/content/whatsapp";
 
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { buildPersonJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
@@ -32,7 +33,9 @@ export async function HomePage({ locale }: HomePageProps) {
   const personJsonLd = buildPersonJsonLd();
   const conditionListing = getConditionListing(locale === "ar" ? "ar" : "en");
   // Same source as the biography page, so the preview can never drift from it.
-  const biographySummary = getBiographyContent(locale).summary;
+  const biography = getBiographyContent(locale);
+  const biographySummary = biography.summary;
+  const linkedInUrl = biography.externalLinks.find((item) => item.title === "LinkedIn")?.detail;
   const preview = splitFirstSentence(biographySummary[0]);
 
   return (
@@ -40,27 +43,18 @@ export async function HomePage({ locale }: HomePageProps) {
       <section className="home-hero" aria-labelledby="home-title">
         <div className="site-container home-hero__grid">
           <div className="home-hero__content">
-            <h1 id="home-title">{siteIdentity.localizedName[locale]}</h1>
+            <h1 id="home-title">
+              {locale === "ar" ? (
+                <>
+                  <span>دكتور</span>
+                  <span>محمد عبد الفتاح عجور</span>
+                </>
+              ) : siteIdentity.localizedName[locale]}
+            </h1>
             <p className="home-hero__title">{siteIdentity.professionalTitle[locale]}</p>
             {t.has("hero.plainLine") ? (
               <p className="home-hero__plain">{t("hero.plainLine")}</p>
             ) : null}
-            {/* Order: name → title → CTAs → lockup. The D-054 lockup leads out
-                below the buttons so the primary CTA clears the fold at
-                1440×900 and 1366×768 (UI/UX committee S1; the lockup itself
-                is untouched — client decision D-054). */}
-            <div className="home-hero__actions">
-              <Link className="button button--primary" href={getLocalizedPath(locale, "/remote-consultation")}>
-                {t("hero.cta")}
-                <span aria-hidden="true" className="button__arrow">
-                  →
-                </span>
-              </Link>
-              <Link className="text-link" href={getLocalizedPath(locale, "/biography")}>
-                {t("hero.secondaryCta")}
-              </Link>
-            </div>
-            <Logo className="home-hero__logo" name={logoNameFor(locale)} size="hero" tone="color" variant="stacked" />
           </div>
 
           <div className="home-hero__portrait">
@@ -76,6 +70,20 @@ export async function HomePage({ locale }: HomePageProps) {
               />
             </div>
           </div>
+
+          <div className="home-hero__actions">
+            <Link className="text-link" href={getLocalizedPath(locale, "/biography")}>
+              {t("hero.secondaryCta")}
+            </Link>
+            <Link className="button button--primary" href={getAppointmentHref(locale)}>
+              {t("appointment.cta")}
+              <span aria-hidden="true" className="button__arrow">→</span>
+            </Link>
+            <Link className="text-link" href={getLocalizedPath(locale, "/remote-consultation")}>
+              {t("hero.cta")}
+            </Link>
+          </div>
+          <Logo className="home-hero__logo" name={logoNameFor(locale)} size="hero" tone="color" variant="stacked" />
         </div>
       </section>
 
@@ -94,6 +102,11 @@ export async function HomePage({ locale }: HomePageProps) {
             <ArrowLink href={getLocalizedPath(locale, "/biography")}>
               {t("biography.cta")}
             </ArrowLink>
+            {linkedInUrl ? (
+              <a className="text-link home-biography__linkedin" href={linkedInUrl} rel="noopener noreferrer" target="_blank">
+                {t("biography.linkedin")}
+              </a>
+            ) : null}
           </div>
         </div>
       </section>
@@ -109,7 +122,10 @@ export async function HomePage({ locale }: HomePageProps) {
             {conditionListing.map((condition) => (
               <li key={condition.slug}>
                 <Link className="condition-card" href={getLocalizedPath(locale, `/conditions/${condition.slug}`)}>
-                  <h3 className="condition-card__title">{condition.title}</h3>
+                  <h3 className="condition-card__title">
+                    {condition.title}
+                    {condition.subtitle ? <span className="condition-title__subtitle">{condition.subtitle}</span> : null}
+                  </h3>
                   <p className="condition-card__description">{condition.description}</p>
                   <svg
                     aria-hidden="true"
@@ -147,6 +163,22 @@ export async function HomePage({ locale }: HomePageProps) {
         </div>
       </section>
 
+      <section className="home-appointment" id="appointment" aria-labelledby="appointment-title">
+        <div className="site-container">
+          <div className="home-appointment__card">
+            <SectionHeading
+              id="appointment-title"
+              title={t("appointment.title")}
+              description={t("appointment.description")}
+            />
+            <Link className="button button--primary" href={getAppointmentHref(locale)}>
+              {t("appointment.cta")}
+              <span aria-hidden="true" className="button__arrow">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="home-consultation" id="remote-consultation" aria-labelledby="consultation-title">
         <div className="site-container home-consultation__grid">
           <SectionHeading
@@ -156,10 +188,11 @@ export async function HomePage({ locale }: HomePageProps) {
             description={t("consultation.description")}
           />
           <div className="home-consultation__details">
+            <p className="consultation-steps__label">{t("consultation.stepsLabel")}</p>
             <ol className="consultation-steps">
-              {(["request", "review", "coordination"] as const).map((step, index) => (
+              {(["request", "review", "coordination"] as const).map((step) => (
                 <li key={step}>
-                  <span className="consultation-steps__number">0{index + 1}</span>
+                  <span aria-hidden="true" className="consultation-steps__number">—</span>
                   <span>{t(`consultation.steps.${step}`)}</span>
                 </li>
               ))}

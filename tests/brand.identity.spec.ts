@@ -9,10 +9,10 @@ const homeLabel: Record<(typeof locales)[number], string> = {
 };
 
 for (const locale of locales) {
-  test(`${locale} shell uses the shared logo lockup with a localized header wordmark`, async ({ page }) => {
+  test(`${locale} shell uses the shared English AGGOUR wordmark`, async ({ page }) => {
     await page.goto(`/${locale}`);
 
-    // The visible wordmark follows the page language: AGGOUR on EN, عجـــور on AR.
+    // The wordmark remains AGGOUR in English in both locales.
     const wordmark = logoNameFor(locale);
 
     // Header: horizontal, colour emblem + live wordmark, localized link name.
@@ -28,15 +28,13 @@ for (const locale of locales) {
     await expect(headerEmblem).toHaveAttribute("src", /aggour-emblem-flat\.svg/);
     await expect(headerEmblem).toHaveAttribute("alt", "");
 
-    // The name span carries its own language/direction so the Arabic wordmark
-    // is announced and shaped as Arabic inside the English lockup box.
+    // The English wordmark keeps LTR text direction in both locales.
     const headerName = page.locator("header .logo__name");
     await expect(headerName).toHaveText(wordmark);
-    await expect(headerName).toHaveAttribute("lang", locale === "ar" ? "ar" : "en");
-    await expect(headerName).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+    await expect(headerName).toHaveAttribute("lang", "en");
+    await expect(headerName).toHaveAttribute("dir", "ltr");
 
-    // Footer: stacked, light emblem, name + tagline — the footer name stays
-    // English in every locale (the localization is a header-only decision).
+    // Footer: stacked, light emblem, name + tagline, all in English.
     const footerLockup = page.locator("footer .logo--stacked.logo--light");
     await expect(footerLockup).toHaveAttribute("lang", "en");
     await expect(footerLockup).toHaveAttribute("dir", "ltr");

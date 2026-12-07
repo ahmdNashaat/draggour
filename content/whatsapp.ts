@@ -1,4 +1,4 @@
-import { type Locale } from "@/content/site";
+import { getLocalizedPath, type Locale } from "@/content/site";
 
 /**
  * WhatsApp hand-off for the remote-consultation CTA (DECISIONS.md D-036).
@@ -47,4 +47,9 @@ export function getConsultationWhatsappUrl(locale: Locale): string | null {
   if (!number || !digitsOnly.test(number)) return null;
 
   return `https://wa.me/${number}?text=${encodeURIComponent(consultationWhatsapp.greeting[locale])}`;
+}
+
+/** Appointment CTA: use the direct WhatsApp hand-off once its public number is supplied. */
+export function getAppointmentHref(locale: Locale): string {
+  return getConsultationWhatsappUrl(locale) ?? getLocalizedPath(locale, "/remote-consultation");
 }

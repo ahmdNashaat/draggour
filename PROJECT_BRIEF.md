@@ -57,13 +57,18 @@ Full professional profile containing approved:
 Research is presented inside Biography only. V1 has no separate research platform or research page (D-005).
 
 ### Conditions
-Six initial condition destinations:
-- Brain Aneurysm
+Ten condition destinations, with patient-facing headings describing the disease
+or clinical topic rather than the procedure:
+- Diagnostic cerebral angiography
+- Brain aneurysm
+- Brain and spinal arteriovenous malformations
 - Stroke
-- AVM
-- Carotid Stenosis
-- Venous Sinus Disorders
-- Chronic Subdural Haematoma
+- Dural and carotid-cavernous fistulas
+- Tinnitus and benign intracranial hypertension
+- Carotid and cerebral artery stenosis
+- Cerebral arteriovenous malformations in children
+- Chronic subdural haematoma
+- Other embolisations: nose bleeds, tumours and trauma
 
 Keep them concise and oriented toward the appropriate consultation path rather than large educational articles.
 

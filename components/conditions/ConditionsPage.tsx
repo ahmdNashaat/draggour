@@ -74,6 +74,7 @@ export async function ConditionsPage({ locale }: ConditionsPageProps) {
                 <h2 className="condition-index__title">
                   <Link href={getLocalizedPath(locale, `/conditions/${condition.slug}`)}>
                     {condition.title}
+                    {condition.subtitle ? <span className="condition-title__subtitle">{condition.subtitle}</span> : null}
                   </Link>
                 </h2>
                 <div className="condition-row__content">

@@ -89,8 +89,8 @@ test("the topic graph connects Home, Biography, Conditions, E-learning and consu
     await page.goto(`/${locale}`);
     const homeTitle = await page.title();
     const homeDescription = await page.locator('meta[name="description"]').getAttribute("content");
-    expect(homeTitle).toContain(locale === "ar" ? "خبير الأشعة التداخلية وقسطرة المخ العلاجية" : "Interventional Neuroradiologist");
-    expect(homeDescription).toContain(locale === "ar" ? "خبير الأشعة التداخلية وقسطرة المخ العلاجية" : "Interventional Neuroradiologist");
+    expect(homeTitle).toContain(locale === "ar" ? "خبير الأشعة التداخلية وقسطرة المخ" : "Interventional Neuroradiologist");
+    expect(homeDescription).toContain(locale === "ar" ? "خبير الأشعة التداخلية وقسطرة المخ" : "Interventional Neuroradiologist");
     await expect(page.locator(`main a[href="/${locale}/biography"]`).first()).toHaveAttribute("href", `/${locale}/biography`);
 
     // Every home card links straight to a current document slug: no legacy slug
@@ -107,7 +107,10 @@ test("the topic graph connects Home, Biography, Conditions, E-learning and consu
     const eLearningLink = page.locator(`main a[href="/${locale}/e-learning"]`);
     await expect(eLearningLink).toHaveCount(2);
     await expect(page.getByRole("link", { name: locale === "ar" ? "استكشف صفحة التعليم الطبي" : "View the E-learning page" })).toHaveAttribute("href", `/${locale}/e-learning`);
-    await expect(page.locator(`main a[href="/${locale}/remote-consultation"]`)).toHaveCount(3);
+    await expect(page.locator(`.home-hero__actions a[href="/${locale}/remote-consultation"]`)).toHaveCount(1);
+    await expect(page.locator(`#remote-consultation a[href="/${locale}/remote-consultation"]`)).toHaveCount(2);
+    await expect(page.locator(".home-hero__actions a.button--primary")).toHaveCount(1);
+    await expect(page.locator("#appointment a.button--primary")).toHaveCount(1);
 
     // Closing quick-link sections are removed; the topic graph is held by the
     // header and footer navigation on every page.

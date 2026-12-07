@@ -47,9 +47,9 @@ from the launch sitemap until French content is approved (D-019).
 
 | Page / section | Proposed localized route | Purpose | Primary audience | Primary CTA | Secondary CTA | Main source sections | SEO importance | Content approval requirements |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Home | `/[locale]` | Establish identity, authority, entry points, and the next step. | Patients/families; physicians/referrers | Remote consultation | Biography; Conditions; E-learning | Project Brief §5; source §§1–2, 19–22; D-004, D-006, D-025 | Critical entity and navigation page | Name is approved for use; title, statement, portrait, logo, section copy, Arabic naming, and all final localized copy require approval where marked in the source. |
+| Home | `/[locale]` | Establish identity, authority, entry points, and the next step. | Patients/families; physicians/referrers | Appointment request; Remote consultation | Biography; Conditions; E-learning; LinkedIn | Project Brief §5; source §§1–2, 16, 19–22; D-004, D-006, D-025, D-063, D-064, D-065 | Critical entity and navigation page | Arabic Home name/title and LinkedIn destination are approved; portrait, final emblem approval, and other copy remain gated where marked in the source. |
 | Biography | `/[locale]/biography` | Present the approved professional profile and authority information. | Patients/families; physicians; academic/professional contacts | Remote consultation | E-learning; approved external professional links | Project Brief §5; source §§3–13, 15–18; D-003, D-005, D-028 | Critical authority page | Rewrite and approve all biography copy; resolve CF1–CF4; confirm current positions, societies, claims, and any selected publications. |
-| Conditions index | `/[locale]/conditions` | Give visitors concise, understandable routes to the six approved condition topics. | Patients/families; referrers | Select a condition / Remote consultation | Biography | Project Brief §5; source §§13, 19; D-006 | High topical and conversion importance | Condition names are listed in the brief/source; explanatory copy, Arabic labels, and medical wording require approval. |
+| Conditions index | `/[locale]/conditions` | Give visitors concise, understandable routes to the ten reviewed condition topics. | Patients/families; referrers | Select a condition / Remote consultation | Biography | D-037; D-063 | High topical and conversion importance | Use the reviewed disease/topic headings; explanatory copy remains pending the doctor's later submission. |
 | Brain Aneurysm | `/[locale]/conditions/brain-aneurysm` | Provide a concise, consultation-oriented entry point for the condition. | Patients/families; referrers | Remote consultation | Conditions index | source §§13, 19; D-006 | High topical importance | No approved description exists. All medical explanation, scope, and emergency wording require approval. |
 | Stroke | `/[locale]/conditions/stroke` | Provide a concise, consultation-oriented entry point for the condition. | Patients/families; referrers | Remote consultation | Conditions index | source §§13, 15, 19; D-006; CONSULTATION_FLOW §3 | High topical importance | No approved description exists. Emergency handling must be explicit, approved, and must stop the normal flow. |
 | AVM | `/[locale]/conditions/avm` | Provide a concise, consultation-oriented entry point for the condition. | Patients/families; referrers | Remote consultation | Conditions index | source §§13, 19; D-006 | High topical importance | No approved description exists. Clinical wording and any procedure references require approval. |
@@ -77,8 +77,8 @@ from the launch sitemap until French content is approved (D-019).
 
 | Source section | Website destination | Public website use | Status | Rewrite / approval treatment | Publication boundary |
 | --- | --- | --- | --- | --- | --- |
-| §1 Identity | Home; global shell; Biography | Name, approved portrait, and approved visual identity | `VERIFIED` for English name; `APPROVAL REQUIRED` for Arabic spelling, portrait, and logo | Use the English name already approved for current use. Rewrite/approve localized name handling and approve final visual assets. | No unapproved Arabic spelling, portrait, or proposed monogram as final brand asset. |
-| §2 Professional titles | Home; Biography; metadata where approved | Professional title | `VERIFIED` from Project Brief/CV; `APPROVAL REQUIRED` before publication | Use as a candidate factual title, then obtain doctor confirmation in EN and AR. Do not add fellowships or post-nominals without approval. | No additional title or post-nominals from inference. |
+| §1 Identity | Home; global shell; Biography | Name, portrait, and visual identity | Arabic Home display name approved by doctor review; English name verified; portrait and final emblem approval remain open | Use `دكتور محمد عبد الفتاح عجور` in the Arabic Home hero. Keep the AGGOUR wordmark in English in both locales (D-065). | No unapproved portrait or proposed monogram as a final brand asset. |
+| §2 Professional titles | Home; Biography; metadata where approved | Professional title | Arabic wording approved by D-064; English title remains `APPROVAL REQUIRED` | Use `خبير الأشعة التداخلية وقسطرة المخ` in Arabic. Do not add fellowships or post-nominals without approval. | No additional title or post-nominals by inference. |
 | §3 Current positions and §3.1 CF1–CF4 | Biography; possibly Professional Activities | Current roles and affiliations | `NEEDS CURRENT VERIFICATION`; conflicts CF1–CF4 | Resolve every conflict and confirm current status before rewriting. | Do not publish unresolved current positions, present-tense roles, or an experience figure. |
 | §4 Previous clinical positions | Biography / career history | Historical career timeline | `VERIFIED`; `READY FOR WEB COPY` after approval | Rewrite dates and roles into a concise timeline; confirm Royal London Hospital is historical under CF3. | Do not describe a past position as current. |
 | §5 Previous non-clinical/academic positions | Biography; Professional Activities | Historical leadership and editorial activity | `VERIFIED`; some items `NEEDS CURRENT VERIFICATION` | Separate historical milestones from current positions; resolve journal/ESMINT/PAIRS currency. | Do not publish current-sounding roles without confirmation. |
@@ -89,13 +89,13 @@ from the launch sitemap until French content is approved (D-019).
 | §10 Publications | Biography | Selected publications or external PubMed destination | PubMed link `VERIFIED` but not approved for publication; selected list `APPROVAL REQUIRED` | Doctor chooses whether to show a curated list, link only, or neither; rewrite titles/intro if used. | No uncurated publication list or implied publication claims. |
 | §11 ESMINT detail | Biography; Professional Activities | Historical leadership, collaboration, award, guideline, and congress activity | `VERIFIED`; `NEEDS CURRENT VERIFICATION`; T3 details `APPROVAL REQUIRED` | Confirm roles and decide which factual milestones are useful. | Do not publish unresolved role status or promotional congress claims. |
 | §12 PAIRS detail | Biography; Professional Activities | Historical/current PAIRS roles and regional teaching activity | `NEEDS CURRENT VERIFICATION` under CF2; claims require approval | Resolve the conflicting current title and rewrite only approved facts. | No “world-class” or similar superlative without explicit approval. |
-| §13 Clinical expertise | Biography; six Conditions pages | Factual areas of clinical expertise supporting concise condition routes | `VERIFIED`; `READY FOR WEB COPY` after doctor approval | Group and rewrite clinically careful summaries; map only relevant facts to each condition. | Do not turn the list into guarantees, outcomes, or an exhaustive medical encyclopedia. |
+| §13 Clinical expertise | Biography; ten Conditions pages | Factual areas of clinical expertise supporting concise condition routes | `VERIFIED`; `READY FOR WEB COPY` after doctor approval | Group and rewrite clinically careful summaries; map only relevant facts to each condition. | Do not turn the list into guarantees, outcomes, or an exhaustive medical encyclopedia. |
 | §14 Annual clinical activity | Biography only if explicitly approved | Optional activity figures | `NEEDS CURRENT VERIFICATION`; T3 | Doctor must confirm currentness and separately approve publication. | Do not publish any figures by default. |
 | §15 Biography draft | Biography source material | Historical narrative to be restructured | `SOURCE ONLY`; `APPROVAL REQUIRED` | Rewrite into the Biography blueprint; update tense, positions, CF4, and every T3 claim. | Never publish the CV paragraph verbatim. |
-| §16 Professional links | E-learning; Biography; Contact; footer only where approved | Approved external destinations | Links are `VERIFIED` or `APPROVAL REQUIRED` individually | Use destination links only. Confirm handles, URLs, and public relevance. | No feeds, follower counts, embedded activity, or invented social URLs. |
+| §16 Professional links | Home; Biography; Contact; E-learning; footer only where approved | Approved external destinations | LinkedIn is approved for Home, Biography, and Contact by D-063; other destinations remain individually gated | Use destination links only. Confirm handles, URLs, and public relevance for other profiles. | No feeds, follower counts, embedded activity, or invented social URLs. |
 | §17 Claims requiring explicit approval | Biography / Professional Activities only if selected | Possible claims, figures, company names, and superlatives | `APPROVAL REQUIRED` | Doctor decides approve, soften, or drop each claim. | Default is not to publish. Prefer verifiable, restrained facts. |
 | §18 Items not to publish | None | Internal guardrails | `NOT FOR PUBLICATION` | Use as exclusion rules during copywriting and QA. | No patient-identifying material, outcomes, guarantees, contact values not sourced, emergency numbers, or unapproved claims. |
-| §19 Conditions | Conditions index and six detail pages | Six condition names and future approved explanations | Names are recorded; Arabic/French labels and explanations are `APPROVAL REQUIRED` | Rewrite concise medical copy after doctor review. | No seventh condition and no unsupported treatment advice. |
+| §19 Conditions | Conditions index and ten detail pages | Ten condition headings and explanatory copy | Headings follow the doctor's review; explanatory copy remains pending | Keep the reviewed headings; update explanatory copy only after the doctor supplies it. French remains inactive. | Do not add unsupported treatment advice or unapproved medical explanations. |
 | §20 Professional Activities | Professional Activities | IA label and exactly three categories | Category structure `VERIFIED` and approved by D-027; items still require approval | Use the exact title `Professional Activities`; curate items from §§8, 9, and 12. | Do not add Media, Podcasts, Press, or a fourth category. |
 | §21 Consultation information | Remote Consultation | Operational values and approved flow copy | Flow facts `VERIFIED` from project decisions; all operational values `APPROVAL REQUIRED` | Configure only after approval of fee, duration, locations, contacts, languages, consent, and wording. | Never imply appointment, payment, diagnosis, or emergency handling is confirmed at submission. |
 | §22 Contact and legal | Contact; Legal / Privacy | Contact destinations and legal copy | `APPROVAL REQUIRED` except traceable links in §16 | Obtain exact values and approved legal text before publication. | No guessed email, number, address, legal wording, or emergency number. |
@@ -120,7 +120,7 @@ distinct.
 | Professional Leadership | §§3, 5, 11, 12 | ESMINT board/chair role; ESMINT congress roles; PAIRS board/co-chair/program/president roles; Foundation role | Do not merge former and current leadership; resolve CF1 and CF2 first | CF1, CF2; role wording is `NEEDS CURRENT VERIFICATION` |
 | Professional Milestones | §§5, 11, 12 | ESMINT congress presidency/vice-presidency; award/guideline/collaboration milestones; historical PAIRS activity | Date and label historical milestones; omit promotional detail unless approved | ESMINT 2022 detail is T3; `APPROVAL REQUIRED` |
 | Clinical Expertise | §13 and relevant items in §15 | Diagnosis/strategy/follow-up; angiography; aneurysm, AVM, fistula, subdural, venous sinus, stroke, stenosis, access, and paediatric procedure groups | Present as factual scope, not a promise or outcome claim | `READY FOR WEB COPY` after doctor approval; Q10 must be softened or approved |
-| External Professional Links | §16 | LinkedIn, PubMed, approved official profiles, and approved YouTube destination | Links only; no feeds or counts | LinkedIn/PubMed are source-recorded but publication still follows approval; YouTube and other profiles require approval |
+| External Professional Links | §16 | LinkedIn, PubMed, approved official profiles, and approved YouTube destination | Links only; no feeds or counts | LinkedIn URL and placement are approved by D-063; remaining destinations are individually gated |
 
 ### Biography exclusions
 
@@ -133,7 +133,7 @@ distinct.
 
 ## 4. Conditions mapping
 
-The six pages are concise pathways to an appropriate next step. The source
+The ten pages are concise pathways to an appropriate next step. The source
 contains condition names and relevant clinical-expertise items, but it does
 not contain approved patient-facing descriptions for these pages.
 
@@ -271,7 +271,7 @@ variants.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Home | Find the official professional identity and next step | Dr. Mohamed Aggour; interventional neuroradiology | Official name + approved professional title | Concise official identity, approved scope, and consultation pathway | Person / official professional website | Biography, Conditions, E-learning, Remote Consultation | `ProfilePage` / `Person` if requirements are met | Final title, statement, approved portrait/logo, approved localized copy |
 | Biography | Evaluate professional background and expertise | Biography of Dr. Mohamed Aggour | Name + Biography + approved professional identity | Approved overview of career, qualifications, expertise, academic activity | Person | Home, Conditions, E-learning, Consultation | `ProfilePage`, `Person`, `BreadcrumbList` where justified | Approved biography, current positions, conflicts, selected research/publications |
-| Conditions index | Find relevant condition topics and a next step | Six approved condition areas | Name + Conditions + approved professional identity | Concise orientation to six approved condition pathways | Condition topic collection / professional service | Each condition detail, Biography, Consultation | `BreadcrumbList`; page type only if justified | Approved index introduction and Arabic labels |
+| Conditions index | Find relevant condition topics and a next step | Ten reviewed condition areas | Name + Conditions + approved professional identity | Concise orientation to ten reviewed condition pathways | Condition topic collection / professional service | Each condition detail, Biography, Consultation | `BreadcrumbList`; page type only if justified | Approved index introduction and Arabic labels |
 | Each condition detail | Learn about a named condition and decide whether to seek review | One approved condition | Condition name + approved professional identity | Concise, approved explanation and non-emergency consultation route | Named condition | Conditions index, Biography, Remote Consultation, emergency guidance where approved | `BreadcrumbList`; avoid unsupported medical schema | All descriptions, clinical wording, emergency copy, Arabic translations |
 | E-learning for Physicians | Find official physician education content | Official physician education / YouTube destination | E-learning for Physicians + approved identity | Approved introduction and official YouTube destination | Professional education | Biography, YouTube destination | `BreadcrumbList`; no video schema until actual approved video data exists | Official YouTube URL, playlists/items, approved introduction |
 | Remote Consultation | Start a consultation request | Non-emergency consultation request | Remote Consultation + approved identity | Explain request/review/coordination without promising confirmation | Consultation service | Home, Conditions, Biography, Contact, Legal/Privacy | `BreadcrumbList`; avoid unsupported medical/service claims | Fee, duration, locations, contacts, legal/consent wording, attachments/operations |
@@ -291,8 +291,7 @@ SEO exclusions and safeguards:
 
 ### A. Doctor approval required
 
-- English professional title and Arabic title.
-- Final Arabic name spelling.
+- English professional title.
 - Portrait and logo/monogram direction.
 - Final professional statement and biography copy.
 - Current positions and affiliations.
@@ -306,11 +305,11 @@ SEO exclusions and safeguards:
   or not shown.
 - All T3 claims Q1–Q13, including figures, superlatives, company names, and
   “Key Opinion Leader” wording.
-- Clinical expertise wording for the Biography and six condition pages.
-- Arabic condition names and all Arabic page copy.
+- Clinical expertise wording for the Biography and patient-facing copy for ten condition pages.
+- Arabic explanatory copy for all ten condition pages.
 - Professional Activities item selection under the three approved categories.
 - E-learning introduction, official YouTube URL, playlists, and featured items.
-- Contact destination wording and the approved external profile links (the
+- Contact destination wording and external profile links beyond the approved LinkedIn destination (the
   contact intents block was removed by D-042).
 - Emergency, medical disclaimer, privacy, consultation, consent, and success
   wording.

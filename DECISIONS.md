@@ -691,3 +691,43 @@ The implemented CSS in `globals.css` is the source of truth for the visual syste
 - The Vercel Production deploy built from `main` serves «من الممارسة والتدريس» in EN and AR after this commit: the doctor's question is answered by content, not configuration.
 - When the real photographs arrive: replace each stand-in entry (src, width, height, alt, meta, caption, focus) in `content/biography.ts`; nothing in the page, the flag or the tests changes. The placeholder file and flag can then be removed in one commit, as D-051 planned.
 - The working tree is committed on `feat/biography-moments`, merged `--no-ff` into `main` and pushed, so the production deploy carries the section.
+
+### D-063 - Doctor review: appointment priority and intervention headings
+
+**Date**: 2026-12-06
+**Context**: In the doctor's review, he asked to lead with an appointment request, keep remote consultation as a separate secondary path, make the mobile sticky action an appointment request, identify the remote-consultation sequence as steps, expose the approved LinkedIn profile from Home, and describe the condition destinations by their disease or clinical topic rather than as procedures being sold. The client confirmed the Arabic section name «التدخلات» and that appointment requests should lead to WhatsApp.
+**Decision**:
+- Home and the sticky mobile action use an appointment request CTA. When the public WhatsApp number is configured, these appointment CTAs open the localized WhatsApp chat directly; while the number is pending, they use the existing Remote Consultation page. The separate Remote Consultation CTA remains available.
+- The Arabic section label is «التدخلات», confirmed again by the client on 2026-12-07. Condition headings in both launch locales follow the doctor's disease/topic corrections; body copy remains as-is pending later content from the doctor.
+- LinkedIn is the only social profile surfaced from Home and Biography, using the existing source-recorded URL. No other social destination is inferred.
+- Remote Consultation steps have an explicit heading and colored dash markers. The other-condition heading uses a bold title with the detail on a separate line. Additional condition content and image approval remain deferred.
+- The client will provide the public WhatsApp number later; it remains unset until then.
+
+**Consequences**:
+- D-036's rule that every site consultation CTA goes through `/remote-consultation` is superseded only for the new appointment CTAs on Home and the sticky mobile bar, and only after the public number is configured. Other remote-consultation CTAs retain their existing route.
+- No appointment is represented as confirmed by the website; staff still review and coordinate it.
+
+### D-064 - Arabic professional title drops «العلاجية»
+
+**Date**: 2026-12-07
+**Context**: The doctor asked to describe the specialty as «قسطرة المخ، خبير الأشعة التداخلية», without «العلاجية». The client explicitly confirmed that the word should be removed despite D-045, and reaffirmed «التدخلات» as the Arabic section label.
+**Decision**:
+- The Arabic professional title is **`خبير الأشعة التداخلية وقسطرة المخ`**. The English title remains unchanged.
+- This supersedes D-045. Apply the Arabic title to `content/site.ts` and the Arabic metadata and Home copy. The Arabic home H1 uses «دكتور» on its own line and «محمد عبد الفتاح عجور» below it.
+- The Arabic section label «التدخلات» is confirmed.
+
+**Consequences**:
+- Do not restore «العلاجية» in the Arabic title or its SEO metadata. The existing SEO assertion follows the new approved wording.
+
+### D-065 - AGGOUR wordmark stays in English in every locale
+
+**Date**: 2026-12-07
+**Context**: The doctor clarified that «عجور» belongs in the Arabic page text, not in or beside the logo. The logo itself stays the same in Arabic and English, with “AGGOUR” written in Latin letters.
+**Decision**:
+- The header and hero wordmark use “AGGOUR” in English across all locales. The emblem and English tagline are unchanged.
+- The doctor's Arabic name remains separate page text; it does not replace or translate the wordmark.
+- This supersedes D-044's Arabic header wordmark localization.
+
+**Consequences**:
+- The home link's accessible label follows the visible lockup: the localized Home label followed by “AGGOUR”.
+- Brand and social identity assertions expect the English wordmark in both locales.

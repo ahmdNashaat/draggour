@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
-import { getLocalizedPath, type Locale } from "@/content/site";
+import { type Locale } from "@/content/site";
+import { getAppointmentHref } from "@/content/whatsapp";
 
 type StickyConsultationCtaProps = Readonly<{
   locale: Locale;
@@ -94,9 +95,9 @@ export function StickyConsultationCta({ locale }: StickyConsultationCtaProps) {
     <div className="sticky-cta" data-visible="false" ref={barRef}>
       <Link
         className="button button--primary sticky-cta__button"
-        href={getLocalizedPath(locale, "/remote-consultation")}
+        href={getAppointmentHref(locale)}
       >
-        {t("home.consultation.cta")}
+        {t("home.appointment.cta")}
         <span aria-hidden="true" className="button__arrow">
           →
         </span>

@@ -45,7 +45,7 @@ const pageDefinitions: Record<PlaceholderPageKey, PageDefinition> = {
   conditions: {
     pathname: "/conditions",
     title: "Conditions",
-    description: "The six approved condition destinations are being prepared with concise, consultation-oriented content.",
+    description: "The ten reviewed condition destinations are being prepared with concise, consultation-oriented content.",
     notice: "Controlled prototype placeholder. Clinical descriptions remain approval-gated.",
   },
   angiography: {
