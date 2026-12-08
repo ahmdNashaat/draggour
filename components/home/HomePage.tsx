@@ -35,7 +35,6 @@ export async function HomePage({ locale }: HomePageProps) {
   // Same source as the biography page, so the preview can never drift from it.
   const biography = getBiographyContent(locale);
   const biographySummary = biography.summary;
-  const linkedInUrl = biography.externalLinks.find((item) => item.title === "LinkedIn")?.detail;
   const preview = splitFirstSentence(biographySummary[0]);
 
   return (
@@ -102,14 +101,57 @@ export async function HomePage({ locale }: HomePageProps) {
             <ArrowLink href={getLocalizedPath(locale, "/biography")}>
               {t("biography.cta")}
             </ArrowLink>
-            {linkedInUrl ? (
-              <a className="text-link home-biography__linkedin" href={linkedInUrl} rel="noopener noreferrer" target="_blank">
-                {t("biography.linkedin")}
-              </a>
-            ) : null}
           </div>
         </div>
       </section>
+
+      <div className="home-actions">
+        <div className="site-container home-actions__grid">
+          <section className="home-appointment home-actions__card" id="appointment" aria-labelledby="appointment-title">
+            <div className="home-appointment__content">
+              <SectionHeading
+                id="appointment-title"
+                title={t("appointment.title")}
+                description={t("appointment.description")}
+              />
+              <Link className="button button--light" href={getAppointmentHref(locale)}>
+                <svg aria-hidden="true" className="home-appointment__icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M20.25 11.5a8.25 8.25 0 0 1-12.2 7.25L3.75 20l1.25-4.05a8.25 8.25 0 1 1 15.25-4.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+                </svg>
+                {t("appointment.cta")}
+              </Link>
+            </div>
+          </section>
+
+          <section className="home-consultation home-actions__card" id="remote-consultation" aria-labelledby="consultation-title">
+            <div className="home-consultation__grid">
+              <SectionHeading
+                href={getLocalizedPath(locale, "/remote-consultation")}
+                id="consultation-title"
+                title={t("consultation.title")}
+                description={t("consultation.description")}
+              />
+              <div className="home-consultation__details">
+                <p className="consultation-steps__label">{t("consultation.stepsLabel")}</p>
+                <ol className="consultation-steps">
+                  {(["request", "review", "coordination"] as const).map((step) => (
+                    <li key={step}>
+                      <span aria-hidden="true" className="consultation-steps__number">
+                        {step === "request" ? "1" : step === "review" ? "2" : "3"}
+                      </span>
+                      <span>{t(`consultation.steps.${step}`)}</span>
+                    </li>
+                  ))}
+                </ol>
+                <Link className="button button--light-outline" href={getLocalizedPath(locale, "/remote-consultation")}>
+                  {t("consultation.cta")}
+                  <span aria-hidden="true" className="button__arrow">→</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
 
       <section className="home-section home-conditions" id="conditions" aria-labelledby="conditions-title">
         <div className="site-container">
@@ -150,59 +192,25 @@ export async function HomePage({ locale }: HomePageProps) {
 
       <section className="home-section home-learning" id="e-learning" aria-labelledby="learning-title">
         <div className="site-container home-learning__grid">
-          <SectionHeading
-            eyebrow={t("learning.eyebrow")}
-            href={getLocalizedPath(locale, "/e-learning")}
-            id="learning-title"
-            title={t("learning.title")}
-          />
-          <div className="home-learning__aside">
-            <p className="home-learning__description">{t("learning.description")}</p>
-            <ArrowLink href={getLocalizedPath(locale, "/e-learning")}>{t("learning.cta")}</ArrowLink>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-appointment" id="appointment" aria-labelledby="appointment-title">
-        <div className="site-container">
-          <div className="home-appointment__card">
-            <SectionHeading
-              id="appointment-title"
-              title={t("appointment.title")}
-              description={t("appointment.description")}
+          <div className="home-learning__media">
+            <Image
+              alt={t("learning.imageAlt")}
+              height={1200}
+              loading="lazy"
+              sizes="(min-width: 768px) 38vw, 100vw"
+              src="/biography/moments/IMG-20220511-WA0034.jpg"
+              width={1600}
             />
-            <Link className="button button--primary" href={getAppointmentHref(locale)}>
-              {t("appointment.cta")}
-              <span aria-hidden="true" className="button__arrow">→</span>
-            </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="home-consultation" id="remote-consultation" aria-labelledby="consultation-title">
-        <div className="site-container home-consultation__grid">
-          <SectionHeading
-            href={getLocalizedPath(locale, "/remote-consultation")}
-            id="consultation-title"
-            title={t("consultation.title")}
-            description={t("consultation.description")}
-          />
-          <div className="home-consultation__details">
-            <p className="consultation-steps__label">{t("consultation.stepsLabel")}</p>
-            <ol className="consultation-steps">
-              {(["request", "review", "coordination"] as const).map((step) => (
-                <li key={step}>
-                  <span aria-hidden="true" className="consultation-steps__number">—</span>
-                  <span>{t(`consultation.steps.${step}`)}</span>
-                </li>
-              ))}
-            </ol>
-            <Link className="button button--light" href={getLocalizedPath(locale, "/remote-consultation")}>
-              {t("consultation.cta")}
-              <span aria-hidden="true" className="button__arrow">
-                →
-              </span>
-            </Link>
+          <div className="home-learning__content">
+            <SectionHeading
+              eyebrow={t("learning.eyebrow")}
+              href={getLocalizedPath(locale, "/e-learning")}
+              id="learning-title"
+              title={t("learning.title")}
+              description={t("learning.description")}
+            />
+            <ArrowLink href={getLocalizedPath(locale, "/e-learning")}>{t("learning.cta")}</ArrowLink>
           </div>
         </div>
       </section>

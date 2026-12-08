@@ -16,9 +16,9 @@ type ConditionMediaViewProps = Readonly<{
  * Renders a condition's optional media, or nothing at all when it has none:
  * no wrapper, no placeholder, no reserved height and no extra request.
  *
- * One component serves both surfaces — the hub row and the detail page — so a
- * condition's illustration or video looks and behaves identically in both
- * places (round 2 replaced the hub's poster link with the real facade).
+ * The same renderer handles listing illustrations and detail-page media, but
+ * content keeps those slots separate so a listing image never appears on the
+ * individual condition page.
  *
  * Images carry their real width and height, so they never shift the layout,
  * and load lazily; the video is deferred to a client chunk that only pages

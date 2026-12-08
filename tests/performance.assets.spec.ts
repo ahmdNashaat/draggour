@@ -7,13 +7,15 @@ test("profile imagery reserves its aspect ratio and declares responsive source s
       await page.goto(`/${locale}${route}`);
 
       const portrait = route === "" ? page.locator(".home-hero__portrait-image") : page.locator(".content-hero__portrait");
-      await expect(portrait).toHaveAttribute("width", "1024");
-      await expect(portrait).toHaveAttribute("height", "1536");
+      await expect(portrait).toHaveAttribute("width", route === "" ? "1024" : "1184");
+      await expect(portrait).toHaveAttribute("height", route === "" ? "1536" : "1328");
       await expect(portrait).toHaveAttribute("sizes", /max-width/);
       await expect(portrait).not.toHaveAttribute("loading", "lazy");
 
-      const hasResponsivePreload = await page.locator('link[rel="preload"][as="image"]').evaluateAll((links) =>
-        links.some((link) => link.getAttribute("imagesrcset")?.includes("dr-mohamed-aggour.png")),
+      const portraitSrc = route === "" ? "dr-mohamed-aggour.png" : "dr-mohamed-aggour-biography.png";
+      const hasResponsivePreload = await page.locator('link[rel="preload"][as="image"]').evaluateAll(
+        (links, expectedSrc) => links.some((link) => link.getAttribute("imagesrcset")?.includes(expectedSrc)),
+        portraitSrc,
       );
       expect(hasResponsivePreload).toBe(true);
 

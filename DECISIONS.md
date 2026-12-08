@@ -412,11 +412,11 @@ The implemented CSS in `globals.css` is the source of truth for the visual syste
 **Date**: 2026-10-15
 **Context**: The doctor replaced the ten conditions' multi-block `blocks` documents with **one approved paragraph each** (EN + AR), delivered as plain text with two inline emphasis markers, and asked for `/conditions` to stop reading as ten long documents on a page. The same brief asked for an optional illustration or YouTube video per condition, to be built now but not activated until the media itself is approved.
 **Decision**:
-- **Data model**: `content/patient-conditions.ts` replaces `blocks` with `body` (the one paragraph, verbatim, with inline markers), `urgentLead?` (an extra plain sentence above it, present only for `stroke-thrombectomy`) and `media?`. `title`, `slug`, `searchTerms`, the redirects and `conditionLastReviewed` (4 October 2026) are untouched; the medical wording is stored exactly as supplied and is pending the doctor's sign-off.
+- **Data model**: `content/patient-conditions.ts` replaces `blocks` with `body` (the one paragraph, verbatim, with inline markers), `urgentLead?` (an extra plain sentence above it, present only for `stroke-thrombectomy`), `listingImage?` (index-only image) and `media?` (media for the individual condition page). `title`, `slug`, `searchTerms`, the redirects and `conditionLastReviewed` (4 October 2026) are untouched; the medical wording is stored exactly as supplied and is pending the doctor's sign-off.
 - **Two markers, one parser**: `**Label:**` renders `<strong class="condition-label">`, `!!Urgent sentence.!!` renders `<strong class="condition-urgent">`, and a blank line is a paragraph break. `lib/condition-text.ts` (`parseConditionText` / `stripConditionMarkup` / `renderConditionText`) builds React elements from fresh regexes — never a markup string and never `dangerouslySetInnerHTML` — and **an unbalanced marker stays literal text** instead of swallowing the rest of the paragraph. `getConditionMetaDescription()` cuts the first sentence to ≤160 characters for the detail page's `<meta name="description">`, so the emergency lead is never the search snippet.
-- **Hub**: `/conditions` is a compact index — a hero whose right column is a numbered jump list (a scroll-snapped chip row below 60rem), then one row per condition: `title | (urgentLead, media, paragraph)` in a `minmax(12rem, 21rem) minmax(0, 46rem)` grid, id-anchored at `#slug`. The hero keeps its bottom rule, the first row keeps no top padding or border, and `--space-section-compact` caps the hero→first-row gap; the section itself spends no padding, the rows carry the rhythm.
-- **Detail page**: urgent lead, optional media, the paragraph, then an "Other conditions" block linking the remaining nine, the disclaimer and the CTA band. The CTA band is the shared `components/conditions/ConditionsCtaBand.tsx`, but the detail page keeps its own slots (back-to-conditions + medical disclaimer) and the hub keeps its (consultation + biography) — one component, no duplicated layout, no change to the tests' link counts. `EmergencyNotice.tsx` is rewritten in place as a heading-less `body`/`label` callout, so the outline stays H1 → one H2 per condition; `ConditionBlocks.tsx` is deleted.
-- **Media, dormant**: `ConditionMedia` is `{type:"image"}` (self-hosted `public/` file, intrinsic width/height, alt unless `decorative`) or `{type:"video"}` (YouTube, 11-char `videoId`, self-hosted poster, duration label). The hub renders an image, and a video as its **poster linked to the condition page** (never a player on the index); the detail page renders an image, or a 16:9 click-to-play facade whose client chunk swaps to a `youtube-nocookie.com` iframe only on click, moving focus into the player. `lib/condition-media.ts` validates every declared entry — file existence under `public/`, dimensions, alt rules, self-hosted poster — and the detail route's `generateStaticParams()` calls `assertConditionMediaValid()`, so **invalid media fails `next build`**. No condition declares media today, so no page adds markup, height, requests or client JS for it.
+- **Hub**: `/conditions` is a compact index — a hero whose right column is a numbered jump list (a scroll-snapped chip row below 60rem), then one row per condition: `title + listingImage | (urgentLead, paragraph)` in a `minmax(0, 0.85fr) minmax(0, 1.15fr)` grid, id-anchored at `#slug`. The title and optional listing image share the first column; the condition copy sits opposite. The hero keeps its bottom rule, the first row keeps no top padding or border, and `--space-section-compact` caps the hero→first-row gap; the section itself spends no padding, the rows carry the rhythm.
+- **Detail page**: the page-specific `media?` slot is reserved for the individual condition page; a future video appears there beside the approved copy. An "Other conditions" block links the remaining nine, followed by the disclaimer and CTA band. The CTA band is the shared `components/conditions/ConditionsCtaBand.tsx`, but the detail page keeps its own slots (back-to-conditions + medical disclaimer) and the hub keeps its (consultation + biography) — one component, no duplicated layout, no change to the tests' link counts. `EmergencyNotice.tsx` is rewritten in place as a heading-less `body`/`label` callout, so the outline stays H1 → one H2 per condition; `ConditionBlocks.tsx` is deleted.
+- **Media, selectively active**: `ConditionMedia` is `{type:"image"}` (self-hosted `public/` file, intrinsic width/height, alt unless `decorative`) or `{type:"video"}` (YouTube, 11-char `videoId`, self-hosted poster, duration label). The conditions index shows its `listingImage?` only; detail-page `media?` is separate. A detail video uses a 16:9 click-to-play facade whose client chunk swaps to a `youtube-nocookie.com` iframe only on click, moving focus into the player. `lib/condition-media.ts` validates every declared entry — file existence under `public/`, dimensions, alt rules, self-hosted poster — and the detail route's `generateStaticParams()` calls `assertConditionMediaValid()`, so **invalid media fails `next build`**. The approved cerebral-angiography image appears only on the aggregated index in both locales; no detail-page media is active yet.
 - **New message keys** (EN + AR parity): `indexLabel`, `otherConditions`, `actionsLabel`, `playVideo`. `tests/fixtures/condition-media.ts` and `app/[locale]/condition-media-fixture/page.tsx` are the test-only surface; the route 404s outside development unless `CONDITION_MEDIA_FIXTURE=1` and is `noindex`.
 **Consequences**:
 - **The hub and the detail page now show the same paragraph** — the duplication **D-041** was written for is now structural, because the doctor's approved text is a single paragraph with nowhere to cut a lead. Removing the duplication needs a separate decision (a shorter hub preview, or hub titles only).
@@ -697,7 +697,8 @@ The implemented CSS in `globals.css` is the source of truth for the visual syste
 **Date**: 2026-12-06
 **Context**: In the doctor's review, he asked to lead with an appointment request, keep remote consultation as a separate secondary path, make the mobile sticky action an appointment request, identify the remote-consultation sequence as steps, expose the approved LinkedIn profile from Home, and describe the condition destinations by their disease or clinical topic rather than as procedures being sold. The client confirmed the Arabic section name «التدخلات» and that appointment requests should lead to WhatsApp.
 **Decision**:
-- Home and the sticky mobile action use an appointment request CTA. When the public WhatsApp number is configured, these appointment CTAs open the localized WhatsApp chat directly; while the number is pending, they use the existing Remote Consultation page. The separate Remote Consultation CTA remains available.
+- Home and the persistent mobile action use an appointment request CTA. The mobile bar remains visible while scrolling on Home and condition detail pages, and hides while the navigation menu is open. When the public WhatsApp number is configured, appointment CTAs open the localized WhatsApp chat directly with an appointment-specific prefilled message; while the number is pending, they use the existing Remote Consultation page. The separate Remote Consultation CTA remains available.
+- The Home appointment and Remote Consultation content each sit in a distinct navy panel with light text and side gutters, so neither reads as an undifferentiated full-width page ending; the appointment panel comes first. The panels stay grouped, with appointment copy and its CTA together and the Remote Consultation panel retaining its steps layout.
 - The Arabic section label is «التدخلات», confirmed again by the client on 2026-12-07. Condition headings in both launch locales follow the doctor's disease/topic corrections; body copy remains as-is pending later content from the doctor.
 - LinkedIn is the only social profile surfaced from Home and Biography, using the existing source-recorded URL. No other social destination is inferred.
 - Remote Consultation steps have an explicit heading and colored dash markers. The other-condition heading uses a bold title with the detail on a separate line. Additional condition content and image approval remain deferred.
@@ -731,3 +732,111 @@ The implemented CSS in `globals.css` is the source of truth for the visual syste
 **Consequences**:
 - The home link's accessible label follows the visible lockup: the localized Home label followed by “AGGOUR”.
 - Brand and social identity assertions expect the English wordmark in both locales.
+
+### D-066 - Use the newly supplied grayscale portrait on Biography only
+
+**Date**: 2026-12-08
+**Context**: The client supplied `بورتريه طبيب بتدرجات رمادية.png` and requested that it replace the first portrait on the Biography page.
+**Decision**:
+- Use the supplied portrait as `/images/doctor/dr-mohamed-aggour-biography.png` in the Biography hero in English and Arabic.
+- Preserve its intrinsic 1184×1328 ratio and keep the existing Home hero portrait unchanged.
+
+**Consequences**:
+- The approved Biography asset and the still-pending Home portrait are tracked separately in the source of truth and approval pack.
+- The portrait is a local public asset served through `next/image`; the component declares the source dimensions to reserve its layout space.
+
+### D-067 - Replace the Biography stand-ins with a horizontal practice-and-teaching photo rail
+
+**Date**: 2026-12-08
+**Context**: The client supplied a folder of 37 image files and asked to replace the six repeated Biography portraits with an image-led, horizontal gallery modeled on the attached reference.
+**Decision**:
+- Use the supplied, decodable images in a horizontal, scroll-snapping rail in both English and Arabic. Keep touch/trackpad scrolling, keyboard focus, previous/next controls, lazy image loading, responsive card sizing, and reduced-motion support. Portrait images fit whole; landscape images fill their frames.
+- Publish 34 files for now. Exclude the two images from a clinical/procedure setting pending the client's confirmation of written consent for any identifiable patient or staff shown. One additional `.jpg` file is HEIF data that this environment cannot decode, so it is not part of the rail.
+- Compress copies to a maximum 1920px long edge, strip EXIF metadata during re-encoding, and retain the supplied source files outside the published asset set. The rail contains no event captions or dates that have not been supplied and verified.
+- Keep both locales on the same shared 34-image order. The build-time content validator allows up to 40 images.
+**Consequences**:
+- This supersedes D-061's grid-specific layout, aspect-ratio and crop-focus rules, and D-062's six repeated-portrait content record; the section title and placement remain unchanged.
+- The visible row is intentionally horizontally scrollable inside its own bounds. It must not create horizontal page scrolling at any supported viewport size.
+- The two excluded clinical images remain unpublished unless consent is confirmed. The HEIF image must be supplied in a supported format before it can be added.
+
+### D-068 - Give the Home physician-learning section a photo-led feature layout
+
+**Date**: 2026-12-08
+**Context**: The client found the Home "For physicians" band too plain and visually disconnected from the boxed appointment panels beneath it.
+**Decision**:
+- Keep the cool physician-facing section surface, and arrange the existing approved teaching-event photo with the current heading, description and link in one responsive two-column feature.
+- Align the feature's inner width with the appointment panel below. Keep the transition compact so the cool section leads naturally into the inset navy appointment panel.
+- On small screens, stack the image before the section copy. Keep the image lazy-loaded, use localized alt text, and preserve the existing wording and E-learning destination.
+**Consequences**:
+- The physician section remains a full-width surface band with a centered inner composition; it does not gain a second nested card.
+- The image comes from the client-provided practice-and-teaching photo set already published on the Biography page.
+
+### D-069 - Publish the new 2021 teaching photo as a patient-safe crop
+
+**Date**: 2026-12-08
+**Context**: The client added `IMG-20211029-WA0026.jpg` to the `من الممارسة` source folder and expected it to appear in the Biography gallery. The photo shows the doctor teaching, with patient angiography scans on a monitor.
+**Decision**:
+- Add a cropped, metadata-stripped copy to `public/biography/moments/` and the shared `content/biography-moment-assets.ts` manifest; both locales inherit the same 35-image set from this manifest.
+- Crop out the displayed scans and preserve the doctor and audience in the teaching-room scene. Do not alter the original file in the source folder.
+- Treat `من الممارسة` as a staging folder. New photos are not published until a public asset and manifest entry are added.
+**Consequences**:
+- The original photo remains unchanged in the client's source folder; only the cropped copy is served by the site.
+- The new cropped copy contains no angiography scans. Keep patient photos and scans out of the public gallery unless written publication consent is confirmed.
+
+### D-070 - Publish the two clinical-room team photos after the client's correction
+
+**Date**: 2026-12-08
+**Context**: The client reviewed the two photographs previously excluded as possible patient scenes, clarified that no patients appear in them, and explicitly authorized their publication.
+**Decision**:
+- Add `20240724_123329.jpg` and `20260729_165211.jpg` to the public gallery as optimized JPEG copies, preserving the source files unchanged.
+- The gallery now has 37 published images. The one remaining source file that is not published is HEIF data mislabeled as JPG; it requires re-export to a browser-supported format.
+**Consequences**:
+- This supersedes D-067's earlier exclusion for these two team photographs; the separate patient-scan exclusion in D-069 still applies.
+
+### D-071 - Add the doctor-supplied cerebral angiography illustration
+
+**Date**: 2026-12-08
+**Context**: The client supplied the first condition image from the doctor and directed that it be used for the first condition, Diagnostic cerebral angiography.
+**Decision**:
+- Publish an optimized WebP copy at `public/conditions/angiography/cerebral-angiography-modern-lab.webp` and attach it to the first condition's localized content records.
+- Show the image only on the aggregated `/conditions` index in both locales, with localized alternative text. Keep it out of the individual condition page; reserve that page's separate media slot for the video planned later.
+- Treat it as an illustration; do not identify it as a real patient's procedure or case.
+**Consequences**:
+- The listing-image capability is active for this one image. The individual condition page remains free of this image and can receive its planned video separately.
+
+### D-072 - Place the appointment and remote-consultation panels after Biography
+
+**Date**: 2026-12-08
+**Context**: The client asked to try the Home appointment and Remote Consultation panels side by side immediately after the Biography section, following the supplied reference.
+**Decision**:
+- Move both panels directly after Biography and before Conditions. Keep appointment first in the document and visual order; on desktop, place the two panels side by side, and stack them in the same order below 60rem.
+- Keep the appointment CTA visually primary and the Remote Consultation CTA outlined and secondary. Preserve existing destinations: the appointment CTA uses the configured WhatsApp flow when available and its current fallback while the number remains pending.
+- Match the supplied reference for the paired panels: generous equal-width navy cards with rounded corners, a solid pill appointment CTA, and a lighter consultation card with an outlined pill CTA and numbered circular steps. Do not show the reference's clinic-location-and-hours placeholder; that information has not been supplied.
+**Consequences**:
+- This supersedes only D-063's former placement of the paired panels at the end of the Home content. Appointment priority, consultation behavior, and the separate consultation steps remain unchanged.
+
+### D-073 - Widen the Biography gallery and refine its hero links
+
+**Date**: 2026-12-08
+**Context**: The client asked the practice-and-teaching gallery on Biography to use the full page width like the supplied reference, updated the Arabic professional lead, and requested a LinkedIn icon in place of its visible text label.
+**Decision**:
+- Let the gallery's inner container span the viewport while retaining responsive side gutters and the existing horizontally scrollable rail.
+- In Arabic, show «الدكتور محمد عجور خبير الأشعة التداخلية وقسطرة المخ» as the Biography hero lead. Keep the English professional lead unchanged.
+- Replace the visible LinkedIn text with a recognizable, keyboard-accessible icon link. Preserve the existing LinkedIn URL and an accessible localized label.
+**Consequences**:
+- The larger gallery width does not change its images, order, or horizontal scrolling behavior.
+- The LinkedIn destination remains a single external profile link that opens in a new tab.
+
+### D-074 - Redesign Contact around professional profile links
+
+**Date**: 2026-12-08
+**Context**: The client requested that Contact follow the supplied split-hero and professional-links reference while retaining the project's visual identity and working in Arabic, English, desktop and mobile.
+**Decision**:
+- Use the supplied wide brain banner (`public/contact/contact-hero-wide.png`) as the full-bleed Contact hero with the localized breadcrumb and title over its right side, then the brain divider artwork, centered heading and existing six approved professional links.
+- Present each link in a bordered card with its existing title and URL, supplied external-link artwork, and the supplied destination logo. Keep each link accessible through its adjacent text label; treat the logos as decorative.
+- Keep the surface in the project's navy, warm neutral, cool neutral and terracotta palette; mirror the hero text direction by locale and adapt the image/text composition for small screens.
+- The supplied Contact hero image is separate from the angiography image reserved to the `/conditions` index by D-071.
+**Consequences**:
+- The six existing destinations and their order, external-link behavior, and contact-page SEO metadata remain unchanged.
+- Contact artwork and logos are stored under `public/contact/`; the CHC wordmark uses an XML character reference for the accented name.
+- No phone, email, WhatsApp destination, or new social profile is introduced.

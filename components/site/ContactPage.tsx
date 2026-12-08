@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { getBiographyContent, type BiographyItem } from "@/content/biography";
@@ -10,10 +10,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 type ContactPageProps = Readonly<{ locale: Locale }>;
 
-/** Offers the browser a line break after every hyphen and slash, so a long URL
- *  wraps at its separators instead of splitting a word mid-syllable on narrow
- *  screens (UI/UX committee P2 contact-URL note). `<wbr>` adds no text, so the
- *  link's accessible name and text content stay byte-for-byte identical. */
+/** Offers long URLs a line break at separators without changing their text. */
 function withBreakOpportunities(value: string) {
   const parts = value.split(/([-/])/);
   return parts.map((part, index) => (
@@ -22,6 +19,19 @@ function withBreakOpportunities(value: string) {
       {index % 2 === 1 ? <wbr /> : null}
     </Fragment>
   ));
+}
+
+function getProfileMark(url: string) {
+  const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+
+  if (host === "linkedin.com") return { src: "/contact/icons/linkedin.svg", width: 72, height: 72, className: "linkedin" };
+  if (host === "esmint.eu") return { src: "/contact/icons/esmint.svg", width: 150, height: 72, className: "esmint" };
+  if (host === "emedevents.com") return { src: "/contact/icons/emedevents.svg", width: 158, height: 72, className: "emedevents" };
+  if (host === "researchgate.net") return { src: "/contact/icons/researchgate.svg", width: 92, height: 72, className: "researchgate" };
+  if (host === "chc.be") return { src: "/contact/icons/chc-montlegia.svg", width: 152, height: 76, className: "chc" };
+  if (host === "x.com") return { src: "/contact/icons/x.svg", width: 64, height: 64, className: "x" };
+
+  return null;
 }
 
 export async function ContactPage({ locale }: ContactPageProps) {
@@ -35,53 +45,72 @@ export async function ContactPage({ locale }: ContactPageProps) {
 
   return (
     <main id="main-content" className="content-page professional-page" data-contact-page>
-      {/* One breadcrumb rule across every internal page (UI/UX committee K9). */}
-      <Breadcrumbs items={[
-        { name: nav("home"), href: getLocalizedPath(locale, "") },
-        { name: ui("contactPage.title") }
-      ]} />
-      <section className="content-hero" aria-labelledby="contact-title">
-        <div className="site-container content-hero__grid content-hero__grid--single">
-          <div>
-            <p className="eyebrow">{ui("contactPage.eyebrow")}</p>
+      <section className="contact-hero" aria-labelledby="contact-title">
+        <div aria-hidden="true" className="contact-hero__media">
+          <Image
+            alt=""
+            className="contact-hero__image"
+            fill
+            preload
+            sizes="100vw"
+            src="/contact/contact-hero-wide.png"
+          />
+        </div>
+        <div className="site-container contact-hero__content">
+          <div className="contact-hero__breadcrumb" dir={locale === "ar" ? "rtl" : "ltr"}>
+            <Breadcrumbs items={[
+              { name: nav("home"), href: getLocalizedPath(locale, "") },
+              { name: ui("contactPage.title") },
+            ]} />
+          </div>
+          <div className="contact-hero__copy" dir={locale === "ar" ? "rtl" : "ltr"}>
+            <span aria-hidden="true" className="contact-hero__accent" />
             <h1 id="contact-title">{ui("contactPage.title")}</h1>
+            <p className="contact-hero__description">{ui("contactPage.heroDescription")}</p>
           </div>
         </div>
       </section>
 
-      <section className="content-section content-section--surface" aria-labelledby="contact-links">
-        <div className="site-container content-section__inner">
-          <div>
+      <section className="contact-links content-section content-section--surface" aria-labelledby="contact-links">
+        <div className="site-container contact-links__container">
+          <header className="contact-links__intro">
+            <div aria-hidden="true" className="contact-links__ornament">
+              <Image alt="" height={64} src="/contact/icons/brain-divider.svg" width={64} />
+            </div>
             <h2 id="contact-links">{ui("contactPage.linksHeading")}</h2>
-          </div>
-          <div className="content-link-list">
-            {availableLinks.map((item) => (
-              <div key={item.detail}>
-                <h3>
-                  <a href={item.detail} rel="noopener noreferrer" target="_blank">
-                    {/* The arrow rides the heading line: a wrapped URL used to
-                        strand ↗ mid-text on mobile (UI/UX committee R2), and
-                        this → mirrors to ← in RTL like every other
-                        directional arrow on the site. */}
-                    <span className="content-link-list__heading">
-                      {item.title}
-                      <span aria-hidden="true" className="content-link-list__arrow">
-                        →
-                      </span>
+            <p>{ui("contactPage.intro")}</p>
+          </header>
+
+          <ul className="professional-link-list">
+            {availableLinks.map((item) => {
+              const mark = getProfileMark(item.detail);
+
+              return (
+                <li key={item.detail}>
+                  <a className="professional-link" href={item.detail} rel="noopener noreferrer" target="_blank">
+                    <span aria-hidden="true" className="professional-link__action">
+                      <Image alt="" height={24} src="/contact/icons/external-link.svg" width={24} />
                     </span>
-                    {/* `bdi` keeps the URL one LTR run inside the RTL line, so
-                        the trailing slash can no longer migrate to the visual
-                        left (UI/UX committee P0-R1); `<wbr>` gives it break
-                        points after - and / so it no longer splits mid-word. */}
-                    <bdi dir="ltr" className="content-link-list__url">
-                      {withBreakOpportunities(item.detail)}
-                    </bdi>
-                    {/* Announces that the destination leaves the site. */}
-                    <span className="sr-only">{newTabHint}</span>
+                    <span className="professional-link__copy" dir={locale === "ar" ? "rtl" : "ltr"}>
+                      <span className="professional-link__title">{item.title}</span>
+                      <bdi dir="ltr" className="professional-link__url">
+                        {withBreakOpportunities(item.detail)}
+                      </bdi>
+                      <span className="sr-only">{newTabHint}</span>
+                    </span>
+                    {mark ? (
+                      <span aria-hidden="true" className={`professional-link__brand professional-link__brand--${mark.className}`}>
+                        <Image alt="" height={mark.height} src={mark.src} width={mark.width} />
+                      </span>
+                    ) : null}
                   </a>
-                </h3>
-              </div>
-            ))}
+                </li>
+              );
+            })}
+          </ul>
+
+          <div aria-hidden="true" className="contact-links__ornament contact-links__ornament--closing">
+            <Image alt="" height={64} src="/contact/icons/brain-divider.svg" width={64} />
           </div>
         </div>
       </section>

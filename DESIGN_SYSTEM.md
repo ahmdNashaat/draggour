@@ -115,7 +115,11 @@ One family, one radius (`--radius-card`, 1rem), three variants (UI/UX committee 
 Card arrows share the horizontal → glyph (mirrored ← in RTL) and the `--color-navy-950-a60` resting colour (4.02:1, above the 3:1 non-text minimum). The arrow follows its description (12px below, never pushed to the card floor) so short cards keep their text and arrow as one unit (S7 follow-up); the promoted dark card scales its arrow with the card (`clamp(1.125rem, 2vw, 1.5rem)`) to hold the family's optical weight beside its larger icon and title.
 
 ## External link rows
-Contact rows (and any title-over-URL link row) keep one hierarchy: the title leads in display serif with the arrow on its own line; the URL is supporting metadata — body sans, `0.9375rem`, `--color-neutral-600` (5.9:1), no resting underline (the underline is a hover/focus affordance). Long URLs wrap at their separators (`<wbr>` after `-` and `/`, `overflow-wrap: break-word`) instead of splitting mid-word, and stay one bidi-isolated LTR run (`bdi`) in the RTL layout.
+Contact rows keep one hierarchy: the profile name leads in display type, its URL is supporting metadata in body sans at `0.9375rem` and `--color-neutral-600`, and the external-link action and supplied destination logo sit in their own edge columns. Cards retain a visible focus state, long URLs wrap at separators (`<wbr>` after `-` and `/`, `overflow-wrap: break-word`), and each URL stays one bidi-isolated LTR run (`bdi`) in RTL. Destination logos are decorative because each row already names the profile in text.
+
+The Contact hero uses the supplied wide medical banner full-bleed with a readable text overlay. On narrow screens, preserve the full banner composition as a full-width image above the localized heading and description.
+
+The Biography hero may show a compact row of approved professional profile marks. Keep their destinations named for assistive technology, preserve the content-defined order and let the row wrap at narrow widths.
 
 ## Imagery
 The doctor's portrait is a primary brand asset.

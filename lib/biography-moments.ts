@@ -8,9 +8,9 @@ import {
   type BiographyMoments,
 } from "@/content/biography";
 
-/** A gallery renders nothing at 0 items; any other count must be a full row set. */
+/** A gallery renders nothing at 0 items; approved photo rails may hold up to 40. */
 const VALID_MIN = 3;
-const VALID_MAX = 6;
+const VALID_MAX = 40;
 /** "Two to three lines, about 35 words": 45 is the hard ceiling. */
 const CAPTION_MAX_WORDS = 45;
 

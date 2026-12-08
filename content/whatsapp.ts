@@ -18,8 +18,10 @@ type ConsultationWhatsapp = {
    * renders disabled beside a visible `[WHATSAPP NUMBER]` placeholder.
    */
   number: string | null;
-  /** Pre-filled greeting opened with the chat, one per launch locale. */
+  /** Pre-filled remote-consultation greeting, one per launch locale. */
   greeting: Record<Locale, string>;
+  /** Pre-filled appointment-request greeting, kept separate from remote care. */
+  appointmentGreeting: Record<Locale, string>;
 };
 
 export const consultationWhatsapp: ConsultationWhatsapp = {
@@ -28,6 +30,11 @@ export const consultationWhatsapp: ConsultationWhatsapp = {
     en: "Hello, I would like to request a remote consultation with Dr. Mohamed Aggour.",
     ar: "مرحباً، أودّ طلب استشارة عن بُعد مع دكتور محمد عجور.",
     fr: "Bonjour, je souhaite demander une consultation à distance avec le Dr Mohamed Aggour.",
+  },
+  appointmentGreeting: {
+    en: "Hello, I would like to request an appointment with Dr. Mohamed Aggour.",
+    ar: "مرحباً، أودّ طلب حجز موعد مع دكتور محمد عجور.",
+    fr: "Bonjour, je souhaite demander un rendez-vous avec le Dr Mohamed Aggour.",
   },
 };
 
@@ -49,7 +56,16 @@ export function getConsultationWhatsappUrl(locale: Locale): string | null {
   return `https://wa.me/${number}?text=${encodeURIComponent(consultationWhatsapp.greeting[locale])}`;
 }
 
-/** Appointment CTA: use the direct WhatsApp hand-off once its public number is supplied. */
+/** Direct WhatsApp link for an appointment request, or `null` while unconfigured. */
+export function getAppointmentWhatsappUrl(locale: Locale): string | null {
+  const number = consultationWhatsapp.number;
+
+  if (!number || !digitsOnly.test(number)) return null;
+
+  return `https://wa.me/${number}?text=${encodeURIComponent(consultationWhatsapp.appointmentGreeting[locale])}`;
+}
+
+/** Appointment CTA: use WhatsApp once its public number is supplied. */
 export function getAppointmentHref(locale: Locale): string {
-  return getConsultationWhatsappUrl(locale) ?? getLocalizedPath(locale, "/remote-consultation");
+  return getAppointmentWhatsappUrl(locale) ?? getLocalizedPath(locale, "/remote-consultation");
 }

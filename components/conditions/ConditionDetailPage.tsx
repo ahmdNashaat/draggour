@@ -24,6 +24,19 @@ export async function ConditionDetailPage({ locale, condition }: ConditionDetail
   const otherConditions = getConditionListing(locale === "ar" ? "ar" : "en").filter(
     (item) => item.slug !== condition.slug,
   );
+  const conditionBody = (
+    <>
+      {content.urgentLead ? (
+        <EmergencyNotice body={content.urgentLead} label={ui("emergencyTitle")} />
+      ) : null}
+      {renderConditionText(content.body)}
+    </>
+  );
+  const consultationLink = (
+    <Link className="button button--primary" href={getLocalizedPath(locale, "/remote-consultation")}>
+      {home("consultation.cta")}
+    </Link>
+  );
 
   return (
     <main id="main-content" className="content-page condition-detail-page" data-condition-page={condition.slug}>
@@ -38,22 +51,6 @@ export async function ConditionDetailPage({ locale, condition }: ConditionDetail
               {content.title}
               {content.subtitle ? <span className="condition-title__subtitle">{content.subtitle}</span> : null}
             </h1>
-            <ConditionReviewLine locale={locale} />
-          </div>
-          <div className="content-hero__actions">
-            <Link className="button button--primary" href={getLocalizedPath(locale, "/remote-consultation")}>
-              {home("consultation.cta")}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <article className="condition-document content-section content-section--surface">
-        <div className="site-container">
-          <div className="condition-document__content">
-            {content.urgentLead ? (
-              <EmergencyNotice body={content.urgentLead} label={ui("emergencyTitle")} />
-            ) : null}
             {content.media ? (
               <ConditionMediaView
                 locale={locale}
@@ -61,10 +58,26 @@ export async function ConditionDetailPage({ locale, condition }: ConditionDetail
                 playLabel={ui("playVideo", { title: content.title })}
               />
             ) : null}
-            {renderConditionText(content.body)}
+            <ConditionReviewLine locale={locale} />
+            {content.media ? <div className="content-hero__actions">{consultationLink}</div> : null}
           </div>
+          {content.media ? (
+            <article className="condition-document condition-detail-hero__document">
+              <div className="condition-document__content">{conditionBody}</div>
+            </article>
+          ) : (
+            <div className="content-hero__actions">{consultationLink}</div>
+          )}
         </div>
-      </article>
+      </section>
+
+      {!content.media ? (
+        <article className="condition-document content-section content-section--surface">
+          <div className="site-container">
+            <div className="condition-document__content">{conditionBody}</div>
+          </div>
+        </article>
+      ) : null}
 
       {/* A single paragraph would leave a thin page: the rest of the index,
           as links, keeps the visitor moving through the same approved copy. */}

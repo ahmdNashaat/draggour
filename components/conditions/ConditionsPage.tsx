@@ -71,22 +71,24 @@ export async function ConditionsPage({ locale }: ConditionsPageProps) {
           <ol className="condition-index">
             {listing.map((condition) => (
               <li className="condition-index__item" id={condition.slug} key={condition.slug}>
-                <h2 className="condition-index__title">
-                  <Link href={getLocalizedPath(locale, `/conditions/${condition.slug}`)}>
-                    {condition.title}
-                    {condition.subtitle ? <span className="condition-title__subtitle">{condition.subtitle}</span> : null}
-                  </Link>
-                </h2>
+                <div className="condition-row__lead">
+                  <h2 className="condition-index__title">
+                    <Link href={getLocalizedPath(locale, `/conditions/${condition.slug}`)}>
+                      {condition.title}
+                      {condition.subtitle ? <span className="condition-title__subtitle">{condition.subtitle}</span> : null}
+                    </Link>
+                  </h2>
+                  {condition.listingImage ? (
+                    <ConditionMediaView
+                      locale={locale}
+                      media={condition.listingImage}
+                      playLabel={ui("playVideo", { title: condition.title })}
+                    />
+                  ) : null}
+                </div>
                 <div className="condition-row__content">
                   {condition.urgentLead ? (
                     <EmergencyNotice body={condition.urgentLead} label={ui("emergencyTitle")} />
-                  ) : null}
-                  {condition.media ? (
-                    <ConditionMediaView
-                      locale={locale}
-                      media={condition.media}
-                      playLabel={ui("playVideo", { title: condition.title })}
-                    />
                   ) : null}
                   <ConditionCollapsible
                     maxLines={5}

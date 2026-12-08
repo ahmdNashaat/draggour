@@ -48,6 +48,10 @@ yarn-error.log*
 # promoted copies in /public/brand and the app icon set)
 /newlogofiles/
 
+# Original client image deliveries; optimized approved copies live under /public
+/condition_picture/
+/من الممارسة/
+
 # vercel
 .vercel
 

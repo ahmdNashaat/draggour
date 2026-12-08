@@ -76,7 +76,8 @@ marked.
 | English name: `Dr. Mohamed Aggour` | CV + Project Brief                                                               | VERIFIED                          | N/A     | `YES` — already in use                   |
 | Arabic name: `دكتور محمد عبد الفتاح عجور` | Doctor review 2026-12-06; displayed in the Home hero | APPROVED — doctor wording | N/A | `YES` — client decision |
 | French name                        | —                                                                                | NOT IN CV                         | N/A     | `NO` — French copy not activated (D-019) |
-| Portrait                           | Client asset `public/images/doctor/dr-mohamed-aggour.png` (received 2026-09-28; transparent cutout, 1024×1536) | ASSET RECEIVED — not approved     | N/A     | `NO` — doctor approval required          |
+| Biography portrait | Client asset `public/images/doctor/dr-mohamed-aggour-biography.png` (received 2026-12-08; grayscale portrait, 1184×1328) | APPROVED by client for Biography | Biography hero | `YES` — client request |
+| Home portrait | Client asset `public/images/doctor/dr-mohamed-aggour.png` (received 2026-09-28; transparent cutout, 1024×1536) | ASSET RECEIVED — not approved | N/A | `NO` — Home use still requires approval |
 | Logo                               | Raster assets in `public/brand/` + `app/icon.png` (see §23)                      | PROTOTYPE RASTER — not approved   | N/A     | `NO` — visual approval + SVG master      |
 
 ## 2. Professional titles
@@ -465,8 +466,9 @@ as `[APPROVAL REQUIRED]` and are needed before the related handling
 | iOS home-screen icon                         | `app/apple-icon.png`                          | 180×180 RGB, no alpha | `DELIVERED` — full-bleed brand tile, mark ~78% wide (D-054); visual approval required |
 | Social / Open Graph image                    | `public/brand/aggour-og-1200x630.png`         | 1200×630             | `DELIVERED` — flat emblem on the brand field (D-054) |
 | PWA icons (not wired: no web manifest)       | `newlogofiles/icon-192.png`, `newlogofiles/icon-512.png` | 192×192, 512×512 | `HELD` — needs a manifest decision first       |
-| Doctor portrait                              | `public/images/doctor/dr-mohamed-aggour.png` | 1024×1536, RGBA cutout (transparent) | `PROTOTYPE` — `NO` until approved                  |
-| Source originals                             | `dr-aggour-brand-assets/` (outside `public/`) | —                    | source folder, keep high-resolution originals here (`dr-mohamed-aggour.png` = current portrait master) |
+| Biography portrait | `public/images/doctor/dr-mohamed-aggour-biography.png` | 1184×1328, grayscale | `APPROVED` for Biography hero by client request (2026-12-08) |
+| Home portrait | `public/images/doctor/dr-mohamed-aggour.png` | 1024×1536, RGBA cutout (transparent) | `PROTOTYPE` — Home approval still pending |
+| Source originals | `dr-aggour-brand-assets/` (outside `public/`) | — | source folder for existing brand assets and portrait master |
 
 Outstanding before production:
 

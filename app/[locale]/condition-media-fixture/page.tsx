@@ -51,24 +51,28 @@ export default async function ConditionMediaFixturePage({
         <div className="site-container">
           <ol className="condition-index">
             <li className="condition-index__item" id="fixture-image">
-              <h2 className="condition-index__title">Fixture image row</h2>
-              <div className="condition-row__content">
+              <div className="condition-row__lead">
+                <h2 className="condition-index__title">Fixture image row</h2>
                 <ConditionMediaView
                   locale={locale}
                   media={imageFixture}
                   playLabel={playLabel}
                 />
+              </div>
+              <div className="condition-row__content">
                 {renderConditionText("Fixture paragraph for the image row.")}
               </div>
             </li>
             <li className="condition-index__item" id="fixture-video-index">
-              <h2 className="condition-index__title">Fixture video index row</h2>
-              <div className="condition-row__content">
+              <div className="condition-row__lead">
+                <h2 className="condition-index__title">Fixture video index row</h2>
                 <ConditionMediaView
                   locale={locale}
                   media={videoFixture}
                   playLabel={playLabel}
                 />
+              </div>
+              <div className="condition-row__content">
                 {renderConditionText("Fixture paragraph for the poster row.")}
               </div>
             </li>

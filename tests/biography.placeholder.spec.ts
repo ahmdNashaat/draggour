@@ -3,6 +3,7 @@ import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 import { biographyContent, biographyContentArabic } from "../content/biography";
+import { biographyMomentAssets } from "../content/biography-moment-assets";
 import { placeholderMoments, placeholderMomentsPair } from "../content/biography-moments-placeholder";
 import { validateBiographyMoments } from "../lib/biography-moments";
 import { devPreviewServed } from "./helpers/server-mode";
@@ -46,8 +47,7 @@ test.describe("biography placeholder moments", () => {
   });
 
   test("the default gallery is the published one in EN and AR", async ({ page }) => {
-    // D-062: the reviewed preview copy ships as live content in every mode,
-    // so the plain page renders it with no tag and no preview switch.
+    // The supplied photos ship in both locales with no placeholder tag.
     for (const locale of locales) {
       const content = locale === "en" ? biographyContent : biographyContentArabic;
       const galleryBlock = content.moments;
@@ -59,16 +59,13 @@ test.describe("biography placeholder moments", () => {
       await expect(section).toBeVisible();
       await expect(page.locator(".bio-moments__placeholder")).toHaveCount(0);
       await expect(page.locator("h2#bio-moments-title")).toHaveText(galleryBlock!.title);
-      await expect(page.locator("ul.bio-moments__grid")).toHaveAttribute("data-count", "6");
-      await expect(page.locator("figure.bio-moment")).toHaveCount(6);
+      await expect(page.locator("ul.bio-moments__rail")).toHaveAttribute("data-count", String(biographyMomentAssets.length));
+      await expect(page.locator("figure.bio-moment")).toHaveCount(biographyMomentAssets.length);
 
       for (let index = 0; index < galleryBlock!.moments.length; index += 1) {
         const moment = galleryBlock!.moments[index];
         const figure = page.locator("figure.bio-moment").nth(index);
-
         await expect(figure.locator("img")).toHaveAttribute("alt", moment.alt);
-        await expect(figure.locator(".bio-moment__meta")).toHaveText(moment.meta);
-        await expect(figure.locator(".bio-moment__text")).toHaveText(moment.caption);
       }
 
       // The trial wording — visible tag and sample alts — never reaches the page.
@@ -89,7 +86,7 @@ test.describe("biography placeholder moments", () => {
 
       await expect(page.locator("section.bio-moments")).toBeVisible();
       await expect(page.locator(".bio-moments__placeholder")).toHaveCount(0);
-      await expect(page.locator("figure.bio-moment")).toHaveCount(6);
+      await expect(page.locator("figure.bio-moment")).toHaveCount(biographyMomentAssets.length);
 
       // Checked against strings only the sample carries: its alt text
       // ("… (placeholder for the event photo)") and its visible tag. The
@@ -110,10 +107,10 @@ test.describe("biography placeholder moments", () => {
       const enHtml = fs.readFileSync(enHtmlPath, "utf-8");
       const arHtml = fs.readFileSync(arHtmlPath, "utf-8");
       for (const [locale, html] of [["en", enHtml], ["ar", arHtml]] as const) {
-        // The section ships (D-062): the wrapper and the six-item grid are in
+        // The section ships: the wrapper and complete image rail are in
         // the build…
         expect(html, `${locale}: section`).toContain("bio-moments");
-        expect(html, `${locale}: six figures`).toContain('data-count="6"');
+        expect(html, `${locale}: image count`).toContain(`data-count="${biographyMomentAssets.length}"`);
         // …while the sample's visible tag and trial alts are not part of it.
         expect(html, `${locale}: tag`).not.toContain(placeholderTag);
         expect(html, `${locale}: sample alt`).not.toContain(
@@ -123,8 +120,8 @@ test.describe("biography placeholder moments", () => {
     }
   });
 
-  test("the gallery mirrors in Arabic and stays overflow-free on a phone", async ({ page }) => {
-    // The published gallery renders in every mode (D-062): this runs on
+  test("the gallery mirrors in Arabic and stays within the page on a phone", async ({ page }) => {
+    // The published gallery renders in every mode: this runs on
     // `pnpm dev` and on `next build` + `next start` alike.
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 844 });
@@ -134,26 +131,26 @@ test.describe("biography placeholder moments", () => {
       await noHorizontalOverflow(page);
     }
 
-    // One column on a phone, three across on the desktop — same grid, mirrored.
+    // The Arabic track follows RTL flow and keeps its own horizontal scroll.
     await page.setViewportSize({ width: 320, height: 844 });
     await page.goto("/ar/biography");
-    const columns = await page.locator("ul.bio-moments__grid").evaluate((grid) =>
-      getComputedStyle(grid).gridTemplateColumns.split(" ").length,
+    const scrollable = await page.locator("ul.bio-moments__rail").evaluate((rail) =>
+      rail.scrollWidth > rail.clientWidth,
     );
-    expect(columns, "320px: one column of six").toBe(1);
+    expect(scrollable, "320px: the rail scrolls without widening the page").toBe(true);
   });
 
   test("the counted dev preview wins over the published gallery, and production drops the parameter", async ({ page }) => {
     await page.goto("/en/biography?moments=3");
 
     if (await devPreviewServed()) {
-      await expect(page.locator("ul.bio-moments__grid")).toHaveAttribute("data-count", "3");
+      await expect(page.locator("ul.bio-moments__rail")).toHaveAttribute("data-count", "3");
       await expect(page.locator(".bio-moments__placeholder")).toHaveCount(0);
-      await expect(page.locator(".bio-moment__meta").first()).not.toContainText("20XX");
+      expect(await page.content()).not.toContain("20XX");
     } else {
       // Production never resolves searchParams (SSG): `?moments` is dropped
       // and the published gallery renders as it does without the switch (D-059, D-062).
-      await expect(page.locator("ul.bio-moments__grid")).toHaveAttribute("data-count", "6");
+      await expect(page.locator("ul.bio-moments__rail")).toHaveAttribute("data-count", String(biographyMomentAssets.length));
       await expect(page.locator(".bio-moments__placeholder")).toHaveCount(0);
     }
   });

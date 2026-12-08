@@ -32,11 +32,13 @@ async function fixtureServed(page: Page): Promise<boolean> {
   return response.status() !== 404;
 }
 
-test("no condition declares media, and both fixtures satisfy every rule", () => {
-  // The capability ships dormant: nothing is published until the doctor
-  // approves an image or a video, so the declared set starts empty.
-  expect(collectConditionMedia()).toEqual([]);
-  expect(validateConditionMedia(collectConditionMedia())).toEqual([]);
+test("the approved angiography listing image and both fixtures satisfy every rule", () => {
+  const approvedMedia = collectConditionMedia();
+  expect(approvedMedia.map(({ slug, locale, media }) => ({ slug, locale, type: media.type }))).toEqual([
+    { slug: "angiography", locale: "en", type: "image" },
+    { slug: "angiography", locale: "ar", type: "image" },
+  ]);
+  expect(validateConditionMedia(approvedMedia)).toEqual([]);
 
   expect(validateConditionMedia(entry(imageFixture))).toEqual([]);
   expect(validateConditionMedia(entry(videoFixture))).toEqual([]);
@@ -67,19 +69,23 @@ test("invalid media is reported with a readable reason", () => {
   }
 });
 
-test("pages without media render none and request nothing from a video host", async ({ page }) => {
+test("the angiography image renders only on the conditions index in both locales", async ({ page }) => {
   const youtube = recordYouTube(page);
 
   for (const locale of locales) {
     await page.goto(`/${locale}/conditions`);
-    await expect(page.locator(".condition-media")).toHaveCount(0);
-    await expect(page.locator("main figure")).toHaveCount(0);
+    await expect(page.locator(".condition-media")).toHaveCount(1);
+    await expect(page.locator(".condition-media img")).toHaveAttribute(
+      "alt",
+      patientConditions[0][locale].listingImage?.alt ?? "",
+    );
     await expect(page.locator("iframe")).toHaveCount(0);
     await expect(page.locator(".condition-video")).toHaveCount(0);
 
     for (const condition of patientConditions) {
       await page.goto(`/${locale}/conditions/${condition.slug}`);
-      await expect(page.locator(".condition-media")).toHaveCount(0);
+      await expect(page.locator(".condition-media img")).toHaveCount(0);
+      await expect(page.locator(".condition-detail-hero__document")).toHaveCount(0);
       await expect(page.locator(".condition-video")).toHaveCount(0);
       await expect(page.locator("iframe")).toHaveCount(0);
     }
@@ -88,9 +94,9 @@ test("pages without media render none and request nothing from a video host", as
   expect(youtube).toEqual([]);
 });
 
-test("the dormant player code is not part of a media-free page's download", async ({ page }) => {
-  // A condition page that has no video must not download the player module:
-  // the click-to-play facade lives in its own lazy chunk.
+test("a condition page without detail media does not download the video player code", async ({ page }) => {
+  // The click-to-play facade lives in its own lazy chunk and is not needed on
+  // a page whose detail-media slot is empty.
   await page.goto("/en/conditions/angiography");
   const scripts = await page.locator('script[src]').evaluateAll((nodes) =>
     nodes.map((node) => (node as HTMLScriptElement).src).filter(Boolean),
@@ -189,24 +195,28 @@ test("the two-column row mirrors in RTL and stays single-column below 60rem", as
 
   const positions = async () =>
     page.locator("#fixture-image").evaluate((item) => {
-      const title = item.querySelector("h2")!.getBoundingClientRect();
+      const lead = item.querySelector(".condition-row__lead")!.getBoundingClientRect();
+      const media = item.querySelector(".condition-media")!.getBoundingClientRect();
       const content = item.querySelector(".condition-row__content")!.getBoundingClientRect();
-      return { titleX: title.x, contentX: content.x };
+      return { leadX: lead.x, mediaX: media.x, contentX: content.x };
     });
 
   await page.goto("/en/condition-media-fixture");
   const en = await positions();
-  expect(en.titleX).toBeLessThan(en.contentX);
+  expect(en.leadX).toBeLessThan(en.contentX);
+  expect(Math.abs(en.mediaX - en.leadX)).toBeLessThan(1);
 
   await page.goto("/ar/condition-media-fixture");
   const ar = await positions();
-  expect(ar.titleX).toBeGreaterThan(ar.contentX);
+  expect(ar.leadX).toBeGreaterThan(ar.contentX);
+  expect(Math.abs(ar.mediaX - ar.leadX)).toBeLessThan(1);
 
   // Narrow: one column, no horizontal overflow, media full width.
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/ar/condition-media-fixture");
   const narrow = await positions();
-  expect(Math.abs(narrow.titleX - narrow.contentX)).toBeLessThan(1);
+  expect(Math.abs(narrow.leadX - narrow.contentX)).toBeLessThan(1);
+  expect(Math.abs(narrow.mediaX - narrow.leadX)).toBeLessThan(1);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );

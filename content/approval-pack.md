@@ -19,7 +19,7 @@ refuse what has already been extracted from your CV.
 | A1  | Professional title (EN) `Consultant Interventional Neuroradiologist` | APPROVE / CORRECT |
 | A2  | Arabic title `خبير الأشعة التداخلية وقسطرة المخ`                      | APPROVED 2026-12-07 (doctor/client decision D-064) |
 | A3  | Home hero Arabic name `دكتور محمد عبد الفتاح عجور`                    | APPROVED 2026-12-06 (doctor review) |
-| A4  | Portrait — send approved portrait, or keep placeholder               |                   |
+| A4  | Biography portrait `dr-mohamed-aggour-biography.png`                  | APPROVED for Biography 2026-12-08; Home portrait remains pending |
 | A5  | Logo — approve the delivered AGGOUR emblem pack (§23, D-044)          | APPROVE / CORRECT |
 
 ## B. Positions & currency — source-of-truth §3–§5

@@ -54,6 +54,7 @@
       "eyebrow": "For physicians",
       "title": "E-learning for Physicians",
       "description": "Teaching and physician education in interventional neuroradiology.",
+      "imageAlt": "Dr. Mohamed Aggour speaking at a medical teaching event.",
       "cta": "View the E-learning page"
     },
     "consultation": {
@@ -73,8 +74,10 @@
       "eyebrow": "Professional profile",
       "title": "Biography",
       "description": "A professional profile covering career, qualifications, teaching, academic activity and clinical expertise.",
+      "professionalLead": "Consultant Interventional Neuroradiologist",
       "overview": "Professional Overview",
       "linkedin": "View LinkedIn profile",
+      "professionalLinks": "Professional profiles",
       "conditionsCta": "View Conditions",
       "learningCta": "E-learning for Physicians",
       "consultationCta": "Remote Consultation",
@@ -116,7 +119,8 @@
       "eyebrow": "Professional contact",
       "title": "Contact",
       "description": "A clear route to consultation and professional links.",
-      "intro": "Choose the route that best matches your enquiry.",
+      "heroDescription": "For professional enquiries and to learn more about my academic work.",
+      "intro": "You can follow my professional profiles through the links below.",
       "linksHeading": "Professional links",
       "newTabHint": "opens in a new tab"
     },

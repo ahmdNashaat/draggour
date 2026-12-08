@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 import { type Locale } from "@/content/site";
 import { getAppointmentHref } from "@/content/whatsapp";
@@ -23,21 +23,16 @@ function isStickyPath(pathname: string, locale: Locale): boolean {
 }
 
 /**
- * Fixed mobile action bar for the journeys where a visitor is reading about
- * a condition and may want to ask about it. It sits outside the page content,
- * stays under the header, hides while the navigation menu is open, and steps
- * aside when the page's own primary call to action or the footer is already
- * on screen.
+ * Fixed mobile appointment action for the home and condition pages. It stays
+ * visible while scrolling and hides only while the navigation menu is open.
  */
 export function StickyConsultationCta({ locale }: StickyConsultationCtaProps) {
   const pathname = usePathname() ?? "/";
   const t = useTranslations();
-  const barRef = useRef<HTMLDivElement>(null);
 
   const allowed = isStickyPath(pathname, locale);
 
-  // The bar reserves body space only while it is actually showing, so the
-  // last of the page can never sit underneath it (section 3.7).
+  // Reserve room for the persistent bar so the page end cannot sit beneath it.
   useEffect(() => {
     const body = document.body;
     if (!allowed) {
@@ -45,44 +40,9 @@ export function StickyConsultationCta({ locale }: StickyConsultationCtaProps) {
       return;
     }
 
-    const bar = barRef.current;
-    if (!bar) {
-      return;
-    }
-
-    const apply = (visible: boolean) => {
-      bar.dataset.visible = visible ? "true" : "false";
-      body.classList.toggle("has-sticky-cta", visible);
-    };
-
-    const sentinels = [
-      document.querySelector<HTMLElement>("main .button--primary"),
-      document.querySelector<HTMLElement>("footer.site-footer"),
-    ].filter((element): element is HTMLElement => element !== null);
-
-    if (sentinels.length === 0) {
-      apply(true);
-      return () => body.classList.remove("has-sticky-cta");
-    }
-
-    const onScreen = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          onScreen.add(entry.target);
-        } else {
-          onScreen.delete(entry.target);
-        }
-      }
-      apply(onScreen.size === 0);
-    });
-
-    for (const sentinel of sentinels) {
-      observer.observe(sentinel);
-    }
+    body.classList.add("has-sticky-cta");
 
     return () => {
-      observer.disconnect();
       body.classList.remove("has-sticky-cta");
     };
   }, [allowed, pathname]);
@@ -92,7 +52,7 @@ export function StickyConsultationCta({ locale }: StickyConsultationCtaProps) {
   }
 
   return (
-    <div className="sticky-cta" data-visible="false" ref={barRef}>
+    <div className="sticky-cta" data-visible="true">
       <Link
         className="button button--primary sticky-cta__button"
         href={getAppointmentHref(locale)}

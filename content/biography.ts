@@ -1,26 +1,9 @@
-/*
- * Photos for the "Moments" gallery (`moments` below). Rules for whoever adds
- * them later:
- * - Originals at least 1600px wide, WebP after export, about 300KB or less
- *   each, same colour grade, no watermarks.
- * - One caption per photo in both languages: event, city, year, plus one or
- *   two sentences, about 35 words at most.
- * - No patient photos or scans. Other people visible only with their consent.
- *   Own or licensed images only.
- * - Set a `focus` point on every photo so the crop never cuts a face.
- * Files live under public/biography/moments/. English and Arabic must list the
- * same photos in the same order; `lib/biography-moments.ts` fails the build
- * and the test suite otherwise.
- *
- * Until the doctor's event photos arrive, all six entries stand in with his
- * approved hero portrait and the placeholder year "20XX" (D-062, 2026-10-29):
- * the section ships in production now, so each stand-in is replaced one entry
- * per photo when its real photograph and year arrive. Captions and metas are
- * the preview copy the doctor already reviewed; only the alts dropped their
- * "placeholder" wording on the way here.
- */
+/* The image rail contains only doctor-provided practice and teaching photos.
+ * Patient-identifiable clinical images stay out unless written publication
+ * consent is confirmed. The shared asset list keeps both locales in sync. */
 
 import type { Locale } from "@/content/site";
+import { biographyMomentAssets } from "@/content/biography-moment-assets";
 // Relative on purpose: the test suite loads this file through a dynamic
 // import, where the "@/" alias is not mapped at runtime.
 import { pendingBiographyIntro, showPendingCopy } from "./pending-copy";
@@ -35,28 +18,25 @@ export type BiographyItem = Readonly<{
   internalOnly?: boolean;
 }>;
 
-/** One photo in the "Moments" gallery, with its own localized copy. */
+/** One image in the "Moments" photo rail. */
 export type BiographyMoment = Readonly<{
-  /** Public path, e.g. `public/biography/moments/<name>.webp`. */
+  /** Public URL path, e.g. `/biography/moments/<name>.jpg`. */
   src: string;
   /** Intrinsic width in pixels: reserves the box, no layout shift. */
   width: number;
   /** Intrinsic height in pixels. */
   height: number;
-  /** Describes the scene; never repeats the caption. */
+  /** Describes the scene for assistive technology. */
   alt: string;
-  /** One line of context: "City · Year · Event". */
+  /** Context fields remain in the preview data model but are not shown in the image-only rail. */
   meta: string;
-  /** Two to three lines, about 35 words, hard limit 45. */
   caption: string;
-  /** Crop point from 0 to 100, rendered as `object-position`. */
   focus?: Readonly<{ x: number; y: number }>;
 }>;
 
 /**
- * The optional gallery block. Absent while no gallery is approved: when it is
- * missing or empty the page renders nothing for it. Published with portrait
- * stand-ins pending the doctor's event photos (D-062).
+ * The optional photo rail. Absent while no gallery is approved: when it is
+ * missing or empty the page renders nothing for it.
  */
 export type BiographyMoments = Readonly<{
   /** The section heading, approved in both locales. */
@@ -73,10 +53,7 @@ export type BiographyContent = Readonly<{
    */
   summary: readonly [string, string];
   /**
-   * Captioned photo gallery, rendered between the Professional Overview and
-   * the navigation band. Optional: absent while no gallery is approved. The
-   * six stand-in entries are live content now (D-062); swap each entry for
-   * the real photo when it arrives.
+   * Photo gallery, rendered between the Professional Overview and navigation.
    */
   moments?: BiographyMoments;
   overview: Readonly<{
@@ -116,62 +93,12 @@ export const biographyContent: BiographyContent = {
   ],
   moments: {
     title: "Moments from practice and teaching",
-    moments: [
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "Portrait of Dr. Mohamed Aggour in a dark suit",
-        meta: "Dubai · 20XX · PAIRS Neuro Congress",
-        caption: "The PAIRS Neuro congress in Dubai, through which Dr. Aggour helps develop interventional neuroradiology in Africa and the Middle East.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "Portrait of Dr. Mohamed Aggour in a dark suit",
-        meta: "Oxford · 20XX · ECMINT Course",
-        caption: "Teaching on the Oxford ECMINT course, part of Dr. Aggour's work in training the next generation of neurointerventionists.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "Portrait of Dr. Mohamed Aggour in a dark suit",
-        meta: "London · 20XX · Stroke Thrombectomy Service",
-        caption: "Helping to develop a 24/7 stroke thrombectomy service in London, so patients with an acute stroke can be treated at any hour.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "Portrait of Dr. Mohamed Aggour in a dark suit",
-        meta: "Lille · 20XX · Lille University Hospital",
-        caption: "Leading an interventional neuroradiology unit at the university hospital in Lille, before moving to London.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "Portrait of Dr. Mohamed Aggour in a dark suit",
-        meta: "Saint-Étienne · 20XX · Saint-Étienne University Hospital",
-        caption: "Leading an interventional neuroradiology unit at the university hospital in Saint-Étienne, in the years before London.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "Portrait of Dr. Mohamed Aggour in a dark suit",
-        meta: "Cairo · 20XX · Early training",
-        caption: "Part of Dr. Aggour's training took place in Cairo, before he continued his specialist training in France.",
-        focus: { x: 50, y: 0 },
-      },
-    ],
+    moments: biographyMomentAssets.map((asset) => ({
+      ...asset,
+      alt: "Dr. Mohamed Aggour at a professional or teaching event",
+      meta: "Practice and teaching",
+      caption: "A photograph from Dr. Aggour's professional practice or teaching activities.",
+    })),
   },
   overview: {
     source: "CV §§2, 13, 15",
@@ -431,67 +358,17 @@ export const biographyContent: BiographyContent = {
  */
 export const biographyContentArabic: BiographyContent = {
   summary: [
-    "الدكتور محمد عجور استشاري الأشعة العصبية التداخلية، وله خبرة تزيد على تسعة عشر عامًا في علاج أمراض الأوعية الدموية بالمخ والعمود الفقري بالتدخل المحدود، ومنها تمدد الأوعية الدموية في الدماغ، والتشوهات الشريانية الوريدية، والسكتة الدماغية الحادة. يمارس عمله في لندن وبلجيكا، ويتابع الحالة من التشخيص ووضع خطة العلاج حتى المتابعة.",
+    "الدكتور محمد عجور خبير الأشعة التداخلية وقسطرة المخ، وله خبرة تزيد على تسعة عشر عامًا في علاج أمراض الأوعية الدموية بالمخ والعمود الفقري بالتدخل المحدود، ومنها تمدد الأوعية الدموية في الدماغ، والتشوهات الشريانية الوريدية، والسكتة الدماغية الحادة. يمارس عمله في لندن وبلجيكا، ويتابع الحالة من التشخيص ووضع خطة العلاج حتى المتابعة.",
     "تدرّب في القاهرة وفرنسا، وقاد وحدات الأشعة العصبية التداخلية في مستشفيات جامعة ليل وسانت إتيان قبل انتقاله إلى لندن، حيث ساهم في تطوير خدمة علاج السكتة الدماغية واستخراج الجلطات على مدار الساعة. وهو أيضًا عضو مجلس إدارة ESMINT ومحاضر في دورة ECMINT بجامعة أكسفورد، ويساهم عبر مؤتمر PAIRS Neuro في دبي في تطوير التخصص في أفريقيا والشرق الأوسط.",
   ],
   moments: {
     title: "من الممارسة والتدريس",
-    moments: [
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "صورة شخصية للدكتور محمد عجور بالبدلة الداكنة",
-        meta: "دبي · 20XX · مؤتمر PAIRS Neuro",
-        caption: "مؤتمر PAIRS Neuro في دبي، ويسهم الدكتور عجور من خلاله في تطوير التخصص في أفريقيا والشرق الأوسط.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "صورة شخصية للدكتور محمد عجور بالبدلة الداكنة",
-        meta: "أكسفورد · 20XX · دورة ECMINT",
-        caption: "التدريس في دورة ECMINT بجامعة أكسفورد، ضمن عمل الدكتور عجور في تدريب الجيل القادم من أطباء القسطرة العصبية.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "صورة شخصية للدكتور محمد عجور بالبدلة الداكنة",
-        meta: "لندن · 20XX · خدمة علاج السكتة الدماغية",
-        caption: "المساهمة في تطوير خدمة علاج السكتة الدماغية واستخراج الجلطات على مدار الساعة في لندن، ليحصل المريض على العلاج في أي وقت.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "صورة شخصية للدكتور محمد عجور بالبدلة الداكنة",
-        meta: "ليل · 20XX · مستشفى جامعة ليل",
-        caption: "قيادة وحدة الأشعة العصبية التداخلية في مستشفى جامعة ليل قبل الانتقال إلى لندن.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "صورة شخصية للدكتور محمد عجور بالبدلة الداكنة",
-        meta: "سانت إتيان · 20XX · مستشفى جامعة سانت إتيان",
-        caption: "قيادة وحدة الأشعة العصبية التداخلية في مستشفى جامعة سانت إتيان في السنوات التي سبقت لندن.",
-        focus: { x: 50, y: 0 },
-      },
-      {
-        src: "/images/doctor/dr-mohamed-aggour.png",
-        width: 1024,
-        height: 1536,
-        alt: "صورة شخصية للدكتور محمد عجور بالبدلة الداكنة",
-        meta: "القاهرة · 20XX · التدريب الأول",
-        caption: "جزء من تدريب الدكتور عجور كان في القاهرة، قبل أن يواصل تدريبه التخصصي في فرنسا.",
-        focus: { x: 50, y: 0 },
-      },
-    ],
+    moments: biographyMomentAssets.map((asset) => ({
+      ...asset,
+      alt: "صورة من ممارسة الدكتور محمد عجور أو نشاطه التعليمي",
+      meta: "الممارسة والتدريس",
+      caption: "صورة من ممارسة الدكتور عجور أو أنشطته التعليمية.",
+    })),
   },
   overview: {
     source: "CV §§2, 13, 15",

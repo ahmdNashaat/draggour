@@ -77,7 +77,7 @@ from the launch sitemap until French content is approved (D-019).
 
 | Source section | Website destination | Public website use | Status | Rewrite / approval treatment | Publication boundary |
 | --- | --- | --- | --- | --- | --- |
-| §1 Identity | Home; global shell; Biography | Name, portrait, and visual identity | Arabic Home display name approved by doctor review; English name verified; portrait and final emblem approval remain open | Use `دكتور محمد عبد الفتاح عجور` in the Arabic Home hero. Keep the AGGOUR wordmark in English in both locales (D-065). | No unapproved portrait or proposed monogram as a final brand asset. |
+| §1 Identity | Home; global shell; Biography | Name, portrait, and visual identity | Arabic Home display name approved by doctor review; English name verified; Biography portrait approved 2026-12-08; Home portrait and final emblem approval remain open | Use `دكتور محمد عبد الفتاح عجور` in the Arabic Home hero. Keep the AGGOUR wordmark in English in both locales (D-065). Use `dr-mohamed-aggour-biography.png` only on Biography. | Do not replace the Home portrait or treat the proposed monogram as a final brand asset. |
 | §2 Professional titles | Home; Biography; metadata where approved | Professional title | Arabic wording approved by D-064; English title remains `APPROVAL REQUIRED` | Use `خبير الأشعة التداخلية وقسطرة المخ` in Arabic. Do not add fellowships or post-nominals without approval. | No additional title or post-nominals by inference. |
 | §3 Current positions and §3.1 CF1–CF4 | Biography; possibly Professional Activities | Current roles and affiliations | `NEEDS CURRENT VERIFICATION`; conflicts CF1–CF4 | Resolve every conflict and confirm current status before rewriting. | Do not publish unresolved current positions, present-tense roles, or an experience figure. |
 | §4 Previous clinical positions | Biography / career history | Historical career timeline | `VERIFIED`; `READY FOR WEB COPY` after approval | Rewrite dates and roles into a concise timeline; confirm Royal London Hospital is historical under CF3. | Do not describe a past position as current. |
@@ -330,7 +330,7 @@ SEO exclusions and safeguards:
 
 ### C. Missing assets
 
-- Approved high-resolution portrait with crop/usage guidance.
+- Approved Home portrait with crop/usage guidance; the Biography portrait is approved and in use.
 - Final approved logo and wordmark assets.
 - Approved Arabic/English/French identity treatment where applicable.
 - Official YouTube channel URL and approved thumbnails/playlists if needed.

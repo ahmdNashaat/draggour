@@ -3,7 +3,7 @@ import { stripConditionMarkup } from "../lib/condition-text";
 /**
  * Optional illustration or short video for one condition, authored per locale
  * because alt text, captions and even the video can differ between English and
- * Arabic. Nothing in `patientConditions` carries media yet.
+ * Arabic. Media is added only after the client approves the supplied asset.
  *
  * Content rules for whoever adds media later:
  * - Illustrations preferred; no identifiable patient images or scans without written consent.
@@ -41,6 +41,9 @@ export type ConditionMedia = Readonly<
     }
 >;
 
+/** A condition illustration used only by the aggregated conditions index. */
+export type ConditionListingImage = Extract<ConditionMedia, { type: "image" }>;
+
 export type PatientConditionPage = Readonly<{
   slug: string;
   title: string;
@@ -56,7 +59,10 @@ export type PatientConditionPage = Readonly<{
   body: string;
   /** Emergency instruction shown above the paragraph. Stroke only, plain text. */
   urgentLead?: string;
+  /** Optional media for the individual condition page (for example, a video). */
   media?: ConditionMedia;
+  /** Optional illustration shown only on the aggregated conditions index. */
+  listingImage?: ConditionListingImage;
   searchTerms: readonly string[];
 }>;
 
@@ -80,12 +86,26 @@ export const patientConditions: readonly PatientCondition[] = [
     en: {
       slug: "angiography",
       title: "Diagnostic cerebral angiography",
+      listingImage: {
+        type: "image",
+        src: "/conditions/angiography/cerebral-angiography-modern-lab.webp",
+        width: 1402,
+        height: 1122,
+        alt: "Illustrative cerebral angiography suite with a brain-vessel scan on screen",
+      },
       body: "A catheter angiogram is an X-ray test that shows the blood vessels of your brain or spine in fine detail. A thin tube (a catheter) is guided through an artery at the wrist or groin to the vessel being studied, contrast dye is injected, and pictures are taken. Many people only need a CT or MRI scan first; angiography is used when more detail is needed, usually to plan treatment. You are usually awake, with local anaesthetic, although children and people who cannot lie still may have sedation or a general anaesthetic. You may feel warmth when the dye is injected. The test takes from under an hour to longer if the case is complex, and afterwards you rest for a few hours; many people go home the same day. Risks include bruising or bleeding where the catheter went in, a reaction to the dye, kidney strain in people with kidney disease, and a small risk of stroke, so tell the team about allergies, kidney problems, diabetes medicines, blood thinners and pregnancy. **Ask your doctor:** Do I need this test, or would a scan answer the question? Which route will you use? Which medicines should I stop?",
       searchTerms: ["cerebral angiogram", "catheter angiography", "diagnostic cerebral catheter angiography"],
     },
     ar: {
       slug: "angiography",
       title: "قسطرة المخ التشخيصية",
+      listingImage: {
+        type: "image",
+        src: "/conditions/angiography/cerebral-angiography-modern-lab.webp",
+        width: 1402,
+        height: 1122,
+        alt: "صورة توضيحية لغرفة قسطرة مخ تظهر تصويرًا للأوعية الدماغية على الشاشة",
+      },
       body: "تصوير الأوعية بالقسطرة فحص بالأشعة يُظهر أوعية الدماغ أو العمود الفقري بأدق تفاصيلها. يُمرَّر أنبوب رفيع (قسطرة) عبر شريان في الرسغ أو أعلى الفخذ حتى الوعاء المراد فحصه، ثم تُحقن مادة التباين (الصبغة) ويُلتقط التصوير. يكفي كثيرًا من المرضى في البداية أشعة مقطعية أو رنين مغناطيسي، ونلجأ إلى القسطرة التشخيصية عندما نحتاج تفاصيل أدق، غالبًا للتخطيط للعلاج. تكون غالبًا مستيقظًا مع تخدير موضعي، وقد يُعطى الأطفال ومن لا يستطيعون الثبات مهدئًا أو تخديرًا كليًا، وقد تشعر بدفء عند حقن الصبغة. يستغرق الفحص أقل من ساعة وقد يطول في الحالات المعقدة، وبعده ترتاح بضع ساعات ويعود كثير من المرضى إلى منازلهم في اليوم نفسه. أما المخاطر فهي كدمة أو نزيف في مكان إدخال القسطرة، وحساسية من الصبغة، وإجهاد للكلى عند المصابين بأمراض الكلى، واحتمال ضئيل لحدوث سكتة دماغية، ولذلك أخبر الفريق بأي حساسية أو مشكلة في الكلى أو أدوية السكري أو مميعات الدم أو الحمل. **اسأل طبيبك:** هل أحتاج هذا الفحص أم تكفي الأشعة؟ ما المسار الذي ستستخدمونه؟ أي أدوية أوقف؟",
       searchTerms: ["قسطرة تشخيصية للمخ", "تصوير الأوعية الدماغية بالقسطرة", "قسطرة المخ التشخيصية"],
     },
@@ -246,7 +266,7 @@ export type ConditionListingItem = Readonly<{
   description: string;
   body: string;
   urgentLead?: string;
-  media?: ConditionMedia;
+  listingImage?: ConditionListingImage;
 }>;
 
 /**
@@ -379,6 +399,7 @@ export function getConditionMetaDescription(page: PatientConditionPage): string 
 
 /**
  * The condition index shared by the home cards and the /conditions list.
+ * The optional listing image is rendered only by the aggregated /conditions page.
  *
  * Both surfaces render this array in document order, so a title or body edit
  * in `patientConditions` lands on the home page, the hub page and the
@@ -394,7 +415,7 @@ export function getConditionListing(locale: ConditionListingLocale): readonly Co
       description: getConditionDescription(page),
       body: page.body,
       ...(page.urgentLead ? { urgentLead: page.urgentLead } : {}),
-      ...(page.media ? { media: page.media } : {}),
+      ...(page.listingImage ? { listingImage: page.listingImage } : {}),
     };
   });
 }

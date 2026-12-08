@@ -59,8 +59,11 @@ export function validateConditionMedia(entries: readonly MediaEntry[]): readonly
 export function collectConditionMedia(): readonly MediaEntry[] {
   return patientConditions.flatMap((condition) =>
     (["en", "ar"] as const).flatMap((locale) => {
-      const media = condition[locale].media;
-      return media ? [{ slug: condition.slug, locale, media }] : [];
+      const page = condition[locale];
+      return [
+        ...(page.listingImage ? [{ slug: condition.slug, locale, media: page.listingImage }] : []),
+        ...(page.media ? [{ slug: condition.slug, locale, media: page.media }] : []),
+      ];
     }),
   );
 }
