@@ -20,8 +20,8 @@ test("all ten condition pages keep the supplied copy, review label, disclaimer a
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("main[data-condition-page]")).toHaveAttribute("data-condition-page", condition.slug);
       await expect(page.locator(".condition-reviewed-by")).toHaveText(locale === "en"
-        ? "Reviewed by Dr. Mohamed Aggour · Last reviewed 4 October 2026"
-        : "راجعه د. محمد عجور · آخر مراجعة 4 أكتوبر 2026");
+        ? "Reviewed by Dr. Mohamed Aggour · Last reviewed December 2026"
+        : "راجعه د. محمد عجور · آخر مراجعة ديسمبر 2026");
       await expect(page.locator(".condition-paragraph").first()).toBeVisible();
       await expect(page.locator(`main a[href="/${locale}/conditions"]`)).toHaveCount(2);
       await expect(page.locator(`main a[href="/${locale}/remote-consultation"]`)).toHaveCount(1);
@@ -56,9 +56,9 @@ test("stroke guidance in both languages directs urgent cases away from the websi
     await page.goto(`/${locale}/conditions/stroke-thrombectomy`);
     const text = await page.locator("main").innerText();
     if (locale === "en") {
-      expect(text).toContain("call emergency services now. Do not use this website or send a message.");
+      expect(text).toContain("call 123 in Egypt or your local emergency number now. Do not use this website or send a message.");
     } else {
-      expect(text).toContain("فاتصل بالإسعاف فورًا. لا تستخدم هذا الموقع ولا ترسل رسالة.");
+      expect(text).toContain("فاتصل بالإسعاف على 123 في مصر أو برقم الطوارئ المحلي فورًا. لا تستخدم هذا الموقع ولا ترسل رسالة.");
     }
   }
 });

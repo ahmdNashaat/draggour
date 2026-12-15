@@ -1696,7 +1696,7 @@ a {
 }
 
 /* The detail page's reading column: the urgent lead (when there is one), then
-   the single paragraph. On pages with media, this column sits beside the
+   the condition paragraphs. On pages with media, this column sits beside the
    title-and-image column; otherwise it follows the compact hero. The max-width
    matches the paragraph measure (37rem, see .condition-paragraph). */
 .condition-document__content {

@@ -73,7 +73,7 @@
     "biography": {
       "eyebrow": "Professional profile",
       "title": "Biography",
-      "description": "A professional profile covering career, qualifications, teaching, academic activity and clinical expertise.",
+      "description": "Meet Dr. Mohamed Aggour, a French Consultant Interventional Neuroradiologist treating brain and spinal vascular conditions in Europe and Egypt.",
       "professionalLead": "Consultant Interventional Neuroradiologist",
       "overview": "Professional Overview",
       "linkedin": "View LinkedIn profile",
@@ -86,7 +86,7 @@
     "conditions": {
       "eyebrow": "Clinical scope",
       "title": "Conditions",
-      "description": "Browse patient information about the conditions and procedures covered here.",
+      "description": "Dr. Aggour treats ten brain and spinal vascular conditions through blood vessels, usually without opening the skull. Specialist teams review every case.",
       "scopeHeading": "Procedures used in this area",
       "scopeIntro": "The areas below outline relevant clinical procedures. They are not diagnosis or treatment advice.",
       "sections": {
@@ -99,7 +99,7 @@
       "biographyCta": "Read Biography",
       "backToConditions": "Back to Conditions",
       "emergencyTitle": "Emergency guidance",
-      "emergencyBody": "This website is not an emergency service. Contact local emergency services and attend the nearest hospital. Do not wait for a response from this website.",
+      "emergencyBody": "This website is not an emergency service. For sudden weakness, a drooping face, trouble speaking or a sudden severe headache, call 123 in Egypt or your local emergency number now. Do not wait for a response from this website.",
       "medicalDisclaimerCta": "Read the medical disclaimer",
       "indexLabel": "Conditions index",
       "otherConditions": "Other conditions",

@@ -81,6 +81,16 @@ export type BiographyContent = Readonly<{
   externalLinks: readonly BiographyItem[];
 }>;
 
+const EXPERIENCE_BASE_YEAR = 2006;
+
+function cairoCalendarYear(now = new Date()): number {
+  return Number(new Intl.DateTimeFormat("en", { timeZone: "Africa/Cairo", year: "numeric" }).format(now));
+}
+
+function withExperienceYears(text: string, experienceYears: number): string {
+  return text.replaceAll("{experienceYears}", String(experienceYears));
+}
+
 /**
  * English Biography content — complete factual material extracted from
  * `content/source-of-truth.md` §§1–16. Approval, verification and conflict
@@ -88,8 +98,8 @@ export type BiographyContent = Readonly<{
  */
 export const biographyContent: BiographyContent = {
   summary: [
-    "Dr. Mohamed Aggour is a Consultant Interventional Neuroradiologist with more than nineteen years of experience in minimally invasive treatment of brain and spinal vascular diseases, including cerebral aneurysms, arteriovenous malformations (AVMs) and acute stroke. He practises in London and Belgium, and his care covers every step from diagnosis and treatment planning through to follow-up.",
-    "He trained in Cairo and France and led interventional neuroradiology units at Lille and Saint-Étienne University Hospitals before moving to London, where he helped develop a 24/7 stroke thrombectomy service. He is also a board member of ESMINT, teaches on the Oxford ECMINT course, and helps develop the specialty in Africa and the Middle East through the PAIRS Neuro congress in Dubai.",
+    "Dr. Mohamed Aggour is a French Consultant Interventional Neuroradiologist with more than {experienceYears} years of experience in vascular diseases of the brain and spine. He treats aneurysms, arteriovenous malformations, fistulas and stroke from inside the blood vessels, usually without opening the skull. Practising in the UK, Belgium and France, he also regularly treats patients and teaches in Egypt.",
+    "With leading roles in international scientific societies and major research projects, he brings minimally invasive specialist care to serious vascular conditions of the brain and spine.",
   ],
   moments: {
     title: "Moments from practice and teaching",
@@ -104,21 +114,21 @@ export const biographyContent: BiographyContent = {
     source: "CV §§2, 13, 15",
     keyFacts: [
       "Consultant Interventional Neuroradiologist",
-      "More than nineteen years of experience in minimally invasive endovascular neuroradiology",
+      "More than {experienceYears} years of experience in minimally invasive endovascular neuroradiology",
       "Practices in London (St George’s University Hospitals) and Belgium (CHC MontLégia)",
       "Specializes in cerebral aneurysms, AVMs, and acute stroke",
     ],
     paragraphs: [
       showPendingCopy
         ? pendingBiographyIntro.en
-        : "Dr. Mohamed Aggour is a Consultant Interventional Neuroradiologist with more than nineteen years of experience in minimally invasive endovascular neuroradiology, engaged in the treatment and management of brain and spinal vascular diseases.",
+        : "Dr. Mohamed Aggour is a Consultant Interventional Neuroradiologist with more than {experienceYears} years of experience in minimally invasive endovascular neuroradiology, engaged in the treatment and management of brain and spinal vascular diseases.",
       "His work covers cerebral aneurysms, brain and spinal arteriovenous malformations, intracranial stenosis and acute stroke — from diagnosis, decision-making and therapeutic strategy through to treatment and follow-up.",
       "After leading the interventional neuroradiology activity at Saint Etienne University Hospitals for nine years, and at Lille University Hospitals for three years, he moved to The Royal London Hospital — Barts NHS Trust, developing with the existing team the interventional neuroradiology activity in Barts NHS Trust, serving Londoners and beyond.",
       "The 24/7 stroke mechanical thrombectomy service serves more than 250 patients each year from London and surrounding areas. Drawing on his experience in organising regional and national management of subarachnoid haemorrhage and stroke networks in France, he works with the interventional neuroradiology team at The Royal London Hospital to develop the service and optimise patients’ care and management.",
       "He promotes medical education and training in interventional neuroradiology with national and international universities and organisations, and is an active member of the French Society of Neuroradiology and British groups.",
       "He is also keen to develop interventional neuroradiology in Africa and the Middle East through his position on the board of the PAIRS society.",
     ],
-    review: "CF4/Q1 preserved: the source figure is “more than nineteen years”. Title and tense remain for the doctor’s review.",
+    review: "The experience figure is calculated from the client instruction: 20 years in 2026, increasing by one each calendar year.",
   },
   currentPositions: [
     { title: "Consultant Interventional Neuroradiologist — St George’s University Hospitals, London, UK" },
@@ -321,11 +331,6 @@ export const biographyContent: BiographyContent = {
       review: "Client-supplied and approved 2026-10-06 (D-042).",
     },
     {
-      title: "eMedEvents — Speaker Profile",
-      detail: "https://www.emedevents.com/speaker-profile/mohamed-aggour",
-      review: "Client-supplied and approved 2026-10-06 (D-042).",
-    },
-    {
       title: "ResearchGate — Research Profile",
       detail: "https://www.researchgate.net/profile/Mohamed-Aggour",
       review: "Client-supplied and approved 2026-10-06 (D-042).",
@@ -358,8 +363,8 @@ export const biographyContent: BiographyContent = {
  */
 export const biographyContentArabic: BiographyContent = {
   summary: [
-    "الدكتور محمد عجور خبير الأشعة التداخلية وقسطرة المخ، وله خبرة تزيد على تسعة عشر عامًا في علاج أمراض الأوعية الدموية بالمخ والعمود الفقري بالتدخل المحدود، ومنها تمدد الأوعية الدموية في الدماغ، والتشوهات الشريانية الوريدية، والسكتة الدماغية الحادة. يمارس عمله في لندن وبلجيكا، ويتابع الحالة من التشخيص ووضع خطة العلاج حتى المتابعة.",
-    "تدرّب في القاهرة وفرنسا، وقاد وحدات الأشعة العصبية التداخلية في مستشفيات جامعة ليل وسانت إتيان قبل انتقاله إلى لندن، حيث ساهم في تطوير خدمة علاج السكتة الدماغية واستخراج الجلطات على مدار الساعة. وهو أيضًا عضو مجلس إدارة ESMINT ومحاضر في دورة ECMINT بجامعة أكسفورد، ويساهم عبر مؤتمر PAIRS Neuro في دبي في تطوير التخصص في أفريقيا والشرق الأوسط.",
+    "الدكتور محمد عجور خبير فرنسي في الأشعة التداخلية وقسطرة المخ، وله خبرة تزيد على {experienceYears} عامًا في أمراض الأوعية الدموية بالمخ والعمود الفقري. يعالج تمدد شرايين المخ والتشوهات الشريانية الوريدية والنواسير والسكتات الدماغية بالقسطرة من داخل الأوعية، غالبًا دون فتح الجمجمة. يعمل في بريطانيا وبلجيكا وفرنسا، ويعالج المرضى ويشارك في التدريس بمصر خلال زيارات منتظمة.",
+    "ومن خلال أدواره في الجمعيات العلمية الدولية ومشاركته في مشروعات بحثية كبرى، يقدم رعاية تخصصية محدودة التدخل للحالات الوعائية الخطيرة في المخ والعمود الفقري.",
   ],
   moments: {
     title: "من الممارسة والتدريس",
@@ -374,21 +379,21 @@ export const biographyContentArabic: BiographyContent = {
     source: "CV §§2, 13, 15",
     keyFacts: [
       "استشاري الأشعة العصبية التداخلية",
-      "خبرة تزيد على تسعة عشر عاماً في الأشعة التداخلية داخل الأوعية",
+      "خبرة تزيد على {experienceYears} عامًا في الأشعة التداخلية داخل الأوعية",
       "يمارس عمله في لندن (مستشفيات جامعة سانت جورج) وبلجيكا (CHC MontLégia)",
       "متخصص في تمدد الأوعية الدموية الدماغية والتشوهات الشريانية الوريدية والسكتة الدماغية الحادة",
     ],
     paragraphs: [
       showPendingCopy
         ? pendingBiographyIntro.ar
-        : "الدكتور محمد عجور استشاري في الأشعة العصبية التداخلية، ذو خبرة تزيد على تسعة عشر عاماً في الأشعة التداخلية داخل الأوعية المنخفضة الغاز، مُكرَّس لعلاج وأمراض الأوعية الدموية الدماغية والشوكية.",
+        : "الدكتور محمد عجور خبير الأشعة التداخلية وقسطرة المخ، ذو خبرة تزيد على {experienceYears} عامًا في علاج أمراض الأوعية الدموية بالمخ والعمود الفقري.",
       "تشمل أعماله تمدد الأوعية الدموية في الدماغ، والتشوهات الشريانية الوريدية الدماغية والشوكية، وتضيق الأوعية داخل القحف، والسكتة الدماغية الحادة — من التشخيص واتخاذ القرار والاستراتيجية العلاجية حتى العلاج والمتابعة.",
       "بعد توليه نشاط الأشعة العصبية التداخلية في مستشفيات سانت إتيان الجامعية لمدة تسع سنوات، وفي مستشفيات ليل الجامعية لمدة ثلاث سنوات، انتقل إلى مستشفى رويال لندن — Barts NHS Trust، حيث طوّر مع الفريق القائم نشاط الأشعة العصبية التداخلية في منظومة Barts NHS Trust، في خدمة سكان لندن وما حولها.",
       "تخدم خدمة استخلاص الجلطة الميكانيكي على مدار الساعة للسكتة الدماغية أكثر من 250 مريضاً سنوياً من لندن والمناطق المجاورة. وبالاستناد إلى خبرته في تنظيم الشبكات الإقليمية والوطنية لإدارة النزف تحت العنكبوتية والسكتة الدماغية في فرنسا، يعمل مع فريق الأشعة العصبية التداخلية في مستشفى رويال لندن على تطوير هذه الخدمة وتحسين رعاية المرضى وإدارتهم.",
       "يعمل على تعزيز التعليم الطبي والتدريب في الأشعة العصبية التداخلية مع جامعات ومؤسسات وطنية ودولية، وهو عضو نشط في الجمعية الفرنسية للأعصاب الإشعاعية وفي الجمعيات البريطانية.",
       "إلى جانب اهتمامه بتطوير الأشعة العصبية التداخلية في أفريقيا والشرق الأوسط من خلال منصبه في مجلس إدارة جمعية PAIRS.",
     ],
-    review: "CF4/Q1 preserved: the source figure is “more than nineteen years”. Title and tense remain for the doctor’s review.",
+    review: "The experience figure is calculated from the client instruction: 20 years in 2026, increasing by one each calendar year.",
   },
   currentPositions: [
     { title: "استشاري الأشعة العصبية التداخلية — مستشفى سانت جورج الجامعي، لندن، المملكة المتحدة" },
@@ -589,11 +594,6 @@ export const biographyContentArabic: BiographyContent = {
       review: "Client-supplied and approved 2026-10-06 (D-042).",
     },
     {
-      title: "eMedEvents — ملف المتحدث",
-      detail: "https://www.emedevents.com/speaker-profile/mohamed-aggour",
-      review: "Client-supplied and approved 2026-10-06 (D-042).",
-    },
-    {
       title: "ResearchGate — ملف الأبحاث",
       detail: "https://www.researchgate.net/profile/Mohamed-Aggour",
       review: "Client-supplied and approved 2026-10-06 (D-042).",
@@ -619,6 +619,21 @@ export const biographyContentArabic: BiographyContent = {
   ],
 };
 
-export function getBiographyContent(locale: Locale): BiographyContent {
-  return locale === "ar" ? biographyContentArabic : biographyContent;
+export function getBiographyContent(locale: Locale, year = cairoCalendarYear()): BiographyContent {
+  const content = locale === "ar" ? biographyContentArabic : biographyContent;
+  const experienceYears = Math.max(0, year - EXPERIENCE_BASE_YEAR);
+  const summary: readonly [string, string] = [
+    withExperienceYears(content.summary[0], experienceYears),
+    withExperienceYears(content.summary[1], experienceYears),
+  ];
+
+  return {
+    ...content,
+    summary,
+    overview: {
+      ...content.overview,
+      keyFacts: content.overview.keyFacts.map((fact) => withExperienceYears(fact, experienceYears)),
+      paragraphs: content.overview.paragraphs.map((paragraph) => withExperienceYears(paragraph, experienceYears)),
+    },
+  };
 }

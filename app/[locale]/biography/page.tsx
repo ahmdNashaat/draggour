@@ -14,6 +14,10 @@ import { getPlaceholderMetadata } from "@/lib/seo/placeholder-metadata";
 
 const pageKey = "biography" as const;
 
+// The biography summary includes the current experience year. Revalidate it
+// daily so the published pages pick up the next calendar year's value.
+export const revalidate = 86400;
+
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 type MomentsSource = Readonly<{

@@ -10,7 +10,6 @@ const origin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 const expectedVisibleProfiles = [
   "https://www.linkedin.com/in/mohamed-aggour-1414a941",
   "https://www.esmint.eu/executive-committee/mohamed-aggour/",
-  "https://www.emedevents.com/speaker-profile/mohamed-aggour",
   "https://www.researchgate.net/profile/Mohamed-Aggour",
   "https://www.chc.be/Professionnels/Mohamed-AGGOUR",
   "https://x.com/Aggour",

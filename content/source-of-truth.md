@@ -110,6 +110,10 @@ marked.
 | CF3 | Royal London Hospital | Position listed as 2020–2022, but the CV biography still says "he moved to The Royal London Hospital" (present tense)                | Confirm RLH is a **past** position.                                  |
 | CF4 | Years of experience   | Biography: "more than nineteen years' experience"                                                                                    | Exact figure to publish today? (T2)                                  |
 
+CF4 is resolved for the public summary by D-075: use 20 years in 2026 and
+increase the displayed figure by one with each Cairo calendar year. This is a
+display rule supplied by the client, not a newly asserted employment start date.
+
 ## 4. Previous clinical positions
 
 | Item                                                                                                                 | Source | Status           | Current          | Publish                  |
@@ -303,9 +307,9 @@ These numbers are strong content **if** the doctor confirms they are current
 > international INR meetings and events, PI in various multicentric studies and
 > advisory boards.
 
-Rewrite requirements before publication: update tense/positions (see §3.1),
-resolve "nineteen years" (CF4), remove or approve every superlative (§17), and
-split into the approved Biography structure (Project Brief §5).
+Historical rewrite requirements: the public experience figure is now governed
+by D-075; position conflicts remain recorded but the position content was left
+unchanged for this update. Other claims in §17 remain subject to review.
 
 ## 16. Professional links
 
@@ -314,7 +318,7 @@ split into the approved Biography structure (Project Brief §5).
 | LinkedIn                               | `https://www.linkedin.com/in/mohamed-aggour-1414a941`                | CV; doctor review D-063 | APPROVED — doctor/client | `YES` — Home, Biography, Contact; destination only, no counts/feed |
 | Twitter / X                            | `https://x.com/Aggour` (replaces the bare `@Aggour` handle)          | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
 | ESMINT executive committee profile     | `https://www.esmint.eu/executive-committee/mohamed-aggour/`          | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
-| eMedEvents speaker profile             | `https://www.emedevents.com/speaker-profile/mohamed-aggour`          | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
+| eMedEvents speaker profile             | `https://www.emedevents.com/speaker-profile/mohamed-aggour`          | Doctor | HELD (D-075: profile reported outdated) | `NO` until corrected |
 | ResearchGate profile                   | `https://www.researchgate.net/profile/Mohamed-Aggour`                | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
 | CHC professional profile               | `https://www.chc.be/Professionnels/Mohamed-AGGOUR`                   | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
 | PubMed                                 | `https://pubmed.ncbi.nlm.nih.gov/?term=Aggour+M&cauthor_id=32303584` | CV     | VERIFIED FROM CV | `NO`                                          |
@@ -369,20 +373,26 @@ tone calm and credible (`AGENTS.md` — elegant, professional, minimal).
 
 | # | English | Arabic (reviewed heading) | French | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Diagnostic cerebral angiography | قسطرة المخ التشخيصية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 2 | Brain aneurysm | تمدد الأوعية الدموية في المخ (أم الدم) | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 3 | Brain and spinal arteriovenous malformations | التشوهات الشريانية الوريدية في المخ | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 4 | Stroke | السكتة الدماغية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 5 | Dural and carotid-cavernous fistulas | النواسير الشريانية الوريدية الجافية والسباتية الكهفية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 6 | Tinnitus and benign intracranial hypertension | طنين الأذن وارتفاع ضغط المخ الحميد | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 7 | Carotid and cerebral artery stenosis | ضيق الشريان السباتي والأوعية المخية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 8 | Cerebral arteriovenous malformations in children | التشوهات الشريانية الوريدية في الأطفال | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 9 | Chronic subdural haematoma | النزيف المزمن تحت الجافية | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
-| 10 | Other Embolizations — Nose Bleeds, Tumors and Trauma | أمراض أخرى: نزيف الأنف والنزيف الحاد في المخ والأورام | `[APPROVAL REQUIRED]` | Heading reviewed by doctor |
+| 1 | Diagnostic cerebral angiography (DSA) | القسطرة التشخيصية للمخ (DSA) | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 2 | Brain aneurysm (cerebral or intracranial aneurysm) | تمدد شرايين المخ (الأنيوريزم) | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 3 | Brain and spinal arteriovenous malformations (AVMs) | التشوهات الشريانية الوريدية في المخ والحبل الشوكي (AVM) | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 4 | Ischaemic stroke and mechanical thrombectomy | جلطة المخ (السكتة الدماغية) وسحب الجلطة بالقسطرة | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 5 | Dural arteriovenous fistulas and carotid-cavernous fistulas | النواسير الشريانية الوريدية الجافية والنواسير السباتية الكهفية | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 6 | Pulsatile tinnitus and idiopathic intracranial hypertension (IIH) | الطنين النابض وارتفاع الضغط داخل الجمجمة مجهول السبب (IIH) | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 7 | Carotid and intracranial artery stenosis | ضيق الشريان السباتي (شريان الرقبة) وضيق شرايين المخ | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 8 | Brain vascular malformations in children (paediatric AVMs) | التشوهات الوعائية في مخ الأطفال | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 9 | Chronic subdural haematoma (CSDH) | التجمع الدموي المزمن تحت الأم الجافية (CSDH) | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
+| 10 | Other embolisations: nosebleeds, tumours and trauma | حالات سد أخرى بالقسطرة: نزيف الأنف والأورام والإصابات | `[APPROVAL REQUIRED]` | Doctor-supplied and approved, 2026-12 |
 
-The Arabic section label is «التدخلات» (D-063). Replacement explanatory copy
-remains pending the doctor's later submission. Section 13 (clinical expertise)
-supports these pages; it does not add pages.
+The Arabic section label is «التدخلات» (D-063). The explanatory copy and titles
+now come from the doctor's documents supplied on 2026-12-12 (D-075). The ten
+existing routes remain unchanged. Section 13 (clinical expertise) does not add
+pages.
+
+The doctor supplied the English and Arabic condition copy and the public
+Biography summary in the December 2026 documents. The user's instruction is to
+use that copy, preserve existing position records, and report the document's
+remaining factual follow-ups to the doctor.
 
 ## 20. Professional Activities (client-approved name, 2026-09-28)
 

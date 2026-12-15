@@ -17,6 +17,6 @@ export const showPendingCopy =
  * opening and only the tail is new.
  */
 export const pendingBiographyIntro = {
-  en: "Dr. Mohamed Aggour is a Consultant Interventional Neuroradiologist with more than nineteen years of experience treating brain and spine blood-vessel diseases through catheter-based, minimally invasive procedures.",
-  ar: "الدكتور محمد عجور استشاري الأشعة العصبية التداخلية، بخبرة تزيد على تسعة عشر عامًا في علاج أمراض الأوعية الدموية الدماغية والشوكية بالقسطرة وبدون جراحة مفتوحة.",
+  en: "Dr. Mohamed Aggour is a Consultant Interventional Neuroradiologist with more than {experienceYears} years of experience treating brain and spine blood-vessel diseases through catheter-based, minimally invasive procedures.",
+  ar: "الدكتور محمد عجور استشاري الأشعة العصبية التداخلية، بخبرة تزيد على {experienceYears} عامًا في علاج أمراض الأوعية الدموية الدماغية والشوكية بالقسطرة وبدون جراحة مفتوحة.",
 } as const;

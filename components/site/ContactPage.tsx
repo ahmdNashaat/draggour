@@ -26,7 +26,6 @@ function getProfileMark(url: string) {
 
   if (host === "linkedin.com") return { src: "/contact/icons/linkedin.svg", width: 72, height: 72, className: "linkedin" };
   if (host === "esmint.eu") return { src: "/contact/icons/esmint.svg", width: 150, height: 72, className: "esmint" };
-  if (host === "emedevents.com") return { src: "/contact/icons/emedevents.svg", width: 158, height: 72, className: "emedevents" };
   if (host === "researchgate.net") return { src: "/contact/icons/researchgate.svg", width: 92, height: 72, className: "researchgate" };
   if (host === "chc.be") return { src: "/contact/icons/chc-montlegia.svg", width: 152, height: 76, className: "chc" };
   if (host === "x.com") return { src: "/contact/icons/x.svg", width: 64, height: 64, className: "x" };

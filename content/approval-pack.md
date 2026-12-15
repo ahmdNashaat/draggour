@@ -73,7 +73,7 @@ Both E2 and E3 must be YES for the numbers to appear.
 
 | #   | Claim                                                            | Answer                  |
 | --- | ---------------------------------------------------------------- | ----------------------- |
-| F1  | Q1 "nineteen years' experience"                                  | figure to publish:      |
+| F1  | Q1 experience figure                                              | 20 years in 2026, increasing by one per Cairo calendar year (D-075) |
 | F2  | Q2 "largest … in the MEA region"                                 | APPROVE / SOFTEN / DROP |
 | F3  | Q3 "renowned world class … meeting"                              | APPROVE / DROP          |
 | F4  | Q4 "most prestigious international congresses"                   | APPROVE / DROP          |
@@ -93,7 +93,7 @@ Our recommendation: drop the superlatives, publish verifiable facts only.
 | G2  | Playlists / lectures to feature                   | `[APPROVAL REQUIRED]` |
 | G3  | LinkedIn URL                                      | APPROVED 2026-12-06 — Home, Biography, Contact (D-063) |
 | G4  | Twitter/X `@Aggour` — confirm handle and full URL | APPROVE (`https://x.com/Aggour`) |
-| G5  | ESMINT / institutional profile URLs               | APPROVE (ESMINT, CHC, eMedEvents, ResearchGate — D-042) |
+| G5  | ESMINT / institutional profile URLs               | ESMINT, CHC and ResearchGate remain published; eMedEvents held until its outdated profile is corrected (D-075) |
 
 ## H. Condition topics — source-of-truth §19
 

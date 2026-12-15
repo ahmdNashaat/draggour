@@ -20,7 +20,6 @@ type BiographyPageProps = Readonly<{
 const professionalLinkMarks: Record<string, { src: string; width: number; height: number }> = {
   "linkedin.com": { src: "/contact/icons/linkedin.svg", width: 72, height: 72 },
   "esmint.eu": { src: "/contact/icons/esmint.svg", width: 150, height: 72 },
-  "emedevents.com": { src: "/contact/icons/emedevents.svg", width: 158, height: 72 },
   "researchgate.net": { src: "/contact/icons/researchgate.svg", width: 92, height: 72 },
   "chc.be": { src: "/contact/icons/chc-montlegia.svg", width: 152, height: 76 },
   "x.com": { src: "/contact/icons/x.svg", width: 64, height: 64 },

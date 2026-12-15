@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 import { patientConditions } from "../content/patient-conditions";
-import { stripConditionMarkup } from "../lib/condition-text";
+import { parseConditionText, stripConditionMarkup } from "../lib/condition-text";
 
 const locales = ["en", "ar"] as const;
 
-test("every condition has one non-empty, fully marked-up paragraph in both locales", () => {
+test("every condition has non-empty, fully marked-up copy in both locales", () => {
   for (const condition of patientConditions) {
     for (const locale of locales) {
       const page = condition[locale];
@@ -51,11 +51,21 @@ test("the rendered pages carry no marker syntax and no pre-paragraph markup", as
   for (const locale of locales) {
     await page.goto(`/${locale}/conditions`);
     await expect(page.locator("main h3")).toHaveCount(0);
-    await expect(page.locator(".condition-paragraph")).toHaveCount(10);
-    // Two labelled questions (angiography, paediatric) and eight urgent
-    // sentences across the ten paragraphs.
-    await expect(page.locator(".condition-label")).toHaveCount(2);
-    await expect(page.locator(".condition-urgent")).toHaveCount(8);
+    const expectedParagraphs = patientConditions.reduce(
+      (count, condition) => count + parseConditionText(condition[locale].body).length,
+      0,
+    );
+    await expect(page.locator(".condition-paragraph")).toHaveCount(expectedParagraphs);
+    const expectedLabels = patientConditions.reduce(
+      (count, condition) => count + ((condition[locale].body.match(/\*\*/g)?.length ?? 0) / 2),
+      0,
+    );
+    const expectedUrgent = patientConditions.reduce(
+      (count, condition) => count + ((condition[locale].body.match(/!!/g)?.length ?? 0) / 2),
+      0,
+    );
+    await expect(page.locator(".condition-label")).toHaveCount(expectedLabels);
+    await expect(page.locator(".condition-urgent")).toHaveCount(expectedUrgent);
     // The stroke lead stands alone, above its paragraph, with no heading.
     await expect(page.locator(".condition-emergency-lead")).toHaveCount(1);
     await expect(page.locator(".condition-emergency-lead h2")).toHaveCount(0);
@@ -68,10 +78,11 @@ test("the rendered pages carry no marker syntax and no pre-paragraph markup", as
       await page.goto(`/${locale}/conditions/${condition.slug}`);
       const where = `${condition.slug} ${locale}`;
 
-      await expect(page.locator(".condition-paragraph"), where).toHaveCount(1);
-      expect(await page.locator(".condition-paragraph").innerText(), where).toBe(
-        stripConditionMarkup(content.body),
+      const expectedBodyParagraphs = parseConditionText(content.body).map((paragraph) =>
+        paragraph.map((node) => node.text).join(""),
       );
+      await expect(page.locator(".condition-paragraph"), where).toHaveCount(expectedBodyParagraphs.length);
+      expect(await page.locator(".condition-paragraph").allInnerTexts(), where).toEqual(expectedBodyParagraphs);
       await expect(page.locator(".condition-emergency-lead"), where).toHaveCount(
         content.urgentLead ? 1 : 0,
       );

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { getConditionMetaDescription, getConditionListing, patientConditions } from "../content/patient-conditions";
-import { stripConditionMarkup } from "../lib/condition-text";
+import { parseConditionText } from "../lib/condition-text";
 
 const locales = ["en", "ar"] as const;
 
@@ -136,11 +136,11 @@ test("the topic graph connects Home, Biography, Conditions, E-learning and consu
     // The review stamp and the standing patient notice stand on the hub too.
     await expect(page.locator(".condition-reviewed-by")).toHaveText(
       locale === "en"
-        ? "Reviewed by Dr. Mohamed Aggour · Last reviewed 4 October 2026"
-        : "راجعه د. محمد عجور · آخر مراجعة 4 أكتوبر 2026",
+        ? "Reviewed by Dr. Mohamed Aggour · Last reviewed December 2026"
+        : "راجعه د. محمد عجور · آخر مراجعة ديسمبر 2026",
     );
     await expect(page.locator(".condition-medical-disclaimer")).toContainText(
-      locale === "en" ? "call emergency services now" : "اتصل بالإسعاف فورًا",
+      locale === "en" ? "call 123 in Egypt or your local emergency number now" : "اتصل بالإسعاف على 123 في مصر أو برقم الطوارئ المحلي فورًا",
     );
 
     for (const [index, condition] of patientConditions.entries()) {
@@ -149,15 +149,18 @@ test("the topic graph connects Home, Biography, Conditions, E-learning and consu
       await expect(heading).toHaveAttribute("href", `/${locale}/conditions/${condition.slug}`);
       await expect(heading).toHaveText(content.title);
 
-      // The hub repeats the whole condition: the same one-paragraph document,
-      // with the emergency lead ahead of it where the condition has one. One
+      // The hub repeats the whole condition, preserving its supplied paragraph
+      // boundaries, with the emergency lead ahead of it where one is present. One
       // H2 per condition and nothing deeper, so the outline stays honest.
       const entry = page.locator(".condition-index__item").nth(index);
       await expect(entry.locator("h2")).toHaveCount(1);
       await expect(entry.locator("h3")).toHaveCount(0);
+      const bodyParagraphs = parseConditionText(content.body).map((paragraph) =>
+        paragraph.map((node) => node.text).join(""),
+      );
       await expect(entry.locator("p")).toHaveText([
         ...(content.urgentLead ? [content.urgentLead] : []),
-        stripConditionMarkup(content.body),
+        ...bodyParagraphs,
       ]);
       await expect(entry.locator("li")).toHaveText([]);
     }

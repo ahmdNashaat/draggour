@@ -53,16 +53,16 @@ for (const locale of ["en", "ar"] as const satisfies readonly Locale[]) {
     expect(biographyPersons[0].knowsAbout?.[0]).toBe("Interventional Neuroradiology");
     const medicalConditions = biographyPersons[0].knowsAbout?.slice(1) ?? [];
     expect(medicalConditions.map((item) => typeof item === "string" ? item : item.name)).toEqual([
-      "Diagnostic cerebral angiography",
-      "Brain aneurysm",
+      "Diagnostic cerebral angiography (DSA)",
+      "Brain aneurysm (cerebral or intracranial aneurysm)",
       "Brain and spinal arteriovenous malformations",
-      "Stroke",
-      "Dural and carotid-cavernous fistulas",
-      "Tinnitus and benign intracranial hypertension",
-      "Carotid and cerebral artery stenosis",
-      "Cerebral arteriovenous malformations in children",
-      "Chronic subdural haematoma",
-      "Other Embolizations",
+      "Ischaemic stroke and mechanical thrombectomy",
+      "Dural arteriovenous fistulas and carotid-cavernous fistulas",
+      "Pulsatile tinnitus and idiopathic intracranial hypertension (IIH)",
+      "Carotid and intracranial artery stenosis",
+      "Brain vascular malformations in children (paediatric AVMs)",
+      "Chronic subdural haematoma (CSDH)",
+      "Other embolisations: nosebleeds, tumours and trauma",
     ]);
     expect(medicalConditions).toEqual(
       expect.arrayContaining([
