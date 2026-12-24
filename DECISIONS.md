@@ -1028,3 +1028,14 @@ content work.
 - Reduce only the bottom padding of the Home Conditions section so the
   appointment and consultation actions sit closer to the preceding content.
   Keep button sizing, order and styling unchanged.
+
+### D-086 - Add the doctor's ORCID profile to Biography
+
+**Date**: 2026-12-25
+**Decision**:
+- Add the doctor-supplied ORCID iD `0000-0001-5786-7279` as a professional
+  profile link in the Biography page for English and Arabic.
+- Use the site's local professional-link icon and external-link behavior.
+**Consequences**:
+- The ORCID link opens the doctor's exact ORCID profile in a new tab and is
+  not added to Contact or structured-data `sameAs` in this change.

@@ -316,6 +316,7 @@ unchanged for this update. Other claims in §17 remain subject to review.
 | Item                                   | Value                                                                | Source | Status           | Publish                                       |
 | -------------------------------------- | -------------------------------------------------------------------- | ------ | ---------------- | --------------------------------------------- |
 | LinkedIn                               | `https://www.linkedin.com/in/mohamed-aggour-1414a941`                | CV; doctor review D-063 | APPROVED — doctor/client | `YES` — Home, Biography, Contact; destination only, no counts/feed |
+| ORCID iD                               | `https://orcid.org/0000-0001-5786-7279`                               | Doctor, ORCID profile screenshot and embed code | APPROVED — doctor/client | `YES` — Biography professional links |
 | Twitter / X                            | `https://x.com/Aggour` (replaces the bare `@Aggour` handle)          | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
 | ESMINT executive committee profile     | `https://www.esmint.eu/executive-committee/mohamed-aggour/`          | Doctor | APPROVED (D-042) | Destination link on `/contact`                |
 | eMedEvents speaker profile             | `https://www.emedevents.com/speaker-profile/mohamed-aggour`          | Doctor | HELD (D-075: profile reported outdated) | `NO` until corrected |
@@ -327,7 +328,9 @@ unchanged for this update. Other claims in §17 remain subject to review.
 
 Destination links only: no follower counts, no embedded activity. The five
 links confirmed on 2026-10-06 (D-042) remain on `/contact`; LinkedIn is also
-linked from Home and Biography by the later doctor request (D-063).
+linked from Home and Biography by the later doctor request (D-063). ORCID is
+linked from Biography following the doctor's supplied profile embed code on
+2026-12-25.
 
 ## 17. Statements / claims requiring explicit approval (T3)
 

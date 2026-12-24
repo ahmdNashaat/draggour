@@ -326,6 +326,7 @@ export const biographyContent: BiographyContent = {
   ],
   externalLinks: [
     { title: "LinkedIn", detail: "https://www.linkedin.com/in/mohamed-aggour-1414a941" },
+    { title: "ORCID iD", detail: "https://orcid.org/0000-0001-5786-7279" },
     {
       title: "ESMINT — Executive Committee",
       detail: "https://www.esmint.eu/executive-committee/mohamed-aggour/",
@@ -589,6 +590,7 @@ export const biographyContentArabic: BiographyContent = {
   ],
   externalLinks: [
     { title: "LinkedIn", detail: "https://www.linkedin.com/in/mohamed-aggour-1414a941" },
+    { title: "ORCID iD", detail: "https://orcid.org/0000-0001-5786-7279" },
     {
       title: "ESMINT — اللجنة التنفيذية",
       detail: "https://www.esmint.eu/executive-committee/mohamed-aggour/",

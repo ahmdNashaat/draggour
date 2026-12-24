@@ -71,7 +71,7 @@ for (const locale of locales) {
     await expect(page.locator("header .logo__name")).toHaveText(wordmark);
     await expect(page.locator("h1")).toContainText(locale === "en" ? "Biography" : "السيرة الذاتية");
 
-    // The approved LinkedIn destination is linked from Biography and Contact.
+    // Approved identity links are available from Biography.
     const biographyHrefs = await page
       .locator("main a[href]")
       .evaluateAll((anchors) =>
@@ -79,13 +79,26 @@ for (const locale of locales) {
           .map((anchor) => (anchor as HTMLAnchorElement).href)
           .filter((href) => !href.startsWith(window.location.origin)),
       );
-    expect(biographyHrefs).toEqual(["https://www.linkedin.com/in/mohamed-aggour-1414a941"]);
+    expect(biographyHrefs).toEqual([
+      "https://www.linkedin.com/in/mohamed-aggour-1414a941",
+      "https://orcid.org/0000-0001-5786-7279",
+      "https://www.esmint.eu/executive-committee/mohamed-aggour/",
+      "https://www.researchgate.net/profile/Mohamed-Aggour",
+      "https://www.chc.be/Professionnels/Mohamed-AGGOUR",
+      "https://x.com/Aggour",
+    ]);
     await expect(
       page.locator('main a[href*="linkedin.com"]'),
     ).toHaveCount(1);
+    const orcidLink = page.locator('main a[href="https://orcid.org/0000-0001-5786-7279"]');
+    await expect(orcidLink).toHaveCount(1);
+    await expect(orcidLink).toHaveAttribute("target", "_blank");
+    await expect(orcidLink).toHaveAttribute("rel", /noopener noreferrer/);
+    await expect(orcidLink.locator("img")).toHaveAttribute("src", "/contact/icons/orcid.svg");
     await expect(
-      page.locator('main a[href*="x.com"], main a[href*="twitter.com"], main a[href*="youtube.com"]'),
-    ).toHaveCount(0);
+      page.locator('main a[href*="x.com"], main a[href*="twitter.com"]'),
+    ).toHaveCount(1);
+    await expect(page.locator('main a[href*="youtube.com"]')).toHaveCount(0);
 
     const biographyText = await page.locator("main").innerText();
     expect(biographyText).not.toContain("@Aggour");
