@@ -18,7 +18,8 @@
     "switchToArabic": "Switch to Arabic",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
-    "skipToMainContent": "Passer au contenu principal"
+    "skipToMainContent": "Passer au contenu principal",
+    "appointment": "Prendre rendez-vous"
   },
   "footer": {
     "copyright": "© {year} Dr. Mohamed Aggour."
@@ -61,6 +62,9 @@
         "coordination": "French coordination step not activated"
       },
       "cta": "French consultation CTA not activated"
+    },
+    "photos": {
+      "label": "Photos et entretiens"
     }
   }
 }

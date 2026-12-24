@@ -21,7 +21,7 @@ test("all ten condition pages keep the supplied copy, review label, disclaimer a
       await expect(page.locator("main[data-condition-page]")).toHaveAttribute("data-condition-page", condition.slug);
       await expect(page.locator(".condition-reviewed-by")).toHaveText(locale === "en"
         ? "Reviewed by Dr. Mohamed Aggour · Last reviewed December 2026"
-        : "راجعه د. محمد عجور · آخر مراجعة ديسمبر 2026");
+        : "راجعه د. محمد عبد الفتاح عجور · آخر مراجعة ديسمبر 2026");
       await expect(page.locator(".condition-paragraph").first()).toBeVisible();
       await expect(page.locator(`main a[href="/${locale}/conditions"]`)).toHaveCount(2);
       await expect(page.locator(`main a[href="/${locale}/remote-consultation"]`)).toHaveCount(1);

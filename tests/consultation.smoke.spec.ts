@@ -47,7 +47,7 @@ test("the consultation page is a WhatsApp hand-off and never a form", async ({ p
       await expect(main).not.toContainText(whatsappPlaceholder);
 
       const href = (await cta.getAttribute("href")) ?? "";
-      expect(decodeURIComponent(href)).toContain(locale === "en" ? "Dr. Mohamed Aggour" : "دكتور محمد عجور");
+      expect(decodeURIComponent(href)).toContain(locale === "en" ? "Dr. Mohamed Aggour" : "دكتور محمد عبد الفتاح عجور");
     } else if (productionBuild) {
       // The page never ships a dead button: in production the CTA is omitted entirely.
       await expect(cta).toHaveCount(0);

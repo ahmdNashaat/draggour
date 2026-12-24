@@ -28,12 +28,12 @@ export const consultationWhatsapp: ConsultationWhatsapp = {
   number: null,
   greeting: {
     en: "Hello, I would like to request a remote consultation with Dr. Mohamed Aggour.",
-    ar: "مرحباً، أودّ طلب استشارة عن بُعد مع دكتور محمد عجور.",
+    ar: "مرحباً، أودّ طلب استشارة عن بُعد مع دكتور محمد عبد الفتاح عجور.",
     fr: "Bonjour, je souhaite demander une consultation à distance avec le Dr Mohamed Aggour.",
   },
   appointmentGreeting: {
     en: "Hello, I would like to request an appointment with Dr. Mohamed Aggour.",
-    ar: "مرحباً، أودّ طلب حجز موعد مع دكتور محمد عجور.",
+    ar: "مرحباً، أودّ طلب حجز موعد مع دكتور محمد عبد الفتاح عجور.",
     fr: "Bonjour, je souhaite demander un rendez-vous avec le Dr Mohamed Aggour.",
   },
 };

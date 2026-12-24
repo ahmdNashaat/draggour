@@ -9,6 +9,7 @@ import type { Locale } from "@/content/site";
 import { Logo, logoNameFor } from "@/components/site/Logo";
 
 export type HeaderNavigationItem = Readonly<{
+  id: string;
   href: string;
   label: string;
   isPrimaryAction?: boolean;
@@ -34,6 +35,7 @@ export function Header({
   navigationLabel,
 }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -88,12 +90,45 @@ export function Header({
     return () => document.body.classList.remove("site-nav-open");
   }, [isOpen]);
 
+  useEffect(() => {
+    let previousY = window.scrollY;
+    let frame = 0;
+
+    const handleScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const currentY = window.scrollY;
+        const movement = currentY - previousY;
+        previousY = currentY;
+
+        if (
+          currentY < 72 ||
+          isOpen ||
+          headerRef.current?.contains(document.activeElement)
+        ) {
+          setIsHidden(false);
+        } else if (movement > 4) {
+          setIsHidden(true);
+        } else if (movement < -4) {
+          setIsHidden(false);
+        }
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [isOpen]);
+
   const homeHref = `/${locale}`;
   // The approved AGGOUR wordmark stays English in every locale (D-065).
   const wordmark = logoNameFor(locale);
 
   return (
-    <header className="site-header" ref={headerRef}>
+    <header className={`site-header${isHidden ? " site-header--hidden" : ""}`} ref={headerRef}>
       <div className="site-container site-header__inner">
         <Link
           className="brand"
@@ -122,7 +157,7 @@ export function Header({
               ].filter(Boolean).join(" ");
               
               return (
-                <li key={item.href} className={item.isPrimaryAction ? "site-header__nav-item--cta" : ""}>
+                <li key={item.id} className={item.isPrimaryAction ? "site-header__nav-item--cta" : ""}>
                   <Link 
                     ref={index === 0 ? firstLinkRef : undefined}
                     href={item.href} 

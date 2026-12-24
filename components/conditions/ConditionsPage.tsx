@@ -37,7 +37,6 @@ export async function ConditionsPage({ locale }: ConditionsPageProps) {
             <p className="eyebrow">{ui("eyebrow")}</p>
             <h1 id="conditions-title">{ui("title")}</h1>
             <p className="content-hero__description">{ui("description")}</p>
-            <ConditionReviewLine locale={locale} />
           </div>
           <nav aria-label={ui("indexLabel")} className="conditions-hero__index">
             <ol>
@@ -106,6 +105,7 @@ export async function ConditionsPage({ locale }: ConditionsPageProps) {
       </section>
 
       <ConditionMedicalDisclaimer locale={locale} />
+      <ConditionReviewLine locale={locale} />
 
       <JsonLd value={buildBreadcrumbJsonLd(locale, [{ name: ui("title"), pathname: "/conditions" }])} />
     </main>

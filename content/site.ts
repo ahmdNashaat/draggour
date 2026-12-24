@@ -14,7 +14,7 @@ export const siteIdentity = {
   name: "Dr. Mohamed Aggour",
   localizedName: {
     en: "Dr. Mohamed Aggour",
-    ar: "دكتور محمد عجور",
+    ar: "دكتور محمد عبد الفتاح عجور",
     fr: "Dr. Mohamed Aggour",
   },
   professionalTitle: {

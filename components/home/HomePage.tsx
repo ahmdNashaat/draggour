@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
 
-import { getBiographyContent } from "@/content/biography";
+import { getBiographyContent, getHomeBiographyMoments } from "@/content/biography";
 import { getConditionListing } from "@/content/patient-conditions";
 import { getLocalizedPath, siteIdentity, type Locale } from "@/content/site";
 import { getAppointmentHref } from "@/content/whatsapp";
@@ -11,6 +11,8 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { buildPersonJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 import { Logo, logoNameFor } from "@/components/site/Logo";
 import { SectionHeading } from "./SectionHeading";
+import { HomeFeaturedMedia } from "./HomeFeaturedMedia";
+import { HomePhotoRail } from "./HomePhotoRail";
 
 type HomePageProps = Readonly<{
   locale: Locale;
@@ -34,6 +36,7 @@ export async function HomePage({ locale }: HomePageProps) {
   const conditionListing = getConditionListing(locale === "ar" ? "ar" : "en");
   // Same source as the biography page, so the preview can never drift from it.
   const biography = getBiographyContent(locale);
+  const homeMoments = getHomeBiographyMoments(locale);
   const biographySummary = biography.summary;
   const preview = splitFirstSentence(biographySummary[0]);
 
@@ -70,18 +73,6 @@ export async function HomePage({ locale }: HomePageProps) {
             </div>
           </div>
 
-          <div className="home-hero__actions">
-            <Link className="text-link" href={getLocalizedPath(locale, "/biography")}>
-              {t("hero.secondaryCta")}
-            </Link>
-            <Link className="button button--primary" href={getAppointmentHref(locale)}>
-              {t("appointment.cta")}
-              <span aria-hidden="true" className="button__arrow">→</span>
-            </Link>
-            <Link className="text-link" href={getLocalizedPath(locale, "/remote-consultation")}>
-              {t("hero.cta")}
-            </Link>
-          </div>
           <Logo className="home-hero__logo" name={logoNameFor(locale)} size="hero" tone="color" variant="stacked" />
         </div>
       </section>
@@ -104,54 +95,6 @@ export async function HomePage({ locale }: HomePageProps) {
           </div>
         </div>
       </section>
-
-      <div className="home-actions">
-        <div className="site-container home-actions__grid">
-          <section className="home-appointment home-actions__card" id="appointment" aria-labelledby="appointment-title">
-            <div className="home-appointment__content">
-              <SectionHeading
-                id="appointment-title"
-                title={t("appointment.title")}
-                description={t("appointment.description")}
-              />
-              <Link className="button button--light" href={getAppointmentHref(locale)}>
-                <svg aria-hidden="true" className="home-appointment__icon" viewBox="0 0 24 24" fill="none">
-                  <path d="M20.25 11.5a8.25 8.25 0 0 1-12.2 7.25L3.75 20l1.25-4.05a8.25 8.25 0 1 1 15.25-4.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-                </svg>
-                {t("appointment.cta")}
-              </Link>
-            </div>
-          </section>
-
-          <section className="home-consultation home-actions__card" id="remote-consultation" aria-labelledby="consultation-title">
-            <div className="home-consultation__grid">
-              <SectionHeading
-                href={getLocalizedPath(locale, "/remote-consultation")}
-                id="consultation-title"
-                title={t("consultation.title")}
-                description={t("consultation.description")}
-              />
-              <div className="home-consultation__details">
-                <p className="consultation-steps__label">{t("consultation.stepsLabel")}</p>
-                <ol className="consultation-steps">
-                  {(["request", "review", "coordination"] as const).map((step) => (
-                    <li key={step}>
-                      <span aria-hidden="true" className="consultation-steps__number">
-                        {step === "request" ? "1" : step === "review" ? "2" : "3"}
-                      </span>
-                      <span>{t(`consultation.steps.${step}`)}</span>
-                    </li>
-                  ))}
-                </ol>
-                <Link className="button button--light-outline" href={getLocalizedPath(locale, "/remote-consultation")}>
-                  {t("consultation.cta")}
-                  <span aria-hidden="true" className="button__arrow">→</span>
-                </Link>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
 
       <section className="home-section home-conditions" id="conditions" aria-labelledby="conditions-title">
         <div className="site-container">
@@ -190,6 +133,26 @@ export async function HomePage({ locale }: HomePageProps) {
         </div>
       </section>
 
+      <section className="home-actions-compact" aria-label={t("appointment.title")}>
+        <div className="site-container home-actions-compact__inner">
+          <Link className="home-actions-compact__button home-actions-compact__button--appointment" href={getAppointmentHref(locale)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M7.5 3.75v3m9-3v3M4.5 9h15M5.25 5.25h13.5c.83 0 1.5.67 1.5 1.5v12c0 .83-.67 1.5-1.5 1.5H5.25c-.83 0-1.5-.67-1.5-1.5v-12c0-.83.67-1.5 1.5-1.5Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+            </svg>
+            <span>{t("appointment.cta")}</span>
+          </Link>
+          <Link className="home-actions-compact__button home-actions-compact__button--consultation" href={getLocalizedPath(locale, "/remote-consultation")}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M20.25 11.4a8.25 8.25 0 0 1-12.2 7.25L3.75 20l1.25-4.05A8.25 8.25 0 1 1 20.25 11.4Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+              <path d="M8 11.75h.01M12 11.75h.01M16 11.75h.01" stroke="currentColor" strokeLinecap="round" strokeWidth="2.2" />
+            </svg>
+            <span>{t("consultation.cta")}</span>
+          </Link>
+        </div>
+      </section>
+
+      <HomePhotoRail locale={locale} moments={homeMoments} />
+
       <section className="home-section home-learning" id="e-learning" aria-labelledby="learning-title">
         <div className="site-container home-learning__grid">
           <div className="home-learning__media">
@@ -214,6 +177,8 @@ export async function HomePage({ locale }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {locale !== "fr" ? <HomeFeaturedMedia locale={locale} /> : null}
 
       {personJsonLd ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }} />

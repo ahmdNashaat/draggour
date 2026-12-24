@@ -7,11 +7,12 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import "../globals.css";
 
 import { Footer } from "@/components/site/Footer";
-import { Header } from "@/components/site/Header";
+import { Header, type HeaderNavigationItem } from "@/components/site/Header";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { StickyConsultationCta } from "@/components/site/StickyConsultationCta";
 import { legalNavigation, primaryNavigation } from "@/content/navigation";
 import { getLocalizedPath, locales, localeDirections, hasLocale, type Locale } from "@/content/site";
+import { getAppointmentHref } from "@/content/whatsapp";
 import { getLocaleMetadata } from "@/lib/seo/metadata";
 
 const displayFont = Libre_Baskerville({ subsets: ["latin"], variable: "--font-display-en", weight: ["400", "700"] });
@@ -61,14 +62,23 @@ export default async function LocaleLayout({
     getMessages(),
     getTranslations("navigation"),
     getTranslations("footer"),
+    getTranslations("home"),
   ]);
 
-  const navigation = primaryNavigation.map(({ key, pathname }) => ({
+  const navigation: HeaderNavigationItem[] = primaryNavigation.map(({ key, pathname }) => ({
+    id: key,
     href: getLocalizedPath(locale, pathname),
     label: navigationTranslations(key),
     isPrimaryAction: key === "consultation",
   }));
-  const footerLegalNavigation = legalNavigation.map(({ key, pathname }) => ({
+  const consultationActionIndex = navigation.findIndex((item) => item.isPrimaryAction);
+  navigation.splice(consultationActionIndex, 0, {
+    id: "appointment-action",
+    href: getAppointmentHref(locale),
+    label: navigationTranslations("appointment"),
+    isPrimaryAction: true,
+  });
+  const footerNavigation = [...primaryNavigation, ...legalNavigation].map(({ key, pathname }) => ({
     href: getLocalizedPath(locale, pathname),
     label: navigationTranslations(key),
   }));
@@ -105,10 +115,8 @@ export default async function LocaleLayout({
           <StickyConsultationCta locale={locale} />
           <Footer
             copyright={footerTranslations("copyright", { year })}
-            legalLabel={navigationTranslations("legalLabel")}
-            legalNavigation={footerLegalNavigation}
             locale={locale}
-            navigation={navigation}
+            navigation={footerNavigation}
             navigationLabel={navigationTranslations("primaryLabel")}
           />
         </NextIntlClientProvider>

@@ -43,7 +43,7 @@ const entries: readonly FixtureEntry[] = [
         "A teaching moment in the angiography suite at The Royal London Hospital, walking the interventional team through the catheter position on the screen before a mechanical thrombectomy case.",
     },
     ar: {
-      alt: "الدكتور محمد عجور بجوار لوحة التحكم بالتصوير في غرفة القسطرة",
+      alt: "الدكتور محمد عبد الفتاح عجور بجوار لوحة التحكم بالتصوير في غرفة القسطرة",
       meta: "لندن · 2024 · تدريب وحدة السكتة الدماغية",
       caption:
         "لحظة تدريب في غرفة القسطرة بمستشفى رويال لندن، يشرح لفريق التداخل موضع القسطرة على الشاشة قبل حالة استخلاص الجلطة الميكانيكي.",
@@ -58,7 +58,7 @@ const entries: readonly FixtureEntry[] = [
         "Opening the ECMINT course at Oxford, where interventional neuroradiology fellows spend a week on case planning, vessel anatomy and the decisions that come before the first catheter is placed.",
     },
     ar: {
-      alt: "الدكتور محمد عجور يحاضر أمام مجموعة من الأطباء في دورة للأشعة العصبية",
+      alt: "الدكتور محمد عبد الفتاح عجور يحاضر أمام مجموعة من الأطباء في دورة للأشعة العصبية",
       meta: "أكسفورد · 2023 · دورة ECMINT",
       caption:
         "في افتتاح دورة ECMINT بأكسفورد، حيث يقضي زملاء الأشعة العصبية التداخلية أسبوعًا في تخطيط الحالات وتشريح الأوعية والقرارات التي تسبق أول قسطرة.",
@@ -73,7 +73,7 @@ const entries: readonly FixtureEntry[] = [
         "Introducing a PAIRS Neuro session in Dubai, one of the meetings where the society brings faculty from Africa and the Middle East together to build the specialty region by region.",
     },
     ar: {
-      alt: "الدكتور محمد عجور يتحدث من منصة في مؤتمر عصبي وعائي",
+      alt: "الدكتور محمد عبد الفتاح عجور يتحدث من منصة في مؤتمر عصبي وعائي",
       meta: "دبي · 2024 · مؤتمر PAIRS Neuro",
       caption:
         "تقديم جلسة في مؤتمر PAIRS Neuro بدبي، من الاجتماعات التي تجمع أخصائيين من أفريقيا والشرق الأوسط لتطوير التخصص في المنطقة.",
@@ -88,7 +88,7 @@ const entries: readonly FixtureEntry[] = [
         "Between sessions at the ESMINT annual congress in Nice, talking through a difficult aneurysm case with colleagues who had presented it earlier that morning in the scientific programme.",
     },
     ar: {
-      alt: "الدكتور محمد عجور يتحدث مع زملائه في صالة مؤتمر",
+      alt: "الدكتور محمد عبد الفتاح عجور يتحدث مع زملائه في صالة مؤتمر",
       meta: "نيس · 2022 · مؤتمر ESMINT السنوي",
       caption:
         "بين الجلسات في مؤتمر ESMINT السنوي بنيس، مناقشة حالة تمدد شرياني معقدة مع الزملاء الذين عرضوها في البرنامج العلمي صباحًا.",
@@ -103,7 +103,7 @@ const entries: readonly FixtureEntry[] = [
         "Reviewing spinal vascular imaging during rounds at Lille University Hospital, where he led the interventional neuroradiology unit and trained fellows in catheter technique and case selection.",
     },
     ar: {
-      alt: "الدكتور محمد عجور يراجع صور الأوعية الشوكية على محطة عمل",
+      alt: "الدكتور محمد عبد الفتاح عجور يراجع صور الأوعية الشوكية على محطة عمل",
       meta: "ليل · 2011 · جولات وحدة الأشعة العصبية",
       caption:
         "مراجعة صور الأوعية الشوكية أثناء جولات العمل في مستشفيات ليل الجامعية، حيث قاد وحدة الأشعة العصبية التداخلية ودرّب الزملاء على اختيار الحالات.",
@@ -118,7 +118,7 @@ const entries: readonly FixtureEntry[] = [
         "Closing the annual unit meeting at Saint-Étienne University Hospitals, after nine years of building the interventional activity there, from emergency referrals through to follow-up imaging.",
     },
     ar: {
-      alt: "الدكتور محمد عجور يخاطب فريقه في اجتماع حول طاولة",
+      alt: "الدكتور محمد عبد الفتاح عجور يخاطب فريقه في اجتماع حول طاولة",
       meta: "سانت إتيان · 2018 · اجتماع الوحدة السنوي",
       caption:
         "ختام الاجتماع السنوي للفريق في مستشفيات سانت إتيان الجامعية، بعد تسع سنوات من بناء نشاط التداخل، من الإحالات الطارئة إلى صور المتابعة.",

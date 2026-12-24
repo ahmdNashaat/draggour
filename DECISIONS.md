@@ -879,3 +879,152 @@ content work.
 - `content/source-of-truth.md` records the new condition copy and the annual
   experience display rule. Structured data, routes, and consultation behavior
   do not gain a new provider or workflow.
+
+### D-076 - Apply the 2026-12-23 meeting's bilingual presentation changes
+
+**Date**: 2026-12-23
+**Decision**:
+- Keep the dynamic experience count (20 in 2026, then +1 each Cairo calendar
+  year) and describe the doctor's work as spanning Europe, Asia, and the
+  Middle East. Do not change position records.
+- On all Home layouts, remove the three hero links. Replace
+  the large appointment and remote-consultation panels with two compact links
+  after Conditions and before E-learning. Keep the remote-consultation steps
+  on their own page, the appointment CTA in the header, and the sticky mobile
+  appointment CTA.
+- Add a distinct header appointment CTA. Its destination uses the existing
+  WhatsApp appointment helper; the doctor's WhatsApp number is still required
+  before this CTA can open WhatsApp directly.
+- Remove `usually` / `غالبًا` wording across the Conditions hub and detail
+  copy. Render each bold condition label on a separate line and place the
+  December 2026 review line at the bottom of every Conditions page.
+- Add an auto-scrolling Home photo rail for desktop and mobile using the same
+  photo data and files as the Biography Moments gallery. Respect reduced-motion
+  preferences, use the slower 120-second cycle, and open selected photos in an
+  in-page lightbox. Keep photo destinations unchanged because none are
+  configured for the existing gallery.
+- Use the full Arabic name `محمد عبد الفتاح عجور` in public Arabic identity
+  copy. In the mobile footer, center the logo and put Legal & Privacy after
+  Contact in the same link list.
+- Keep the LinkedIn destination unchanged; a LinkedIn login wall is controlled
+  by LinkedIn and cannot be corrected by website markup.
+**Consequences**:
+- The new appointment CTA keeps the existing helper fallback until a WhatsApp number
+  is supplied. The LinkedIn auth-wall remains a doctor-side profile-visibility
+  setting or LinkedIn behavior.
+
+### D-077 - Refine the 2026-12-24 Home and header interactions
+
+**Date**: 2026-12-24
+**Decision**:
+- Keep both header appointment actions compact and aligned. Hide the sticky
+  header while the visitor scrolls down and reveal it while scrolling up; keep
+  it visible at the top and while the navigation has keyboard focus or is open.
+- Give the two compact Home appointment actions a deliberate, matching visual
+  system with distinct filled and outlined treatments.
+- In the Home photo lightbox, clicks outside the photo close the viewer. Keep
+  the close control and native Escape behavior available.
+**Consequences**:
+- Header motion must respect reduced-motion preferences. The Home rail keeps
+  its existing source, dimensions, and autoplay behavior.
+
+### D-078 - Replace the Conditions hub image with ten localized case images
+
+**Date**: 2026-12-24
+**Decision**:
+- Replace the former single angiography illustration with the ten images
+  supplied for the ten Conditions entries, using the English set on `/en` and
+  the Arabic set on `/ar`.
+- Show each image in its condition row's lead column beside the condition
+  heading, with the patient-facing copy in the opposite column. Keep these
+  images on the Conditions hub only; do not add them to individual condition
+  detail pages.
+- Remove the previous angiography illustration asset.
+**Consequences**:
+- All ten Conditions hub rows now have localized listing art and accessible,
+  localized alternative text. Individual condition media slots remain separate.
+
+### D-079 - Add the supplied 2023 ESMINT conference photo to shared galleries
+
+**Date**: 2026-12-24
+**Decision**:
+- Add the supplied conference photo to the end of the shared Biography Moments
+  image list. The same asset appears in English and Arabic galleries and in the
+  Home photo rail.
+- Publish a 1920 by 1440 JPEG copy with EXIF metadata removed; leave the source
+  file unchanged.
+**Consequences**:
+- The shared gallery and Home rail each gain one photo. Existing order and
+  autoplay behavior remain unchanged.
+
+### D-080 - Replace the Home photo rail with featured media cards
+
+**Date**: 2026-12-24
+**Decision**:
+- Keep the practice-and-teaching photo gallery on Biography, and remove its
+  duplicate auto-scrolling copy from Home.
+- After the Home E-learning section, show three doctor-supplied media cards
+  linking to the provided LINNC and ESMINT pages. Use local thumbnails, clear
+  source names, localized titles and alternative text.
+- Present three columns on wide screens and a manually swipeable row on small
+  screens. Do not auto-scroll these cards.
+**Consequences**:
+- The three Home cards each open their supplied external destination in a new
+  browser tab. The Biography gallery and its shared image list are unchanged.
+- This supersedes D-076's Home photo rail and D-077's lightbox behavior for
+  that removed Home rail.
+
+### D-081 - Restore the Home practice-and-teaching photo rail
+
+**Date**: 2026-12-24
+**Decision**:
+- Restore the Home photo rail in its previous position before E-learning, using
+  the shared Biography image list, its 120-second auto-scroll, reduced-motion
+  behavior, and in-page lightbox.
+- Keep the new Interviews & Featured Media cards after E-learning.
+**Consequences**:
+- This supersedes D-080's removal of the Home photo rail. The Home page now
+  contains both the restored practice-and-teaching rail and the separate media
+  cards.
+
+### D-082 - Curate the Biography gallery separately from the Home photo rail
+
+**Date**: 2026-12-24
+**Decision**:
+- Show only the 13 client-selected photos, in the client's specified order, in
+  the Biography "Moments from practice and teaching" gallery.
+- Keep the complete photo collection in the Home auto-scrolling rail. Add the
+  already supplied `1704055362936.jpg` file to that collection as well.
+**Consequences**:
+- The Biography gallery has a curated, stable sequence while the Home rail
+  continues to feature the full collection for both launch locales.
+
+### D-083 - Pause the Home photo rail only over an image
+
+**Date**: 2026-12-24
+**Decision**:
+- Pause the Home photo rail while the pointer is over a photo tile. Pointer
+  movement elsewhere in the section does not pause the automatic scroll.
+**Consequences**:
+- Moving the pointer off the image resumes the 120-second rail animation.
+
+### D-084 - Keep condition illustrations alongside long copy while reading
+
+**Date**: 2026-12-24
+**Decision**:
+- On desktop Conditions-hub rows with illustrations, keep the title and image
+  together in a sticky lead column under the site header while the visitor
+  reads the condition copy.
+- Let the sticky column stop at the end of its own condition row. Keep normal
+  stacked scrolling on smaller screens.
+**Consequences**:
+- Images retain their existing intrinsic size and aspect ratio; the layout
+  does not stretch images to match paragraph height.
+
+### D-085 - Tighten the space above the Home appointment actions
+
+**Date**: 2026-12-24
+**Decision**:
+- Reduce only the bottom padding of the Home Conditions section so the
+  appointment and consultation actions sit closer to the preceding content.
+  Keep button sizing, order and styling unchanged.

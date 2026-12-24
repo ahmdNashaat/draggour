@@ -96,7 +96,7 @@ test("core identity and topical passages are present in crawlable page HTML", as
     expect(legalHtml).toContain(locale === "en" ? "Privacy Notice" : "إشعار الخصوصية");
     expect(legalHtml).toContain(locale === "en" ? "Medical Disclaimer" : "إخلاء المسؤولية الطبية");
     // The operator name is published on both locales' legal pages (D-043).
-    expect(legalHtml).toContain(locale === "ar" ? "محمد عجور" : "Mohamed Aggour");
+    expect(legalHtml).toContain(locale === "ar" ? "محمد عبد الفتاح عجور" : "Mohamed Aggour");
   }
 });
 

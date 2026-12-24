@@ -4,6 +4,7 @@
 
 import type { Locale } from "@/content/site";
 import { biographyMomentAssets } from "@/content/biography-moment-assets";
+import { homePhotoAssets } from "@/content/home-photo-assets";
 // Relative on purpose: the test suite loads this file through a dynamic
 // import, where the "@/" alias is not mapped at runtime.
 import { pendingBiographyIntro, showPendingCopy } from "./pending-copy";
@@ -98,7 +99,7 @@ function withExperienceYears(text: string, experienceYears: number): string {
  */
 export const biographyContent: BiographyContent = {
   summary: [
-    "Dr. Mohamed Aggour is a French Consultant Interventional Neuroradiologist with more than {experienceYears} years of experience in vascular diseases of the brain and spine. He treats aneurysms, arteriovenous malformations, fistulas and stroke from inside the blood vessels, usually without opening the skull. Practising in the UK, Belgium and France, he also regularly treats patients and teaches in Egypt.",
+    "Dr. Mohamed Aggour is a French Consultant Interventional Neuroradiologist with more than {experienceYears} years of experience in vascular diseases of the brain and spine. He treats aneurysms, arteriovenous malformations, fistulas and stroke from inside the blood vessels, usually without opening the skull. He has worked in Europe for more than {experienceYears} years, treating patients and teaching in Europe, Asia and the Middle East.",
     "With leading roles in international scientific societies and major research projects, he brings minimally invasive specialist care to serious vascular conditions of the brain and spine.",
   ],
   moments: {
@@ -363,14 +364,14 @@ export const biographyContent: BiographyContent = {
  */
 export const biographyContentArabic: BiographyContent = {
   summary: [
-    "الدكتور محمد عجور خبير فرنسي في الأشعة التداخلية وقسطرة المخ، وله خبرة تزيد على {experienceYears} عامًا في أمراض الأوعية الدموية بالمخ والعمود الفقري. يعالج تمدد شرايين المخ والتشوهات الشريانية الوريدية والنواسير والسكتات الدماغية بالقسطرة من داخل الأوعية، غالبًا دون فتح الجمجمة. يعمل في بريطانيا وبلجيكا وفرنسا، ويعالج المرضى ويشارك في التدريس بمصر خلال زيارات منتظمة.",
+    "الدكتور محمد عبد الفتاح عجور خبير فرنسي في الأشعة التداخلية وقسطرة المخ، وله خبرة تزيد على {experienceYears} عامًا في أمراض الأوعية الدموية بالمخ والعمود الفقري. يعالج تمدد شرايين المخ والتشوهات الشريانية الوريدية والنواسير والسكتات الدماغية بالقسطرة من داخل الأوعية، غالبًا دون فتح الجمجمة. يعمل في أوروبا منذ أكثر من {experienceYears} عامًا، ويعالج المرضى ويشارك في التدريس في أوروبا وآسيا والشرق الأوسط.",
     "ومن خلال أدواره في الجمعيات العلمية الدولية ومشاركته في مشروعات بحثية كبرى، يقدم رعاية تخصصية محدودة التدخل للحالات الوعائية الخطيرة في المخ والعمود الفقري.",
   ],
   moments: {
     title: "من الممارسة والتدريس",
     moments: biographyMomentAssets.map((asset) => ({
       ...asset,
-      alt: "صورة من ممارسة الدكتور محمد عجور أو نشاطه التعليمي",
+      alt: "صورة من ممارسة الدكتور محمد عبد الفتاح عجور أو نشاطه التعليمي",
       meta: "الممارسة والتدريس",
       caption: "صورة من ممارسة الدكتور عجور أو أنشطته التعليمية.",
     })),
@@ -386,7 +387,7 @@ export const biographyContentArabic: BiographyContent = {
     paragraphs: [
       showPendingCopy
         ? pendingBiographyIntro.ar
-        : "الدكتور محمد عجور خبير الأشعة التداخلية وقسطرة المخ، ذو خبرة تزيد على {experienceYears} عامًا في علاج أمراض الأوعية الدموية بالمخ والعمود الفقري.",
+        : "الدكتور محمد عبد الفتاح عجور خبير الأشعة التداخلية وقسطرة المخ، ذو خبرة تزيد على {experienceYears} عامًا في علاج أمراض الأوعية الدموية بالمخ والعمود الفقري.",
       "تشمل أعماله تمدد الأوعية الدموية في الدماغ، والتشوهات الشريانية الوريدية الدماغية والشوكية، وتضيق الأوعية داخل القحف، والسكتة الدماغية الحادة — من التشخيص واتخاذ القرار والاستراتيجية العلاجية حتى العلاج والمتابعة.",
       "بعد توليه نشاط الأشعة العصبية التداخلية في مستشفيات سانت إتيان الجامعية لمدة تسع سنوات، وفي مستشفيات ليل الجامعية لمدة ثلاث سنوات، انتقل إلى مستشفى رويال لندن — Barts NHS Trust، حيث طوّر مع الفريق القائم نشاط الأشعة العصبية التداخلية في منظومة Barts NHS Trust، في خدمة سكان لندن وما حولها.",
       "تخدم خدمة استخلاص الجلطة الميكانيكي على مدار الساعة للسكتة الدماغية أكثر من 250 مريضاً سنوياً من لندن والمناطق المجاورة. وبالاستناد إلى خبرته في تنظيم الشبكات الإقليمية والوطنية لإدارة النزف تحت العنكبوتية والسكتة الدماغية في فرنسا، يعمل مع فريق الأشعة العصبية التداخلية في مستشفى رويال لندن على تطوير هذه الخدمة وتحسين رعاية المرضى وإدارتهم.",
@@ -635,5 +636,27 @@ export function getBiographyContent(locale: Locale, year = cairoCalendarYear()):
       keyFacts: content.overview.keyFacts.map((fact) => withExperienceYears(fact, experienceYears)),
       paragraphs: content.overview.paragraphs.map((paragraph) => withExperienceYears(paragraph, experienceYears)),
     },
+  };
+}
+
+/** The Home rail retains the full photo set; Biography shows its curated subset. */
+export function getHomeBiographyMoments(locale: Locale): BiographyMoments {
+  const content = locale === "ar" ? biographyContentArabic : biographyContent;
+  const title = content.moments?.title ?? "Moments from practice and teaching";
+
+  return {
+    title,
+    moments: homePhotoAssets.map((asset) => ({
+      ...asset,
+      alt:
+        locale === "ar"
+          ? "صورة من ممارسة الدكتور محمد عبد الفتاح عجور أو نشاطه التعليمي"
+          : "Dr. Mohamed Aggour at a professional or teaching event",
+      meta: locale === "ar" ? "الممارسة والتدريس" : "Practice and teaching",
+      caption:
+        locale === "ar"
+          ? "صورة من ممارسة الدكتور عجور أو أنشطته التعليمية."
+          : "A photograph from Dr. Aggour's professional practice or teaching activities.",
+    })),
   };
 }

@@ -137,7 +137,7 @@ test("the topic graph connects Home, Biography, Conditions, E-learning and consu
     await expect(page.locator(".condition-reviewed-by")).toHaveText(
       locale === "en"
         ? "Reviewed by Dr. Mohamed Aggour · Last reviewed December 2026"
-        : "راجعه د. محمد عجور · آخر مراجعة ديسمبر 2026",
+        : "راجعه د. محمد عبد الفتاح عجور · آخر مراجعة ديسمبر 2026",
     );
     await expect(page.locator(".condition-medical-disclaimer")).toContainText(
       locale === "en" ? "call 123 in Egypt or your local emergency number now" : "اتصل بالإسعاف على 123 في مصر أو برقم الطوارئ المحلي فورًا",

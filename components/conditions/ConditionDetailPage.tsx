@@ -58,7 +58,6 @@ export async function ConditionDetailPage({ locale, condition }: ConditionDetail
                 playLabel={ui("playVideo", { title: content.title })}
               />
             ) : null}
-            <ConditionReviewLine locale={locale} />
             {content.media ? <div className="content-hero__actions">{consultationLink}</div> : null}
           </div>
           {content.media ? (
@@ -100,6 +99,8 @@ export async function ConditionDetailPage({ locale, condition }: ConditionDetail
         <Link className="text-link" href={getLocalizedPath(locale, "/conditions")}>{ui("backToConditions")}</Link>
         <Link className="text-link" href={getLocalizedPath(locale, "/legal")}>{ui("medicalDisclaimerCta")}</Link>
       </ConditionsCtaBand>
+
+      <ConditionReviewLine locale={locale} />
 
       <JsonLd value={buildBreadcrumbJsonLd(locale, [
         { name: ui("title"), pathname: "/conditions" },

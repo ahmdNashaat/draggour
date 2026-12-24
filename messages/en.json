@@ -9,6 +9,7 @@
     "conditions": "Conditions",
     "elearning": "E-learning for Physicians",
     "consultation": "Remote Consultation",
+    "appointment": "Book an Appointment",
     "contact": "Contact",
     "legal": "Legal & Privacy",
     "primaryLabel": "Primary navigation",
@@ -57,6 +58,10 @@
       "imageAlt": "Dr. Mohamed Aggour speaking at a medical teaching event.",
       "cta": "View the E-learning page"
     },
+    "media": {
+      "title": "Interviews & Featured Media",
+      "open": "View content"
+    },
     "consultation": {
       "title": "Remote Consultation",
       "description": "Submit a request for review. Appointment and payment are handled only after staff review and confirmation.",
@@ -67,6 +72,9 @@
         "coordination": "Contact and coordination follow"
       },
       "cta": "Request a consultation"
+    },
+    "photos": {
+      "label": "Photos and interviews"
     }
   },
   "content": {
@@ -86,7 +94,7 @@
     "conditions": {
       "eyebrow": "Clinical scope",
       "title": "Conditions",
-      "description": "Dr. Aggour treats ten brain and spinal vascular conditions through blood vessels, usually without opening the skull. Specialist teams review every case.",
+      "description": "Dr. Aggour treats ten brain and spinal vascular conditions with minimally invasive procedures through the blood vessels. Specialist teams review every case.",
       "scopeHeading": "Procedures used in this area",
       "scopeIntro": "The areas below outline relevant clinical procedures. They are not diagnosis or treatment advice.",
       "sections": {
