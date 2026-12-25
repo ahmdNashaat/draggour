@@ -27,8 +27,8 @@ function personEntity(origin: URL): JsonLdValue {
       }),
     ],
     url: new URL("/en/biography", origin).toString(),
-    // Square 1024 emblem on the canonical domain; sameAs and every other
-    // property stay exactly as they were.
+    // Square 1024 emblem on the canonical domain; the same Person entity is
+    // shared between the Home and Biography graphs.
     image: new URL("/brand/aggour-emblem-flat-1024.png", origin).toString(),
   };
 

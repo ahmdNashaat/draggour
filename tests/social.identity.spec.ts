@@ -46,8 +46,9 @@ function collectPersonNodes(value: unknown): Record<string, unknown>[] {
   ];
 }
 
-test("Person sameAs stays empty until exact external identity URLs are approved", () => {
+test("Person sameAs contains exactly the approved professional profile URLs", () => {
   const sameAs = personEntityConfig.approvedSameAs;
+  expect(sameAs).toEqual(expectedVisibleProfiles);
   expect(new Set(sameAs).size).toBe(sameAs.length);
 
   for (const value of sameAs) {
@@ -159,7 +160,7 @@ for (const locale of locales) {
     const personNodes = jsonLdValues.flatMap((jsonLd) => collectPersonNodes(JSON.parse(jsonLd)));
     expect(personNodes).toHaveLength(1);
     expect(personNodes[0].name).toBe(siteIdentity.name);
-    expect(personNodes[0].sameAs ?? []).toEqual([]);
+    expect(personNodes[0].sameAs).toEqual(expectedVisibleProfiles);
   });
 }
 

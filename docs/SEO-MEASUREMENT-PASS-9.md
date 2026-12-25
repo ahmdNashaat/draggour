@@ -1,28 +1,27 @@
 # SEO Measurement & Search Console Pass 9
 
-Status: **pre-launch plan**. No production domain, Search Console property, Bing Webmaster property, production traffic, or field performance dataset is configured in this repository. All measurement values remain unreported until collected from the live site.
+Status: **production domain live; owner-side measurement pending**. Search Console sitemap processing, Bing Webmaster reporting, production search performance, and field performance data must be recorded from the live properties. No measurement values are inferred in this repository.
 
 ## Current implementation audit
 
-- `NEXT_PUBLIC_SITE_URL` is the centralized origin used by canonical/Open Graph metadata, JSON-LD, robots, and sitemap generation. It is unset in this checkout. The sitemap therefore returns an empty URL set and `robots.txt` omits its sitemap line; production launch requires the approved HTTPS origin to be configured.
-- The sitemap is generated deterministically from `publicPathnames` for `en` and `ar` only: 13 page paths per locale, 26 intended indexable URLs. French routes are excluded. Existing SEO E2E tests verify this behavior when the test origin is set.
+- `NEXT_PUBLIC_SITE_URL` is the centralized origin used by canonical/Open Graph metadata, JSON-LD, robots, and sitemap generation. The production value `https://www.mohamedaggour.com` and a redeploy were reported by the owner. This local checkout has no production environment value, so its generated sitemap is empty and its `robots.txt` omits the sitemap line; use the live deployment for production checks.
+- The sitemap is generated deterministically from `publicPathnames` for `en` and `ar` only: 17 page paths per locale, 34 intended indexable URLs. French routes are excluded. Existing SEO E2E tests verify this behavior when the test origin is set.
 - The consultation journey is client-side prototype behavior: completing its preview does not submit a request, navigate, store browser state, or send a request. Existing E2E coverage verifies the preview behavior.
 - No analytics package, analytics tag, webmaster verification token, or analytics event interface is implemented. No consent decision authorizes analytics. Do not add tracking until the owner approves its purpose, provider, data map, consent and legal handling.
 - Keep Search Console/Bing verification credentials in their respective owner accounts/DNS configuration, never in public metadata or source control. Do not use the test origin to create production properties.
 
 ## Google Search Console readiness
 
-**Recommended property:** after the final domain is approved, create a Domain property for the registrable domain and verify it with the DNS TXT record shown by Search Console. This covers protocols, subdomains, and paths; DNS control is required. Add the canonical HTTPS URL-prefix property only if operationally useful for a narrower report or verification workflow.
+**Property:** the owner reports that the `mohamedaggour.com` Domain property has been verified through DNS. This covers protocols, subdomains, and paths. Add the canonical HTTPS URL-prefix property only if operationally useful for a narrower report or verification workflow.
 
 **Launch sequence:**
 
-1. Configure `NEXT_PUBLIC_SITE_URL` to the final HTTPS canonical origin and deploy.
-2. Confirm the selected host redirects consistently, and check representative `/en` and `/ar` pages, canonical tags, hreflang, robots, and `https://[FINAL_HOST]/sitemap.xml` from the public network.
-3. Verify the Search Console property through DNS. Record owner access with the site owner; do not put verification secrets in code.
-4. Submit the root sitemap URL in the Sitemaps report. Record submission date, fetch date, status, and discovered URL count. Submission is a discovery hint, not an indexing guarantee.
-5. Use URL Inspection for a small representative set: English and Arabic home, Biography, Conditions index, one detail page per language, E-learning, Remote Consultation, Contact, and Legal. Check live availability, declared and selected canonical, crawl/index status, and rendered page. Inspect remaining condition URLs by exception or after sitemap processing.
-6. Capture a Day 0 technical baseline: expected 26 launch URLs, sitemap processing, indexed/not-indexed reasons, manual actions/security issues, and any canonical or crawl anomalies. Do not infer indexing deadlines.
-7. At Day 7, record initial coverage and processing status; at Day 14+, record early Search performance only if the report has data; at Day 30, establish the first comparative baseline. Note reporting lag and avoid conclusions from sparse data.
+1. Confirm the live host redirects consistently, and check representative `/en` and `/ar` pages, canonical tags, hreflang, robots, and `https://www.mohamedaggour.com/sitemap.xml` from the public network.
+2. Keep DNS verification credentials in the owner's account; do not put them in code.
+3. **Pending owner action:** submit `sitemap.xml` in the Search Console Sitemaps report. Record submission date, fetch date, status, and discovered URL count. Submission is a discovery hint, not an indexing guarantee.
+4. Use URL Inspection for a small representative set: English and Arabic home, Biography, Conditions index, one detail page per language, E-learning, Remote Consultation, Contact, and Legal. Check live availability, declared and selected canonical, crawl/index status, and rendered page. Inspect remaining condition URLs by exception or after sitemap processing.
+5. Capture a technical baseline: expected 34 launch URLs, sitemap processing, indexed/not-indexed reasons, manual actions/security issues, and any canonical or crawl anomalies. Do not infer indexing deadlines.
+6. At Day 7, record initial coverage and processing status; at Day 14+, record early Search performance only if the report has data; at Day 30, establish the first comparative baseline. Note reporting lag and avoid conclusions from sparse data.
 
 Google Search Console anonymizes some queries and aggregates data; report-level totals may not exactly equal sums of visible rows. Average position is an aggregate display metric, not a stable per-query rank. Separate page, query, country, device, search appearance, and date filters; record the selected filters and comparison windows with every export.
 
@@ -109,7 +108,7 @@ Keep one dated report with: (1) technical health and sitemap, (2) Google clicks/
 
 - [ ] Final domain, canonical host, HTTPS, DNS access, and deployment owner approved.
 - [ ] Set production `NEXT_PUBLIC_SITE_URL`; deploy and verify redirects, canonical, hreflang, EN/AR lang/dir, robots, sitemap, and 404s.
-- [ ] Verify sitemap is valid XML and contains the 26 intended English/Arabic URLs only; French and utility/private URLs are absent.
+- [ ] Verify sitemap is valid XML and contains the 34 intended English/Arabic URLs only; French and utility/private URLs are absent.
 - [ ] Create and verify the Search Console Domain property with the owner's DNS account; grant least-needed access to operators.
 - [ ] Submit `/sitemap.xml`; record status, last read, and URL count.
 - [ ] Inspect representative English and Arabic routes; record Google-selected canonical and index status.

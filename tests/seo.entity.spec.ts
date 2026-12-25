@@ -5,6 +5,14 @@ import { buildBiographyJsonLd, buildPersonJsonLd, type JsonLdValue } from "../li
 
 const testOrigin = new URL("https://seo-test.example.test");
 const expectedPersonId = `${testOrigin.origin}/#person`;
+const expectedSameAs = [
+  "https://www.linkedin.com/in/mohamed-aggour-1414a941",
+  "https://orcid.org/0000-0001-5786-7279",
+  "https://www.esmint.eu/executive-committee/mohamed-aggour/",
+  "https://www.researchgate.net/profile/Mohamed-Aggour",
+  "https://www.chc.be/Professionnels/Mohamed-AGGOUR",
+  "https://x.com/Aggour",
+];
 
 type EntityNode = JsonLdValue & {
   "@type"?: string | string[];
@@ -55,7 +63,7 @@ for (const locale of ["en", "ar"] as const satisfies readonly Locale[]) {
     expect(medicalConditions.map((item) => typeof item === "string" ? item : item.name)).toEqual([
       "Diagnostic cerebral angiography (DSA)",
       "Brain aneurysm (cerebral or intracranial aneurysm)",
-      "Brain and spinal arteriovenous malformations",
+      "Brain and spinal arteriovenous malformations (AVMs)",
       "Ischaemic stroke and mechanical thrombectomy",
       "Dural arteriovenous fistulas and carotid-cavernous fistulas",
       "Pulsatile tinnitus and idiopathic intracranial hypertension (IIH)",
@@ -79,7 +87,8 @@ for (const locale of ["en", "ar"] as const satisfies readonly Locale[]) {
       ]),
     );
     expect(biographyPersons[0].image).toBe(`${testOrigin.origin}/brand/aggour-emblem-flat-1024.png`);
-    expect(biographyPersons[0].sameAs ?? []).toEqual([]);
+    expect(homePersons[0].sameAs).toEqual(expectedSameAs);
+    expect(biographyPersons[0].sameAs).toEqual(expectedSameAs);
     expect(JSON.stringify(biography)).not.toMatch(/localhost|127\.0\.0\.1|\.vercel\.app|youtube\.com/i);
     expect(() => JSON.parse(JSON.stringify(biography))).not.toThrow();
   });

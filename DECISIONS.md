@@ -1038,5 +1038,17 @@ content work.
 - Use the site's local professional-link icon and external-link behavior.
 **Consequences**:
 - The ORCID link opens the doctor's exact ORCID profile in a new tab and is
-  listed with the other professional profiles. It is not added to structured-
-  data `sameAs` in this change.
+  listed with the other professional profiles.
+
+### D-087 - Connect approved professional profiles to Person structured data
+
+**Date**: 2026-12-25
+**Decision**:
+- Populate `Person.sameAs` with every exact professional profile URL currently
+  published in the Biography and Contact pages: LinkedIn, ORCID, ESMINT,
+  ResearchGate, CHC, and X.
+- Keep generic platform homepages, the pending YouTube placeholder, and
+  non-profile research search results out of `sameAs`.
+**Consequences**:
+- The same approved URL list is emitted by the home and Biography Person JSON-LD.
+- This supersedes D-086's temporary exclusion of ORCID from `sameAs`.

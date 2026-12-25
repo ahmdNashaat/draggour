@@ -2,8 +2,8 @@ import { siteIdentity } from "../../content/site";
 import { patientConditions } from "../../content/patient-conditions";
 
 /**
- * Identity assertions allowed in Person JSON-LD. Relationships that are
- * awaiting doctor approval intentionally remain out of this public allowlist.
+ * Exact, doctor-approved external professional profiles for Person JSON-LD.
+ * Keep this list aligned with public links rendered in Biography and Contact.
  */
 export const personEntityConfig = {
   canonicalName: siteIdentity.name,
@@ -11,11 +11,16 @@ export const personEntityConfig = {
   professionalTitles: siteIdentity.professionalTitle,
   knowsAbout: ["Interventional Neuroradiology"],
   conditions: patientConditions.map(({ slug, en }) => ({ name: en.title, slug })),
-  // Approval pack G3/G4 and source-of-truth §16 gate external identity links.
-  // TODO(person-schema): when the final YouTube channel URL replaces the
-  // placeholder in content/learning-links.ts, add that exact URL here so the
-  // Person JSON-LD `sameAs` carries it. The temporary URL must never land here.
-  approvedSameAs: [] as readonly string[],
+  // D-087: include every exact, currently published professional profile.
+  // Do not add the pending YouTube destination or author-search results.
+  approvedSameAs: [
+    "https://www.linkedin.com/in/mohamed-aggour-1414a941",
+    "https://orcid.org/0000-0001-5786-7279",
+    "https://www.esmint.eu/executive-committee/mohamed-aggour/",
+    "https://www.researchgate.net/profile/Mohamed-Aggour",
+    "https://www.chc.be/Professionnels/Mohamed-AGGOUR",
+    "https://x.com/Aggour",
+  ] as const,
 } as const;
 
 export function buildPersonId(origin: URL): string {
