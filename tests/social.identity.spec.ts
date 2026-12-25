@@ -9,6 +9,7 @@ const origin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 // Rendered, in order, by the "Professional links" list on /contact.
 const expectedVisibleProfiles = [
   "https://www.linkedin.com/in/mohamed-aggour-1414a941",
+  "https://orcid.org/0000-0001-5786-7279",
   "https://www.esmint.eu/executive-committee/mohamed-aggour/",
   "https://www.researchgate.net/profile/Mohamed-Aggour",
   "https://www.chc.be/Professionnels/Mohamed-AGGOUR",

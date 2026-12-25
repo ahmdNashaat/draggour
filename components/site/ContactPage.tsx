@@ -25,6 +25,7 @@ function getProfileMark(url: string) {
   const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
 
   if (host === "linkedin.com") return { src: "/contact/icons/linkedin.svg", width: 72, height: 72, className: "linkedin" };
+  if (host === "orcid.org") return { src: "/contact/icons/orcid.svg", width: 64, height: 64, className: "orcid" };
   if (host === "esmint.eu") return { src: "/contact/icons/esmint.svg", width: 150, height: 72, className: "esmint" };
   if (host === "researchgate.net") return { src: "/contact/icons/researchgate.svg", width: 92, height: 72, className: "researchgate" };
   if (host === "chc.be") return { src: "/contact/icons/chc-montlegia.svg", width: 152, height: 76, className: "chc" };
